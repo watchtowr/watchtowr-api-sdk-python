@@ -219,7 +219,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
 
     try:
         # Remove API Whitelisted IP
@@ -237,7 +237,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
 
 ### Return type
 
@@ -300,7 +300,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
 
     try:
         # Remove Dashboard Whitelisted IP
@@ -318,7 +318,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
 
 ### Return type
 
@@ -686,7 +686,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
     update_organisation_whitelist_ip_dto = watchtowr_api_sdk.UpdateOrganisationWhitelistIpDto() # UpdateOrganisationWhitelistIpDto | 
 
     try:
@@ -705,7 +705,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
  **update_organisation_whitelist_ip_dto** | [**UpdateOrganisationWhitelistIpDto**](UpdateOrganisationWhitelistIpDto.md)|  | 
 
 ### Return type
@@ -852,7 +852,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
     update_organisation_whitelist_ip_dto = watchtowr_api_sdk.UpdateOrganisationWhitelistIpDto() # UpdateOrganisationWhitelistIpDto | 
 
     try:
@@ -871,7 +871,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
  **update_organisation_whitelist_ip_dto** | [**UpdateOrganisationWhitelistIpDto**](UpdateOrganisationWhitelistIpDto.md)|  | 
 
 ### Return type

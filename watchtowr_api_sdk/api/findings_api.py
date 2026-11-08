@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictBool, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_custom_property import ClientCustomProperty
@@ -59,7 +59,7 @@ class FindingsApi:
     @validate_call
     def create_custom_property_finding(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -79,7 +79,7 @@ class FindingsApi:
         Create a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -133,7 +133,7 @@ class FindingsApi:
     @validate_call
     def create_custom_property_finding_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -153,7 +153,7 @@ class FindingsApi:
         Create a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -207,7 +207,7 @@ class FindingsApi:
     @validate_call
     def create_custom_property_finding_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -227,7 +227,7 @@ class FindingsApi:
         Create a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -357,7 +357,7 @@ class FindingsApi:
     @validate_call
     def create_finding_manual_ticket(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a manual ticket for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a manual ticket for.")],
         create_client_finding_manual_ticket_request_body: CreateClientFindingManualTicketRequestBody,
         _request_timeout: Union[
             None,
@@ -377,7 +377,7 @@ class FindingsApi:
         Create a manual ticket reference for a specific finding.
 
         :param id: The ID of the finding to create a manual ticket for. (required)
-        :type id: float
+        :type id: int
         :param create_client_finding_manual_ticket_request_body: (required)
         :type create_client_finding_manual_ticket_request_body: CreateClientFindingManualTicketRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -432,7 +432,7 @@ class FindingsApi:
     @validate_call
     def create_finding_manual_ticket_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a manual ticket for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a manual ticket for.")],
         create_client_finding_manual_ticket_request_body: CreateClientFindingManualTicketRequestBody,
         _request_timeout: Union[
             None,
@@ -452,7 +452,7 @@ class FindingsApi:
         Create a manual ticket reference for a specific finding.
 
         :param id: The ID of the finding to create a manual ticket for. (required)
-        :type id: float
+        :type id: int
         :param create_client_finding_manual_ticket_request_body: (required)
         :type create_client_finding_manual_ticket_request_body: CreateClientFindingManualTicketRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -507,7 +507,7 @@ class FindingsApi:
     @validate_call
     def create_finding_manual_ticket_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a manual ticket for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a manual ticket for.")],
         create_client_finding_manual_ticket_request_body: CreateClientFindingManualTicketRequestBody,
         _request_timeout: Union[
             None,
@@ -527,7 +527,7 @@ class FindingsApi:
         Create a manual ticket reference for a specific finding.
 
         :param id: The ID of the finding to create a manual ticket for. (required)
-        :type id: float
+        :type id: int
         :param create_client_finding_manual_ticket_request_body: (required)
         :type create_client_finding_manual_ticket_request_body: CreateClientFindingManualTicketRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -658,7 +658,7 @@ class FindingsApi:
     @validate_call
     def create_finding_note(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a note for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -678,7 +678,7 @@ class FindingsApi:
         Create a new note for a specific finding.
 
         :param id: The ID of the finding to create a note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -733,7 +733,7 @@ class FindingsApi:
     @validate_call
     def create_finding_note_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a note for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -753,7 +753,7 @@ class FindingsApi:
         Create a new note for a specific finding.
 
         :param id: The ID of the finding to create a note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -808,7 +808,7 @@ class FindingsApi:
     @validate_call
     def create_finding_note_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to create a note for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to create a note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -828,7 +828,7 @@ class FindingsApi:
         Create a new note for a specific finding.
 
         :param id: The ID of the finding to create a note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -959,8 +959,8 @@ class FindingsApi:
     @validate_call
     def delete_custom_property_finding(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to delete a custom property of.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to delete a custom property of.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -979,9 +979,9 @@ class FindingsApi:
         Delete a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to delete a custom property of. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1032,8 +1032,8 @@ class FindingsApi:
     @validate_call
     def delete_custom_property_finding_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to delete a custom property of.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to delete a custom property of.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1052,9 +1052,9 @@ class FindingsApi:
         Delete a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to delete a custom property of. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1105,8 +1105,8 @@ class FindingsApi:
     @validate_call
     def delete_custom_property_finding_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to delete a custom property of.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to delete a custom property of.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1125,9 +1125,9 @@ class FindingsApi:
         Delete a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to delete a custom property of. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1241,8 +1241,8 @@ class FindingsApi:
     @validate_call
     def delete_finding_note(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding that contains the note.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding that contains the note.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1261,9 +1261,9 @@ class FindingsApi:
         Delete a specific note from a finding.
 
         :param id: The ID of the finding that contains the note. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1315,8 +1315,8 @@ class FindingsApi:
     @validate_call
     def delete_finding_note_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding that contains the note.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding that contains the note.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1335,9 +1335,9 @@ class FindingsApi:
         Delete a specific note from a finding.
 
         :param id: The ID of the finding that contains the note. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1389,8 +1389,8 @@ class FindingsApi:
     @validate_call
     def delete_finding_note_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding that contains the note.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding that contains the note.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1409,9 +1409,9 @@ class FindingsApi:
         Delete a specific note from a finding.
 
         :param id: The ID of the finding that contains the note. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1526,7 +1526,7 @@ class FindingsApi:
     @validate_call
     def export_pdf_for_finding(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to export.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to export.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1545,7 +1545,7 @@ class FindingsApi:
         Export a PDF report for a specific finding.
 
         :param id: The ID of the finding to export. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1596,7 +1596,7 @@ class FindingsApi:
     @validate_call
     def export_pdf_for_finding_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to export.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to export.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1615,7 +1615,7 @@ class FindingsApi:
         Export a PDF report for a specific finding.
 
         :param id: The ID of the finding to export. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1666,7 +1666,7 @@ class FindingsApi:
     @validate_call
     def export_pdf_for_finding_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to export.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to export.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1685,7 +1685,7 @@ class FindingsApi:
         Export a PDF report for a specific finding.
 
         :param id: The ID of the finding to export. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2042,7 +2042,7 @@ class FindingsApi:
     @validate_call
     def get_custom_properties_finding(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2063,7 +2063,7 @@ class FindingsApi:
         List the Custom Properties of a specific Finding.
 
         :param id: The ID of the finding to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2120,7 +2120,7 @@ class FindingsApi:
     @validate_call
     def get_custom_properties_finding_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2141,7 +2141,7 @@ class FindingsApi:
         List the Custom Properties of a specific Finding.
 
         :param id: The ID of the finding to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2198,7 +2198,7 @@ class FindingsApi:
     @validate_call
     def get_custom_properties_finding_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2219,7 +2219,7 @@ class FindingsApi:
         List the Custom Properties of a specific Finding.
 
         :param id: The ID of the finding to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2346,7 +2346,7 @@ class FindingsApi:
     @validate_call
     def get_finding_details(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2365,7 +2365,7 @@ class FindingsApi:
         Get the details of a specific finding.
 
         :param id: The ID of the finding to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2416,7 +2416,7 @@ class FindingsApi:
     @validate_call
     def get_finding_details_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2435,7 +2435,7 @@ class FindingsApi:
         Get the details of a specific finding.
 
         :param id: The ID of the finding to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2486,7 +2486,7 @@ class FindingsApi:
     @validate_call
     def get_finding_details_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2505,7 +2505,7 @@ class FindingsApi:
         Get the details of a specific finding.
 
         :param id: The ID of the finding to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2616,7 +2616,7 @@ class FindingsApi:
     @validate_call
     def get_finding_notes(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to list notes for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to list notes for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2637,7 +2637,7 @@ class FindingsApi:
         List all notes for a specific finding.
 
         :param id: The ID of the finding to list notes for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2694,7 +2694,7 @@ class FindingsApi:
     @validate_call
     def get_finding_notes_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to list notes for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to list notes for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2715,7 +2715,7 @@ class FindingsApi:
         List all notes for a specific finding.
 
         :param id: The ID of the finding to list notes for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2772,7 +2772,7 @@ class FindingsApi:
     @validate_call
     def get_finding_notes_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to list notes for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to list notes for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2793,7 +2793,7 @@ class FindingsApi:
         List all notes for a specific finding.
 
         :param id: The ID of the finding to list notes for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -3582,7 +3582,7 @@ class FindingsApi:
     @validate_call
     def start_specific_finding_retest(
         self,
-        finding_id: Annotated[StrictFloat, Field(description="The ID of the finding to retest.")],
+        finding_id: Annotated[StrictInt, Field(description="The ID of the finding to retest.")],
         include_dns_connected: Annotated[Optional[StrictBool], Field(description="Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together.")] = None,
         _request_timeout: Union[
             None,
@@ -3602,7 +3602,7 @@ class FindingsApi:
         Initiate a retest for a specific finding.
 
         :param finding_id: The ID of the finding to retest. (required)
-        :type finding_id: float
+        :type finding_id: int
         :param include_dns_connected: Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together.
         :type include_dns_connected: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -3658,7 +3658,7 @@ class FindingsApi:
     @validate_call
     def start_specific_finding_retest_with_http_info(
         self,
-        finding_id: Annotated[StrictFloat, Field(description="The ID of the finding to retest.")],
+        finding_id: Annotated[StrictInt, Field(description="The ID of the finding to retest.")],
         include_dns_connected: Annotated[Optional[StrictBool], Field(description="Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together.")] = None,
         _request_timeout: Union[
             None,
@@ -3678,7 +3678,7 @@ class FindingsApi:
         Initiate a retest for a specific finding.
 
         :param finding_id: The ID of the finding to retest. (required)
-        :type finding_id: float
+        :type finding_id: int
         :param include_dns_connected: Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together.
         :type include_dns_connected: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -3734,7 +3734,7 @@ class FindingsApi:
     @validate_call
     def start_specific_finding_retest_without_preload_content(
         self,
-        finding_id: Annotated[StrictFloat, Field(description="The ID of the finding to retest.")],
+        finding_id: Annotated[StrictInt, Field(description="The ID of the finding to retest.")],
         include_dns_connected: Annotated[Optional[StrictBool], Field(description="Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together.")] = None,
         _request_timeout: Union[
             None,
@@ -3754,7 +3754,7 @@ class FindingsApi:
         Initiate a retest for a specific finding.
 
         :param finding_id: The ID of the finding to retest. (required)
-        :type finding_id: float
+        :type finding_id: int
         :param include_dns_connected: Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together.
         :type include_dns_connected: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -3875,8 +3875,8 @@ class FindingsApi:
     @validate_call
     def update_custom_property_finding(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update a custom property of.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update a custom property of.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -3896,9 +3896,9 @@ class FindingsApi:
         Update a Custom Property for a specific Finding
 
         :param id: The ID of the finding to update a custom property of. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3953,8 +3953,8 @@ class FindingsApi:
     @validate_call
     def update_custom_property_finding_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update a custom property of.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update a custom property of.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -3974,9 +3974,9 @@ class FindingsApi:
         Update a Custom Property for a specific Finding
 
         :param id: The ID of the finding to update a custom property of. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4031,8 +4031,8 @@ class FindingsApi:
     @validate_call
     def update_custom_property_finding_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update a custom property of.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update a custom property of.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4052,9 +4052,9 @@ class FindingsApi:
         Update a Custom Property for a specific Finding
 
         :param id: The ID of the finding to update a custom property of. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4188,8 +4188,8 @@ class FindingsApi:
     @validate_call
     def update_finding_note(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding that contains the note.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding that contains the note.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -4209,9 +4209,9 @@ class FindingsApi:
         Update an existing note for a specific finding.
 
         :param id: The ID of the finding that contains the note. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4267,8 +4267,8 @@ class FindingsApi:
     @validate_call
     def update_finding_note_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding that contains the note.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding that contains the note.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -4288,9 +4288,9 @@ class FindingsApi:
         Update an existing note for a specific finding.
 
         :param id: The ID of the finding that contains the note. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4346,8 +4346,8 @@ class FindingsApi:
     @validate_call
     def update_finding_note_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding that contains the note.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding that contains the note.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -4367,9 +4367,9 @@ class FindingsApi:
         Update an existing note for a specific finding.
 
         :param id: The ID of the finding that contains the note. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4504,7 +4504,7 @@ class FindingsApi:
     @validate_call
     def update_finding_state(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update.")],
         update_client_finding_state_request_body: UpdateClientFindingStateRequestBody,
         _request_timeout: Union[
             None,
@@ -4524,7 +4524,7 @@ class FindingsApi:
         Update the state of a specific finding.
 
         :param id: The ID of the finding to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_finding_state_request_body: (required)
         :type update_client_finding_state_request_body: UpdateClientFindingStateRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -4579,7 +4579,7 @@ class FindingsApi:
     @validate_call
     def update_finding_state_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update.")],
         update_client_finding_state_request_body: UpdateClientFindingStateRequestBody,
         _request_timeout: Union[
             None,
@@ -4599,7 +4599,7 @@ class FindingsApi:
         Update the state of a specific finding.
 
         :param id: The ID of the finding to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_finding_state_request_body: (required)
         :type update_client_finding_state_request_body: UpdateClientFindingStateRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -4654,7 +4654,7 @@ class FindingsApi:
     @validate_call
     def update_finding_state_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update.")],
         update_client_finding_state_request_body: UpdateClientFindingStateRequestBody,
         _request_timeout: Union[
             None,
@@ -4674,7 +4674,7 @@ class FindingsApi:
         Update the state of a specific finding.
 
         :param id: The ID of the finding to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_finding_state_request_body: (required)
         :type update_client_finding_state_request_body: UpdateClientFindingStateRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -4805,7 +4805,7 @@ class FindingsApi:
     @validate_call
     def update_finding_status(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update.")],
         update_client_finding_status_request_body: UpdateClientFindingStatusRequestBody,
         _request_timeout: Union[
             None,
@@ -4825,7 +4825,7 @@ class FindingsApi:
         Update the status of a specific finding.
 
         :param id: The ID of the finding to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_finding_status_request_body: (required)
         :type update_client_finding_status_request_body: UpdateClientFindingStatusRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -4880,7 +4880,7 @@ class FindingsApi:
     @validate_call
     def update_finding_status_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update.")],
         update_client_finding_status_request_body: UpdateClientFindingStatusRequestBody,
         _request_timeout: Union[
             None,
@@ -4900,7 +4900,7 @@ class FindingsApi:
         Update the status of a specific finding.
 
         :param id: The ID of the finding to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_finding_status_request_body: (required)
         :type update_client_finding_status_request_body: UpdateClientFindingStatusRequestBody
         :param _request_timeout: timeout setting for this request. If one
@@ -4955,7 +4955,7 @@ class FindingsApi:
     @validate_call
     def update_finding_status_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the finding to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the finding to update.")],
         update_client_finding_status_request_body: UpdateClientFindingStatusRequestBody,
         _request_timeout: Union[
             None,
@@ -4975,7 +4975,7 @@ class FindingsApi:
         Update the status of a specific finding.
 
         :param id: The ID of the finding to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_finding_status_request_body: (required)
         :type update_client_finding_status_request_body: UpdateClientFindingStatusRequestBody
         :param _request_timeout: timeout setting for this request. If one

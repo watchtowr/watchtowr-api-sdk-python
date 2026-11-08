@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictFloat
+from pydantic import StrictInt
 from watchtowr_api_sdk.models.create_organisation_whitelist_ip_dto import CreateOrganisationWhitelistIpDto
 from watchtowr_api_sdk.models.delete_whitelist_ip_data import DeleteWhitelistIpData
 from watchtowr_api_sdk.models.update_organisation_whitelist_ip_dto import UpdateOrganisationWhitelistIpDto
@@ -612,7 +612,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def delete_platform_api_whitelist_ip(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -631,7 +631,7 @@ class PlatformWhitelistingApi:
         Remove an IP address from the API whitelist. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -682,7 +682,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def delete_platform_api_whitelist_ip_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -701,7 +701,7 @@ class PlatformWhitelistingApi:
         Remove an IP address from the API whitelist. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -752,7 +752,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def delete_platform_api_whitelist_ip_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -771,7 +771,7 @@ class PlatformWhitelistingApi:
         Remove an IP address from the API whitelist. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -882,7 +882,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def delete_platform_dashboard_whitelist_ip(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -901,7 +901,7 @@ class PlatformWhitelistingApi:
         Remove an IP address from the dashboard whitelist. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -952,7 +952,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def delete_platform_dashboard_whitelist_ip_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -971,7 +971,7 @@ class PlatformWhitelistingApi:
         Remove an IP address from the dashboard whitelist. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1022,7 +1022,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def delete_platform_dashboard_whitelist_ip_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1041,7 +1041,7 @@ class PlatformWhitelistingApi:
         Remove an IP address from the dashboard whitelist. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2160,7 +2160,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def update_platform_api_whitelist_ip(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto,
         _request_timeout: Union[
             None,
@@ -2180,7 +2180,7 @@ class PlatformWhitelistingApi:
         Update an existing API whitelisted IP address. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param update_organisation_whitelist_ip_dto: (required)
         :type update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto
         :param _request_timeout: timeout setting for this request. If one
@@ -2235,7 +2235,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def update_platform_api_whitelist_ip_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto,
         _request_timeout: Union[
             None,
@@ -2255,7 +2255,7 @@ class PlatformWhitelistingApi:
         Update an existing API whitelisted IP address. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param update_organisation_whitelist_ip_dto: (required)
         :type update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto
         :param _request_timeout: timeout setting for this request. If one
@@ -2310,7 +2310,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def update_platform_api_whitelist_ip_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto,
         _request_timeout: Union[
             None,
@@ -2330,7 +2330,7 @@ class PlatformWhitelistingApi:
         Update an existing API whitelisted IP address. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param update_organisation_whitelist_ip_dto: (required)
         :type update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto
         :param _request_timeout: timeout setting for this request. If one
@@ -2741,7 +2741,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def update_platform_dashboard_whitelist_ip(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto,
         _request_timeout: Union[
             None,
@@ -2761,7 +2761,7 @@ class PlatformWhitelistingApi:
         Update an existing dashboard whitelisted IP address. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param update_organisation_whitelist_ip_dto: (required)
         :type update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto
         :param _request_timeout: timeout setting for this request. If one
@@ -2816,7 +2816,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def update_platform_dashboard_whitelist_ip_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto,
         _request_timeout: Union[
             None,
@@ -2836,7 +2836,7 @@ class PlatformWhitelistingApi:
         Update an existing dashboard whitelisted IP address. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param update_organisation_whitelist_ip_dto: (required)
         :type update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto
         :param _request_timeout: timeout setting for this request. If one
@@ -2891,7 +2891,7 @@ class PlatformWhitelistingApi:
     @validate_call
     def update_platform_dashboard_whitelist_ip_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto,
         _request_timeout: Union[
             None,
@@ -2911,7 +2911,7 @@ class PlatformWhitelistingApi:
         Update an existing dashboard whitelisted IP address. Admin role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param update_organisation_whitelist_ip_dto: (required)
         :type update_organisation_whitelist_ip_dto: UpdateOrganisationWhitelistIpDto
         :param _request_timeout: timeout setting for this request. If one

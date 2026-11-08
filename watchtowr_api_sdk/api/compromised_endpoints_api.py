@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.paginated_client_compromised_endpoint import PaginatedClientCompromisedEndpoint
@@ -43,7 +43,7 @@ class CompromisedEndpointsApi:
     @validate_call
     def get_list_compromised_endpoint_harvested_credentials(
         self,
-        id: Annotated[StrictFloat, Field(description="Compromised endpoint ID")],
+        id: Annotated[StrictInt, Field(description="Compromised endpoint ID")],
         page: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="Page number")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         query: Annotated[Optional[StrictStr], Field(description="Filter by username or URL (partial matching)")] = None,
@@ -68,7 +68,7 @@ class CompromisedEndpointsApi:
         List paginated harvested credentials for a specified compromised endpoint.
 
         :param id: Compromised endpoint ID (required)
-        :type id: float
+        :type id: int
         :param page: Page number
         :type page: float
         :param page_size: Number of items per page
@@ -136,7 +136,7 @@ class CompromisedEndpointsApi:
     @validate_call
     def get_list_compromised_endpoint_harvested_credentials_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="Compromised endpoint ID")],
+        id: Annotated[StrictInt, Field(description="Compromised endpoint ID")],
         page: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="Page number")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         query: Annotated[Optional[StrictStr], Field(description="Filter by username or URL (partial matching)")] = None,
@@ -161,7 +161,7 @@ class CompromisedEndpointsApi:
         List paginated harvested credentials for a specified compromised endpoint.
 
         :param id: Compromised endpoint ID (required)
-        :type id: float
+        :type id: int
         :param page: Page number
         :type page: float
         :param page_size: Number of items per page
@@ -229,7 +229,7 @@ class CompromisedEndpointsApi:
     @validate_call
     def get_list_compromised_endpoint_harvested_credentials_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="Compromised endpoint ID")],
+        id: Annotated[StrictInt, Field(description="Compromised endpoint ID")],
         page: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="Page number")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         query: Annotated[Optional[StrictStr], Field(description="Filter by username or URL (partial matching)")] = None,
@@ -254,7 +254,7 @@ class CompromisedEndpointsApi:
         List paginated harvested credentials for a specified compromised endpoint.
 
         :param id: Compromised endpoint ID (required)
-        :type id: float
+        :type id: int
         :param page: Page number
         :type page: float
         :param page_size: Number of items per page

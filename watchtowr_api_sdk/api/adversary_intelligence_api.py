@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictFloat, StrictStr
+from pydantic import Field, StrictFloat, StrictInt, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_adversary_intel_data import ClientAdversaryIntelData
@@ -43,7 +43,7 @@ class AdversaryIntelligenceApi:
     @validate_call
     def get_adversary_intelligence_details(
         self,
-        attacker_id: Annotated[StrictFloat, Field(description="The numeric attacker ID of the adversary to retrieve.")],
+        attacker_id: Annotated[StrictInt, Field(description="The numeric attacker ID of the adversary to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -62,7 +62,7 @@ class AdversaryIntelligenceApi:
         Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
 
         :param attacker_id: The numeric attacker ID of the adversary to retrieve. (required)
-        :type attacker_id: float
+        :type attacker_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -113,7 +113,7 @@ class AdversaryIntelligenceApi:
     @validate_call
     def get_adversary_intelligence_details_with_http_info(
         self,
-        attacker_id: Annotated[StrictFloat, Field(description="The numeric attacker ID of the adversary to retrieve.")],
+        attacker_id: Annotated[StrictInt, Field(description="The numeric attacker ID of the adversary to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -132,7 +132,7 @@ class AdversaryIntelligenceApi:
         Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
 
         :param attacker_id: The numeric attacker ID of the adversary to retrieve. (required)
-        :type attacker_id: float
+        :type attacker_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -183,7 +183,7 @@ class AdversaryIntelligenceApi:
     @validate_call
     def get_adversary_intelligence_details_without_preload_content(
         self,
-        attacker_id: Annotated[StrictFloat, Field(description="The numeric attacker ID of the adversary to retrieve.")],
+        attacker_id: Annotated[StrictInt, Field(description="The numeric attacker ID of the adversary to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -202,7 +202,7 @@ class AdversaryIntelligenceApi:
         Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
 
         :param attacker_id: The numeric attacker ID of the adversary to retrieve. (required)
-        :type attacker_id: float
+        :type attacker_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of

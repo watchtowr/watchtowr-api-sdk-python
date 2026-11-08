@@ -45,7 +45,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.AdversaryIntelligenceApi(api_client)
-    attacker_id = 3.4 # float | The numeric attacker ID of the adversary to retrieve.
+    attacker_id = 56 # int | The numeric attacker ID of the adversary to retrieve.
 
     try:
         # Get Adversary Details
@@ -63,7 +63,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attacker_id** | **float**| The numeric attacker ID of the adversary to retrieve. | 
+ **attacker_id** | **int**| The numeric attacker ID of the adversary to retrieve. | 
 
 ### Return type
 

@@ -59,7 +59,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager asset to create a new note for.
+    id = 56 # int | The asset ID of the Package Manager asset to create a new note for.
     create_client_note_dto = watchtowr_api_sdk.CreateClientNoteDto() # CreateClientNoteDto | 
 
     try:
@@ -78,7 +78,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager asset to create a new note for. | 
+ **id** | **int**| The asset ID of the Package Manager asset to create a new note for. | 
  **create_client_note_dto** | [**CreateClientNoteDto**](CreateClientNoteDto.md)|  | 
 
 ### Return type
@@ -143,7 +143,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The Package Manager asset's ID.
+    id = 56 # int | The Package Manager asset's ID.
     asset_business_unit_ids_dto = watchtowr_api_sdk.AssetBusinessUnitIdsDTO() # AssetBusinessUnitIdsDTO | 
 
     try:
@@ -162,7 +162,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The Package Manager asset&#39;s ID. | 
+ **id** | **int**| The Package Manager asset&#39;s ID. | 
  **asset_business_unit_ids_dto** | [**AssetBusinessUnitIdsDTO**](AssetBusinessUnitIdsDTO.md)|  | 
 
 ### Return type
@@ -228,7 +228,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager asset to create a new custom property for.
+    id = 56 # int | The asset ID of the Package Manager asset to create a new custom property for.
     create_client_custom_property_dto = watchtowr_api_sdk.CreateClientCustomPropertyDto() # CreateClientCustomPropertyDto | 
 
     try:
@@ -247,7 +247,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager asset to create a new custom property for. | 
+ **id** | **int**| The asset ID of the Package Manager asset to create a new custom property for. | 
  **create_client_custom_property_dto** | [**CreateClientCustomPropertyDto**](CreateClientCustomPropertyDto.md)|  | 
 
 ### Return type
@@ -312,8 +312,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of a Package Manager asset with a note to delete.
-    note_id = 3.4 # float | The ID of the note to delete.
+    id = 56 # int | The asset ID of a Package Manager asset with a note to delete.
+    note_id = 56 # int | The ID of the note to delete.
 
     try:
         # Delete Note
@@ -331,8 +331,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Package Manager asset with a note to delete. | 
- **note_id** | **float**| The ID of the note to delete. | 
+ **id** | **int**| The asset ID of a Package Manager asset with a note to delete. | 
+ **note_id** | **int**| The ID of the note to delete. | 
 
 ### Return type
 
@@ -395,8 +395,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of a Package Manager asset with a custom property to delete.
-    custom_property_id = 3.4 # float | The ID of the custom property to delete.
+    id = 56 # int | The asset ID of a Package Manager asset with a custom property to delete.
+    custom_property_id = 56 # int | The ID of the custom property to delete.
 
     try:
         # Delete Custom Property
@@ -414,8 +414,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Package Manager asset with a custom property to delete. | 
- **custom_property_id** | **float**| The ID of the custom property to delete. | 
+ **id** | **int**| The asset ID of a Package Manager asset with a custom property to delete. | 
+ **custom_property_id** | **int**| The ID of the custom property to delete. | 
 
 ### Return type
 
@@ -478,7 +478,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager to retrieve changelog for.
+    id = 56 # int | The asset ID of the Package Manager to retrieve changelog for.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -498,7 +498,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager to retrieve changelog for. | 
+ **id** | **int**| The asset ID of the Package Manager to retrieve changelog for. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -564,7 +564,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager asset to get.
+    id = 56 # int | The asset ID of the Package Manager asset to get.
 
     try:
         # Get Package Manager
@@ -582,7 +582,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager asset to get. | 
+ **id** | **int**| The asset ID of the Package Manager asset to get. | 
 
 ### Return type
 
@@ -646,7 +646,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager asset to list notes for.
+    id = 56 # int | The asset ID of the Package Manager asset to list notes for.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -666,7 +666,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager asset to list notes for. | 
+ **id** | **int**| The asset ID of the Package Manager asset to list notes for. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -731,7 +731,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager asset to list custom properties of.
+    id = 56 # int | The asset ID of the Package Manager asset to list custom properties of.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -751,7 +751,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager asset to list custom properties of. | 
+ **id** | **int**| The asset ID of the Package Manager asset to list custom properties of. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -916,7 +916,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager to set criticality for.
+    id = 56 # int | The asset ID of the Package Manager to set criticality for.
     set_criticality_dto = watchtowr_api_sdk.SetCriticalityDto() # SetCriticalityDto | 
 
     try:
@@ -935,7 +935,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager to set criticality for. | 
+ **id** | **int**| The asset ID of the Package Manager to set criticality for. | 
  **set_criticality_dto** | [**SetCriticalityDto**](SetCriticalityDto.md)|  | 
 
 ### Return type
@@ -1001,7 +1001,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The Package Manager asset's ID.
+    id = 56 # int | The Package Manager asset's ID.
     business_unit_ids = ['business_unit_ids_example'] # List[str] | List of comma-seperated business unit IDs to unassign from the asset.
 
     try:
@@ -1020,7 +1020,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The Package Manager asset&#39;s ID. | 
+ **id** | **int**| The Package Manager asset&#39;s ID. | 
  **business_unit_ids** | [**List[str]**](str.md)| List of comma-seperated business unit IDs to unassign from the asset. | 
 
 ### Return type
@@ -1086,8 +1086,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of a Package Manager asset with a note to update.
-    note_id = 3.4 # float | The ID of the note to update.
+    id = 56 # int | The asset ID of a Package Manager asset with a note to update.
+    note_id = 56 # int | The ID of the note to update.
     create_client_note_dto = watchtowr_api_sdk.CreateClientNoteDto() # CreateClientNoteDto | 
 
     try:
@@ -1106,8 +1106,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Package Manager asset with a note to update. | 
- **note_id** | **float**| The ID of the note to update. | 
+ **id** | **int**| The asset ID of a Package Manager asset with a note to update. | 
+ **note_id** | **int**| The ID of the note to update. | 
  **create_client_note_dto** | [**CreateClientNoteDto**](CreateClientNoteDto.md)|  | 
 
 ### Return type
@@ -1172,7 +1172,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of the Package Manager asset to update the status of.
+    id = 56 # int | The asset ID of the Package Manager asset to update the status of.
     update_client_next_gen_asset_status_dto = watchtowr_api_sdk.UpdateClientNextGenAssetStatusDto() # UpdateClientNextGenAssetStatusDto | 
 
     try:
@@ -1191,7 +1191,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Package Manager asset to update the status of. | 
+ **id** | **int**| The asset ID of the Package Manager asset to update the status of. | 
  **update_client_next_gen_asset_status_dto** | [**UpdateClientNextGenAssetStatusDto**](UpdateClientNextGenAssetStatusDto.md)|  | 
 
 ### Return type
@@ -1255,8 +1255,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PackageManagersApi(api_client)
-    id = 3.4 # float | The asset ID of a Package Manager asset with a custom property to update.
-    custom_property_id = 3.4 # float | The ID of the custom property to update.
+    id = 56 # int | The asset ID of a Package Manager asset with a custom property to update.
+    custom_property_id = 56 # int | The ID of the custom property to update.
     update_client_custom_property_dto = watchtowr_api_sdk.UpdateClientCustomPropertyDto() # UpdateClientCustomPropertyDto | 
 
     try:
@@ -1275,8 +1275,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Package Manager asset with a custom property to update. | 
- **custom_property_id** | **float**| The ID of the custom property to update. | 
+ **id** | **int**| The asset ID of a Package Manager asset with a custom property to update. | 
+ **custom_property_id** | **int**| The ID of the custom property to update. | 
  **update_client_custom_property_dto** | [**UpdateClientCustomPropertyDto**](UpdateClientCustomPropertyDto.md)|  | 
 
 ### Return type

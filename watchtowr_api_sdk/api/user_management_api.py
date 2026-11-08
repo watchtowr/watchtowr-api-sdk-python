@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.delete_user_response_data import DeleteUserResponseData
@@ -48,7 +48,7 @@ class UserManagementApi:
     @validate_call
     def delete_user(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -67,7 +67,7 @@ class UserManagementApi:
         Delete a user from the platform. This action is irreversible. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -118,7 +118,7 @@ class UserManagementApi:
     @validate_call
     def delete_user_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -137,7 +137,7 @@ class UserManagementApi:
         Delete a user from the platform. This action is irreversible. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -188,7 +188,7 @@ class UserManagementApi:
     @validate_call
     def delete_user_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -207,7 +207,7 @@ class UserManagementApi:
         Delete a user from the platform. This action is irreversible. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -318,7 +318,7 @@ class UserManagementApi:
     @validate_call
     def get_user_details(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -337,7 +337,7 @@ class UserManagementApi:
         Get detailed information about a specific user. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -388,7 +388,7 @@ class UserManagementApi:
     @validate_call
     def get_user_details_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -407,7 +407,7 @@ class UserManagementApi:
         Get detailed information about a specific user. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -458,7 +458,7 @@ class UserManagementApi:
     @validate_call
     def get_user_details_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -477,7 +477,7 @@ class UserManagementApi:
         Get detailed information about a specific user. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1276,7 +1276,7 @@ class UserManagementApi:
     @validate_call
     def update_user(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         user_agent: StrictStr,
         update_client_user_body_dto: UpdateClientUserBodyDto,
         _request_timeout: Union[
@@ -1297,7 +1297,7 @@ class UserManagementApi:
         Update user details including locked status, role, and business unit assignments. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param user_agent: (required)
         :type user_agent: str
         :param update_client_user_body_dto: (required)
@@ -1355,7 +1355,7 @@ class UserManagementApi:
     @validate_call
     def update_user_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         user_agent: StrictStr,
         update_client_user_body_dto: UpdateClientUserBodyDto,
         _request_timeout: Union[
@@ -1376,7 +1376,7 @@ class UserManagementApi:
         Update user details including locked status, role, and business unit assignments. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param user_agent: (required)
         :type user_agent: str
         :param update_client_user_body_dto: (required)
@@ -1434,7 +1434,7 @@ class UserManagementApi:
     @validate_call
     def update_user_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         user_agent: StrictStr,
         update_client_user_body_dto: UpdateClientUserBodyDto,
         _request_timeout: Union[
@@ -1455,7 +1455,7 @@ class UserManagementApi:
         Update user details including locked status, role, and business unit assignments. Administrator role required.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param user_agent: (required)
         :type user_agent: str
         :param update_client_user_body_dto: (required)

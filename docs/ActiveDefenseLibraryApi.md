@@ -46,7 +46,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.ActiveDefenseLibraryApi(api_client)
-    rule_id = 3.4 # float | The numeric rule ID of the Active Defense Library rule to retrieve.
+    rule_id = 56 # int | The numeric rule ID of the Active Defense Library rule to retrieve.
     mode = 'mode_example' # str | Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422. (optional)
 
     try:
@@ -65,7 +65,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **rule_id** | **float**| The numeric rule ID of the Active Defense Library rule to retrieve. | 
+ **rule_id** | **int**| The numeric rule ID of the Active Defense Library rule to retrieve. | 
  **mode** | **str**| Enforcement mode for the returned rule payloads. &#x60;block&#x60; (default) returns block-enforcing rules; &#x60;alert&#x60; returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422. | [optional] 
 
 ### Return type
@@ -130,7 +130,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.ActiveDefenseLibraryApi(api_client)
-    rule_id = 3.4 # float | The numeric rule ID of the Active Defense Library rule.
+    rule_id = 56 # int | The numeric rule ID of the Active Defense Library rule.
     provider = 'provider_example' # str | The WAF provider whose rule template should be returned.
     mode = 'mode_example' # str | Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422. (optional)
 
@@ -150,7 +150,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **rule_id** | **float**| The numeric rule ID of the Active Defense Library rule. | 
+ **rule_id** | **int**| The numeric rule ID of the Active Defense Library rule. | 
  **provider** | **str**| The WAF provider whose rule template should be returned. | 
  **mode** | **str**| Enforcement mode for the returned rule payloads. &#x60;block&#x60; (default) returns block-enforcing rules; &#x60;alert&#x60; returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422. | [optional] 
 

@@ -60,7 +60,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to create a new custom property for.
+    id = 56 # int | The ID of the finding to create a new custom property for.
     create_client_custom_property_dto = watchtowr_api_sdk.CreateClientCustomPropertyDto() # CreateClientCustomPropertyDto | 
 
     try:
@@ -79,7 +79,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to create a new custom property for. | 
+ **id** | **int**| The ID of the finding to create a new custom property for. | 
  **create_client_custom_property_dto** | [**CreateClientCustomPropertyDto**](CreateClientCustomPropertyDto.md)|  | 
 
 ### Return type
@@ -144,7 +144,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to create a manual ticket for.
+    id = 56 # int | The ID of the finding to create a manual ticket for.
     create_client_finding_manual_ticket_request_body = watchtowr_api_sdk.CreateClientFindingManualTicketRequestBody() # CreateClientFindingManualTicketRequestBody | 
 
     try:
@@ -163,7 +163,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to create a manual ticket for. | 
+ **id** | **int**| The ID of the finding to create a manual ticket for. | 
  **create_client_finding_manual_ticket_request_body** | [**CreateClientFindingManualTicketRequestBody**](CreateClientFindingManualTicketRequestBody.md)|  | 
 
 ### Return type
@@ -229,7 +229,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to create a note for.
+    id = 56 # int | The ID of the finding to create a note for.
     create_client_note_dto = watchtowr_api_sdk.CreateClientNoteDto() # CreateClientNoteDto | 
 
     try:
@@ -248,7 +248,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to create a note for. | 
+ **id** | **int**| The ID of the finding to create a note for. | 
  **create_client_note_dto** | [**CreateClientNoteDto**](CreateClientNoteDto.md)|  | 
 
 ### Return type
@@ -313,8 +313,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to delete a custom property of.
-    custom_property_id = 3.4 # float | The ID of the custom property to delete.
+    id = 56 # int | The ID of the finding to delete a custom property of.
+    custom_property_id = 56 # int | The ID of the custom property to delete.
 
     try:
         # Delete Custom Property
@@ -332,8 +332,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to delete a custom property of. | 
- **custom_property_id** | **float**| The ID of the custom property to delete. | 
+ **id** | **int**| The ID of the finding to delete a custom property of. | 
+ **custom_property_id** | **int**| The ID of the custom property to delete. | 
 
 ### Return type
 
@@ -395,8 +395,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding that contains the note.
-    note_id = 3.4 # float | The ID of the note to delete.
+    id = 56 # int | The ID of the finding that contains the note.
+    note_id = 56 # int | The ID of the note to delete.
 
     try:
         # Delete Finding Note
@@ -414,8 +414,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding that contains the note. | 
- **note_id** | **float**| The ID of the note to delete. | 
+ **id** | **int**| The ID of the finding that contains the note. | 
+ **note_id** | **int**| The ID of the note to delete. | 
 
 ### Return type
 
@@ -477,7 +477,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to export.
+    id = 56 # int | The ID of the finding to export.
 
     try:
         # Export Finding PDF
@@ -493,7 +493,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to export. | 
+ **id** | **int**| The ID of the finding to export. | 
 
 ### Return type
 
@@ -630,7 +630,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to list custom properties of.
+    id = 56 # int | The ID of the finding to list custom properties of.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -650,7 +650,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to list custom properties of. | 
+ **id** | **int**| The ID of the finding to list custom properties of. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -715,7 +715,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to retrieve.
+    id = 56 # int | The ID of the finding to retrieve.
 
     try:
         # Get Finding Details
@@ -733,7 +733,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to retrieve. | 
+ **id** | **int**| The ID of the finding to retrieve. | 
 
 ### Return type
 
@@ -796,7 +796,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to list notes for.
+    id = 56 # int | The ID of the finding to list notes for.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -816,7 +816,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to list notes for. | 
+ **id** | **int**| The ID of the finding to list notes for. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -1003,7 +1003,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    finding_id = 3.4 # float | The ID of the finding to retest.
+    finding_id = 56 # int | The ID of the finding to retest.
     include_dns_connected = true # bool | Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together. (optional)
 
     try:
@@ -1022,7 +1022,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **finding_id** | **float**| The ID of the finding to retest. | 
+ **finding_id** | **int**| The ID of the finding to retest. | 
  **include_dns_connected** | **bool**| Include DNS-connected findings with the same vulnerability type in the retest. When enabled, the system will identify all findings with the same KB entry on assets connected via DNS A records (up to 10 findings total) and retest them together. | [optional] 
 
 ### Return type
@@ -1089,8 +1089,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to update a custom property of.
-    custom_property_id = 3.4 # float | The ID of the custom property to update.
+    id = 56 # int | The ID of the finding to update a custom property of.
+    custom_property_id = 56 # int | The ID of the custom property to update.
     update_client_custom_property_dto = watchtowr_api_sdk.UpdateClientCustomPropertyDto() # UpdateClientCustomPropertyDto | 
 
     try:
@@ -1109,8 +1109,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to update a custom property of. | 
- **custom_property_id** | **float**| The ID of the custom property to update. | 
+ **id** | **int**| The ID of the finding to update a custom property of. | 
+ **custom_property_id** | **int**| The ID of the custom property to update. | 
  **update_client_custom_property_dto** | [**UpdateClientCustomPropertyDto**](UpdateClientCustomPropertyDto.md)|  | 
 
 ### Return type
@@ -1175,8 +1175,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding that contains the note.
-    note_id = 3.4 # float | The ID of the note to update.
+    id = 56 # int | The ID of the finding that contains the note.
+    note_id = 56 # int | The ID of the note to update.
     create_client_note_dto = watchtowr_api_sdk.CreateClientNoteDto() # CreateClientNoteDto | 
 
     try:
@@ -1195,8 +1195,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding that contains the note. | 
- **note_id** | **float**| The ID of the note to update. | 
+ **id** | **int**| The ID of the finding that contains the note. | 
+ **note_id** | **int**| The ID of the note to update. | 
  **create_client_note_dto** | [**CreateClientNoteDto**](CreateClientNoteDto.md)|  | 
 
 ### Return type
@@ -1262,7 +1262,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to update.
+    id = 56 # int | The ID of the finding to update.
     update_client_finding_state_request_body = watchtowr_api_sdk.UpdateClientFindingStateRequestBody() # UpdateClientFindingStateRequestBody | 
 
     try:
@@ -1281,7 +1281,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to update. | 
+ **id** | **int**| The ID of the finding to update. | 
  **update_client_finding_state_request_body** | [**UpdateClientFindingStateRequestBody**](UpdateClientFindingStateRequestBody.md)|  | 
 
 ### Return type
@@ -1347,7 +1347,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.FindingsApi(api_client)
-    id = 3.4 # float | The ID of the finding to update.
+    id = 56 # int | The ID of the finding to update.
     update_client_finding_status_request_body = watchtowr_api_sdk.UpdateClientFindingStatusRequestBody() # UpdateClientFindingStatusRequestBody | 
 
     try:
@@ -1366,7 +1366,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the finding to update. | 
+ **id** | **int**| The ID of the finding to update. | 
  **update_client_finding_status_request_body** | [**UpdateClientFindingStatusRequestBody**](UpdateClientFindingStatusRequestBody.md)|  | 
 
 ### Return type

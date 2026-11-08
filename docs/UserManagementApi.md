@@ -48,7 +48,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.UserManagementApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
 
     try:
         # Delete User
@@ -66,7 +66,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
 
 ### Return type
 
@@ -129,7 +129,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.UserManagementApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
 
     try:
         # Get User Details
@@ -147,7 +147,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
 
 ### Return type
 
@@ -389,7 +389,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.UserManagementApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
     user_agent = 'user_agent_example' # str | 
     update_client_user_body_dto = watchtowr_api_sdk.UpdateClientUserBodyDto() # UpdateClientUserBodyDto | 
 
@@ -409,7 +409,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
  **user_agent** | **str**|  | 
  **update_client_user_body_dto** | [**UpdateClientUserBodyDto**](UpdateClientUserBodyDto.md)|  | 
 

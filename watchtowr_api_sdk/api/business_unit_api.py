@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictFloat, StrictStr
+from pydantic import Field, StrictFloat, StrictInt, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_business_unit_data import ClientBusinessUnitData
@@ -334,7 +334,7 @@ class BusinessUnitApi:
     @validate_call
     def create_business_unit_rule(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to create a rule for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to create a rule for.")],
         create_client_business_unit_rule_dto: CreateClientBusinessUnitRuleDto,
         _request_timeout: Union[
             None,
@@ -354,7 +354,7 @@ class BusinessUnitApi:
         Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
         :param id: The ID of the business unit to create a rule for. (required)
-        :type id: float
+        :type id: int
         :param create_client_business_unit_rule_dto: (required)
         :type create_client_business_unit_rule_dto: CreateClientBusinessUnitRuleDto
         :param _request_timeout: timeout setting for this request. If one
@@ -409,7 +409,7 @@ class BusinessUnitApi:
     @validate_call
     def create_business_unit_rule_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to create a rule for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to create a rule for.")],
         create_client_business_unit_rule_dto: CreateClientBusinessUnitRuleDto,
         _request_timeout: Union[
             None,
@@ -429,7 +429,7 @@ class BusinessUnitApi:
         Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
         :param id: The ID of the business unit to create a rule for. (required)
-        :type id: float
+        :type id: int
         :param create_client_business_unit_rule_dto: (required)
         :type create_client_business_unit_rule_dto: CreateClientBusinessUnitRuleDto
         :param _request_timeout: timeout setting for this request. If one
@@ -484,7 +484,7 @@ class BusinessUnitApi:
     @validate_call
     def create_business_unit_rule_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to create a rule for.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to create a rule for.")],
         create_client_business_unit_rule_dto: CreateClientBusinessUnitRuleDto,
         _request_timeout: Union[
             None,
@@ -504,7 +504,7 @@ class BusinessUnitApi:
         Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
         :param id: The ID of the business unit to create a rule for. (required)
-        :type id: float
+        :type id: int
         :param create_client_business_unit_rule_dto: (required)
         :type create_client_business_unit_rule_dto: CreateClientBusinessUnitRuleDto
         :param _request_timeout: timeout setting for this request. If one
@@ -635,7 +635,7 @@ class BusinessUnitApi:
     @validate_call
     def delete_business_unit(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -654,7 +654,7 @@ class BusinessUnitApi:
         Delete an existing business unit.
 
         :param id: The ID of the business unit to delete. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -705,7 +705,7 @@ class BusinessUnitApi:
     @validate_call
     def delete_business_unit_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -724,7 +724,7 @@ class BusinessUnitApi:
         Delete an existing business unit.
 
         :param id: The ID of the business unit to delete. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -775,7 +775,7 @@ class BusinessUnitApi:
     @validate_call
     def delete_business_unit_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -794,7 +794,7 @@ class BusinessUnitApi:
         Delete an existing business unit.
 
         :param id: The ID of the business unit to delete. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -905,8 +905,8 @@ class BusinessUnitApi:
     @validate_call
     def delete_business_unit_rule(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit.")],
-        rule_id: Annotated[StrictFloat, Field(description="The ID of the rule to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit.")],
+        rule_id: Annotated[StrictInt, Field(description="The ID of the rule to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -925,9 +925,9 @@ class BusinessUnitApi:
         Delete an existing rule for a specific business unit.
 
         :param id: The ID of the business unit. (required)
-        :type id: float
+        :type id: int
         :param rule_id: The ID of the rule to delete. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -979,8 +979,8 @@ class BusinessUnitApi:
     @validate_call
     def delete_business_unit_rule_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit.")],
-        rule_id: Annotated[StrictFloat, Field(description="The ID of the rule to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit.")],
+        rule_id: Annotated[StrictInt, Field(description="The ID of the rule to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -999,9 +999,9 @@ class BusinessUnitApi:
         Delete an existing rule for a specific business unit.
 
         :param id: The ID of the business unit. (required)
-        :type id: float
+        :type id: int
         :param rule_id: The ID of the rule to delete. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1053,8 +1053,8 @@ class BusinessUnitApi:
     @validate_call
     def delete_business_unit_rule_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit.")],
-        rule_id: Annotated[StrictFloat, Field(description="The ID of the rule to delete.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit.")],
+        rule_id: Annotated[StrictInt, Field(description="The ID of the rule to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1073,9 +1073,9 @@ class BusinessUnitApi:
         Delete an existing rule for a specific business unit.
 
         :param id: The ID of the business unit. (required)
-        :type id: float
+        :type id: int
         :param rule_id: The ID of the rule to delete. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1190,7 +1190,7 @@ class BusinessUnitApi:
     @validate_call
     def get_business_unit_details(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         rule_page: Annotated[Optional[StrictFloat], Field(description="Page number for rules pagination")] = None,
         rule_page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="Page size for rules pagination")] = None,
         _request_timeout: Union[
@@ -1211,7 +1211,7 @@ class BusinessUnitApi:
         Get the details of a specific business unit including paginated rules.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param rule_page: Page number for rules pagination
         :type rule_page: float
         :param rule_page_size: Page size for rules pagination
@@ -1268,7 +1268,7 @@ class BusinessUnitApi:
     @validate_call
     def get_business_unit_details_with_http_info(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         rule_page: Annotated[Optional[StrictFloat], Field(description="Page number for rules pagination")] = None,
         rule_page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="Page size for rules pagination")] = None,
         _request_timeout: Union[
@@ -1289,7 +1289,7 @@ class BusinessUnitApi:
         Get the details of a specific business unit including paginated rules.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param rule_page: Page number for rules pagination
         :type rule_page: float
         :param rule_page_size: Page size for rules pagination
@@ -1346,7 +1346,7 @@ class BusinessUnitApi:
     @validate_call
     def get_business_unit_details_without_preload_content(
         self,
-        id: StrictFloat,
+        id: StrictInt,
         rule_page: Annotated[Optional[StrictFloat], Field(description="Page number for rules pagination")] = None,
         rule_page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="Page size for rules pagination")] = None,
         _request_timeout: Union[
@@ -1367,7 +1367,7 @@ class BusinessUnitApi:
         Get the details of a specific business unit including paginated rules.
 
         :param id: (required)
-        :type id: float
+        :type id: int
         :param rule_page: Page number for rules pagination
         :type rule_page: float
         :param rule_page_size: Page size for rules pagination
@@ -1898,7 +1898,7 @@ class BusinessUnitApi:
     @validate_call
     def update_business_unit(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to update.")],
         update_client_business_unit_dto: UpdateClientBusinessUnitDto,
         _request_timeout: Union[
             None,
@@ -1918,7 +1918,7 @@ class BusinessUnitApi:
         Update an existing business unit with name, description, type, parent, and user assignments.
 
         :param id: The ID of the business unit to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_business_unit_dto: (required)
         :type update_client_business_unit_dto: UpdateClientBusinessUnitDto
         :param _request_timeout: timeout setting for this request. If one
@@ -1973,7 +1973,7 @@ class BusinessUnitApi:
     @validate_call
     def update_business_unit_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to update.")],
         update_client_business_unit_dto: UpdateClientBusinessUnitDto,
         _request_timeout: Union[
             None,
@@ -1993,7 +1993,7 @@ class BusinessUnitApi:
         Update an existing business unit with name, description, type, parent, and user assignments.
 
         :param id: The ID of the business unit to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_business_unit_dto: (required)
         :type update_client_business_unit_dto: UpdateClientBusinessUnitDto
         :param _request_timeout: timeout setting for this request. If one
@@ -2048,7 +2048,7 @@ class BusinessUnitApi:
     @validate_call
     def update_business_unit_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the business unit to update.")],
+        id: Annotated[StrictInt, Field(description="The ID of the business unit to update.")],
         update_client_business_unit_dto: UpdateClientBusinessUnitDto,
         _request_timeout: Union[
             None,
@@ -2068,7 +2068,7 @@ class BusinessUnitApi:
         Update an existing business unit with name, description, type, parent, and user assignments.
 
         :param id: The ID of the business unit to update. (required)
-        :type id: float
+        :type id: int
         :param update_client_business_unit_dto: (required)
         :type update_client_business_unit_dto: UpdateClientBusinessUnitDto
         :param _request_timeout: timeout setting for this request. If one

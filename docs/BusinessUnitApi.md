@@ -133,7 +133,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.BusinessUnitApi(api_client)
-    id = 3.4 # float | The ID of the business unit to create a rule for.
+    id = 56 # int | The ID of the business unit to create a rule for.
     create_client_business_unit_rule_dto = watchtowr_api_sdk.CreateClientBusinessUnitRuleDto() # CreateClientBusinessUnitRuleDto | 
 
     try:
@@ -152,7 +152,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the business unit to create a rule for. | 
+ **id** | **int**| The ID of the business unit to create a rule for. | 
  **create_client_business_unit_rule_dto** | [**CreateClientBusinessUnitRuleDto**](CreateClientBusinessUnitRuleDto.md)|  | 
 
 ### Return type
@@ -217,7 +217,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.BusinessUnitApi(api_client)
-    id = 3.4 # float | The ID of the business unit to delete.
+    id = 56 # int | The ID of the business unit to delete.
 
     try:
         # Delete Business Unit
@@ -235,7 +235,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the business unit to delete. | 
+ **id** | **int**| The ID of the business unit to delete. | 
 
 ### Return type
 
@@ -298,8 +298,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.BusinessUnitApi(api_client)
-    id = 3.4 # float | The ID of the business unit.
-    rule_id = 3.4 # float | The ID of the rule to delete.
+    id = 56 # int | The ID of the business unit.
+    rule_id = 56 # int | The ID of the rule to delete.
 
     try:
         # Delete Business Unit Rule
@@ -317,8 +317,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the business unit. | 
- **rule_id** | **float**| The ID of the rule to delete. | 
+ **id** | **int**| The ID of the business unit. | 
+ **rule_id** | **int**| The ID of the rule to delete. | 
 
 ### Return type
 
@@ -381,7 +381,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.BusinessUnitApi(api_client)
-    id = 3.4 # float | 
+    id = 56 # int | 
     rule_page = 1 # float | Page number for rules pagination (optional)
     rule_page_size = 10 # float | Page size for rules pagination (optional)
 
@@ -401,7 +401,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**|  | 
+ **id** | **int**|  | 
  **rule_page** | **float**| Page number for rules pagination | [optional] 
  **rule_page_size** | **float**| Page size for rules pagination | [optional] 
 
@@ -558,7 +558,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.BusinessUnitApi(api_client)
-    id = 3.4 # float | The ID of the business unit to update.
+    id = 56 # int | The ID of the business unit to update.
     update_client_business_unit_dto = watchtowr_api_sdk.UpdateClientBusinessUnitDto() # UpdateClientBusinessUnitDto | 
 
     try:
@@ -577,7 +577,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the business unit to update. | 
+ **id** | **int**| The ID of the business unit to update. | 
  **update_client_business_unit_dto** | [**UpdateClientBusinessUnitDto**](UpdateClientBusinessUnitDto.md)|  | 
 
 ### Return type

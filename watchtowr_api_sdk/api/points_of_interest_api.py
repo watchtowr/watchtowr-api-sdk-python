@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictBool, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.paginated_point_of_interest import PaginatedPointOfInterest
@@ -44,7 +44,7 @@ class PointsOfInterestApi:
     @validate_call
     def convert_poi_to_finding(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the Point of Interest to convert to a finding.")],
+        id: Annotated[StrictInt, Field(description="The ID of the Point of Interest to convert to a finding.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,7 +63,7 @@ class PointsOfInterestApi:
         Convert a Point of Interest to a finding. The POI must exist and not already have a finding associated with it.
 
         :param id: The ID of the Point of Interest to convert to a finding. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -115,7 +115,7 @@ class PointsOfInterestApi:
     @validate_call
     def convert_poi_to_finding_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the Point of Interest to convert to a finding.")],
+        id: Annotated[StrictInt, Field(description="The ID of the Point of Interest to convert to a finding.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -134,7 +134,7 @@ class PointsOfInterestApi:
         Convert a Point of Interest to a finding. The POI must exist and not already have a finding associated with it.
 
         :param id: The ID of the Point of Interest to convert to a finding. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -186,7 +186,7 @@ class PointsOfInterestApi:
     @validate_call
     def convert_poi_to_finding_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the Point of Interest to convert to a finding.")],
+        id: Annotated[StrictInt, Field(description="The ID of the Point of Interest to convert to a finding.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -205,7 +205,7 @@ class PointsOfInterestApi:
         Convert a Point of Interest to a finding. The POI must exist and not already have a finding associated with it.
 
         :param id: The ID of the Point of Interest to convert to a finding. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of

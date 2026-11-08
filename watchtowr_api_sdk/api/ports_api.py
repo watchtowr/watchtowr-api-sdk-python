@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictBool, StrictFloat, StrictStr
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_port_data import ClientPortData
@@ -44,7 +44,7 @@ class PortsApi:
     @validate_call
     def get_asset_port_details(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Port to get.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Port to get.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,7 +63,7 @@ class PortsApi:
         Get the details of a specific Port asset.
 
         :param id: The asset ID of a Port to get. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -114,7 +114,7 @@ class PortsApi:
     @validate_call
     def get_asset_port_details_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Port to get.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Port to get.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -133,7 +133,7 @@ class PortsApi:
         Get the details of a specific Port asset.
 
         :param id: The asset ID of a Port to get. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -184,7 +184,7 @@ class PortsApi:
     @validate_call
     def get_asset_port_details_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Port to get.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Port to get.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -203,7 +203,7 @@ class PortsApi:
         Get the details of a specific Port asset.
 
         :param id: The asset ID of a Port to get. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of

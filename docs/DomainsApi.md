@@ -62,7 +62,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The Domain asset's ID.
+    id = 56 # int | The Domain asset's ID.
     hostname_business_unit_ids_dto = watchtowr_api_sdk.HostnameBusinessUnitIDsDTO() # HostnameBusinessUnitIDsDTO | 
 
     try:
@@ -81,7 +81,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The Domain asset&#39;s ID. | 
+ **id** | **int**| The Domain asset&#39;s ID. | 
  **hostname_business_unit_ids_dto** | [**HostnameBusinessUnitIDsDTO**](HostnameBusinessUnitIDsDTO.md)|  | 
 
 ### Return type
@@ -147,7 +147,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to create a new note for.
+    id = 56 # int | The asset ID of the Domain to create a new note for.
     create_client_note_dto = watchtowr_api_sdk.CreateClientNoteDto() # CreateClientNoteDto | 
 
     try:
@@ -166,7 +166,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to create a new note for. | 
+ **id** | **int**| The asset ID of the Domain to create a new note for. | 
  **create_client_note_dto** | [**CreateClientNoteDto**](CreateClientNoteDto.md)|  | 
 
 ### Return type
@@ -230,7 +230,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to create a new custom property for.
+    id = 56 # int | The asset ID of the Domain to create a new custom property for.
     create_client_custom_property_dto = watchtowr_api_sdk.CreateClientCustomPropertyDto() # CreateClientCustomPropertyDto | 
 
     try:
@@ -249,7 +249,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to create a new custom property for. | 
+ **id** | **int**| The asset ID of the Domain to create a new custom property for. | 
  **create_client_custom_property_dto** | [**CreateClientCustomPropertyDto**](CreateClientCustomPropertyDto.md)|  | 
 
 ### Return type
@@ -314,8 +314,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of a Domain with a note to delete.
-    note_id = 3.4 # float | The ID of the note to delete.
+    id = 56 # int | The asset ID of a Domain with a note to delete.
+    note_id = 56 # int | The ID of the note to delete.
 
     try:
         # Delete Note
@@ -333,8 +333,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Domain with a note to delete. | 
- **note_id** | **float**| The ID of the note to delete. | 
+ **id** | **int**| The asset ID of a Domain with a note to delete. | 
+ **note_id** | **int**| The ID of the note to delete. | 
 
 ### Return type
 
@@ -396,8 +396,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of a Domain with a custom property to delete.
-    custom_property_id = 3.4 # float | The ID of the custom property to delete.
+    id = 56 # int | The asset ID of a Domain with a custom property to delete.
+    custom_property_id = 56 # int | The ID of the custom property to delete.
 
     try:
         # Delete Custom Property
@@ -415,8 +415,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Domain with a custom property to delete. | 
- **custom_property_id** | **float**| The ID of the custom property to delete. | 
+ **id** | **int**| The asset ID of a Domain with a custom property to delete. | 
+ **custom_property_id** | **int**| The ID of the custom property to delete. | 
 
 ### Return type
 
@@ -479,7 +479,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to retrieve changelog for.
+    id = 56 # int | The asset ID of the Domain to retrieve changelog for.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -499,7 +499,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to retrieve changelog for. | 
+ **id** | **int**| The asset ID of the Domain to retrieve changelog for. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -565,7 +565,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to retrieve.
+    id = 56 # int | The asset ID of the Domain to retrieve.
 
     try:
         # Get Domain Details
@@ -583,7 +583,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to retrieve. | 
+ **id** | **int**| The asset ID of the Domain to retrieve. | 
 
 ### Return type
 
@@ -647,7 +647,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to list DNS records of.
+    id = 56 # int | The asset ID of the Domain to list DNS records of.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -667,7 +667,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to list DNS records of. | 
+ **id** | **int**| The asset ID of the Domain to list DNS records of. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -731,7 +731,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the domain to retrieve engine settings for.
+    id = 56 # int | The asset ID of the domain to retrieve engine settings for.
 
     try:
         # Get Domain Engine Settings
@@ -749,7 +749,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the domain to retrieve engine settings for. | 
+ **id** | **int**| The asset ID of the domain to retrieve engine settings for. | 
 
 ### Return type
 
@@ -812,7 +812,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to list notes of.
+    id = 56 # int | The asset ID of the Domain to list notes of.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -832,7 +832,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to list notes of. | 
+ **id** | **int**| The asset ID of the Domain to list notes of. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -896,7 +896,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to list custom properties of.
+    id = 56 # int | The asset ID of the Domain to list custom properties of.
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 
@@ -916,7 +916,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to list custom properties of. | 
+ **id** | **int**| The asset ID of the Domain to list custom properties of. | 
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
 
@@ -1083,7 +1083,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to set criticality for.
+    id = 56 # int | The asset ID of the Domain to set criticality for.
     set_criticality_dto = watchtowr_api_sdk.SetCriticalityDto() # SetCriticalityDto | 
 
     try:
@@ -1102,7 +1102,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to set criticality for. | 
+ **id** | **int**| The asset ID of the Domain to set criticality for. | 
  **set_criticality_dto** | [**SetCriticalityDto**](SetCriticalityDto.md)|  | 
 
 ### Return type
@@ -1168,7 +1168,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The Domain asset's ID.
+    id = 56 # int | The Domain asset's ID.
     business_unit_ids = ['business_unit_ids_example'] # List[str] | List of comma-seperated business unit IDs to unassign from the asset.
     cascade_subdomain = 'cascade_subdomain_example' # str | Cascade business units to domain's subdomains
     cascade_ip = 'cascade_ip_example' # str | Cascade business units to domain's ipaddresses
@@ -1189,7 +1189,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The Domain asset&#39;s ID. | 
+ **id** | **int**| The Domain asset&#39;s ID. | 
  **business_unit_ids** | [**List[str]**](str.md)| List of comma-seperated business unit IDs to unassign from the asset. | 
  **cascade_subdomain** | **str**| Cascade business units to domain&#39;s subdomains | 
  **cascade_ip** | **str**| Cascade business units to domain&#39;s ipaddresses | 
@@ -1257,7 +1257,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the domain to update engine settings for.
+    id = 56 # int | The asset ID of the domain to update engine settings for.
     update_client_engine_settings_dto = watchtowr_api_sdk.UpdateClientEngineSettingsDto() # UpdateClientEngineSettingsDto | 
 
     try:
@@ -1276,7 +1276,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the domain to update engine settings for. | 
+ **id** | **int**| The asset ID of the domain to update engine settings for. | 
  **update_client_engine_settings_dto** | [**UpdateClientEngineSettingsDto**](UpdateClientEngineSettingsDto.md)|  | 
 
 ### Return type
@@ -1341,8 +1341,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to update a note of.
-    note_id = 3.4 # float | The ID of the note to update.
+    id = 56 # int | The asset ID of the Domain to update a note of.
+    note_id = 56 # int | The ID of the note to update.
     create_client_note_dto = watchtowr_api_sdk.CreateClientNoteDto() # CreateClientNoteDto | 
 
     try:
@@ -1361,8 +1361,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to update a note of. | 
- **note_id** | **float**| The ID of the note to update. | 
+ **id** | **int**| The asset ID of the Domain to update a note of. | 
+ **note_id** | **int**| The ID of the note to update. | 
  **create_client_note_dto** | [**CreateClientNoteDto**](CreateClientNoteDto.md)|  | 
 
 ### Return type
@@ -1426,7 +1426,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of the Domain to update status of.
+    id = 56 # int | The asset ID of the Domain to update status of.
     update_client_legacy_asset_status_dto = watchtowr_api_sdk.UpdateClientLegacyAssetStatusDto() # UpdateClientLegacyAssetStatusDto | 
 
     try:
@@ -1445,7 +1445,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of the Domain to update status of. | 
+ **id** | **int**| The asset ID of the Domain to update status of. | 
  **update_client_legacy_asset_status_dto** | [**UpdateClientLegacyAssetStatusDto**](UpdateClientLegacyAssetStatusDto.md)|  | 
 
 ### Return type
@@ -1509,8 +1509,8 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
-    id = 3.4 # float | The asset ID of a Domain with a custom property to update.
-    custom_property_id = 3.4 # float | The ID of the custom property to update.
+    id = 56 # int | The asset ID of a Domain with a custom property to update.
+    custom_property_id = 56 # int | The ID of the custom property to update.
     update_client_custom_property_dto = watchtowr_api_sdk.UpdateClientCustomPropertyDto() # UpdateClientCustomPropertyDto | 
 
     try:
@@ -1529,8 +1529,8 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Domain with a custom property to update. | 
- **custom_property_id** | **float**| The ID of the custom property to update. | 
+ **id** | **int**| The asset ID of a Domain with a custom property to update. | 
+ **custom_property_id** | **int**| The ID of the custom property to update. | 
  **update_client_custom_property_dto** | [**UpdateClientCustomPropertyDto**](UpdateClientCustomPropertyDto.md)|  | 
 
 ### Return type

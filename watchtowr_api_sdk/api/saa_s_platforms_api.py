@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictFloat, StrictStr
+from pydantic import Field, StrictFloat, StrictInt, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.asset_business_unit_ids_dto import AssetBusinessUnitIdsDTO
@@ -58,7 +58,7 @@ class SaaSPlatformsApi:
     @validate_call
     def assign_saas_platform_to_business_units(
         self,
-        id: Annotated[StrictFloat, Field(description="The SaaS Platform asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The SaaS Platform asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -78,7 +78,7 @@ class SaaSPlatformsApi:
         Assign a specific SaaS Platform asset to a list of Business Units
 
         :param id: The SaaS Platform asset's ID. (required)
-        :type id: float
+        :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
         :param _request_timeout: timeout setting for this request. If one
@@ -133,7 +133,7 @@ class SaaSPlatformsApi:
     @validate_call
     def assign_saas_platform_to_business_units_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The SaaS Platform asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The SaaS Platform asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -153,7 +153,7 @@ class SaaSPlatformsApi:
         Assign a specific SaaS Platform asset to a list of Business Units
 
         :param id: The SaaS Platform asset's ID. (required)
-        :type id: float
+        :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
         :param _request_timeout: timeout setting for this request. If one
@@ -208,7 +208,7 @@ class SaaSPlatformsApi:
     @validate_call
     def assign_saas_platform_to_business_units_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The SaaS Platform asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The SaaS Platform asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -228,7 +228,7 @@ class SaaSPlatformsApi:
         Assign a specific SaaS Platform asset to a list of Business Units
 
         :param id: The SaaS Platform asset's ID. (required)
-        :type id: float
+        :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
         :param _request_timeout: timeout setting for this request. If one
@@ -359,7 +359,7 @@ class SaaSPlatformsApi:
     @validate_call
     def create_custom_property_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -379,7 +379,7 @@ class SaaSPlatformsApi:
         Create a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -434,7 +434,7 @@ class SaaSPlatformsApi:
     @validate_call
     def create_custom_property_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -454,7 +454,7 @@ class SaaSPlatformsApi:
         Create a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -509,7 +509,7 @@ class SaaSPlatformsApi:
     @validate_call
     def create_custom_property_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -529,7 +529,7 @@ class SaaSPlatformsApi:
         Create a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -660,7 +660,7 @@ class SaaSPlatformsApi:
     @validate_call
     def create_note_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to create a new note for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to create a new note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -680,7 +680,7 @@ class SaaSPlatformsApi:
         Create a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to create a new note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -733,7 +733,7 @@ class SaaSPlatformsApi:
     @validate_call
     def create_note_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to create a new note for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to create a new note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -753,7 +753,7 @@ class SaaSPlatformsApi:
         Create a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to create a new note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -806,7 +806,7 @@ class SaaSPlatformsApi:
     @validate_call
     def create_note_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to create a new note for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to create a new note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -826,7 +826,7 @@ class SaaSPlatformsApi:
         Create a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to create a new note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -955,8 +955,8 @@ class SaaSPlatformsApi:
     @validate_call
     def delete_custom_property_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a custom property to delete.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a custom property to delete.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -975,9 +975,9 @@ class SaaSPlatformsApi:
         Delete a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a custom property to delete. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1029,8 +1029,8 @@ class SaaSPlatformsApi:
     @validate_call
     def delete_custom_property_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a custom property to delete.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a custom property to delete.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1049,9 +1049,9 @@ class SaaSPlatformsApi:
         Delete a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a custom property to delete. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1103,8 +1103,8 @@ class SaaSPlatformsApi:
     @validate_call
     def delete_custom_property_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a custom property to delete.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a custom property to delete.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1123,9 +1123,9 @@ class SaaSPlatformsApi:
         Delete a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a custom property to delete. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1240,8 +1240,8 @@ class SaaSPlatformsApi:
     @validate_call
     def delete_note_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a note to delete.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a note to delete.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1260,9 +1260,9 @@ class SaaSPlatformsApi:
         Delete a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a note to delete. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1313,8 +1313,8 @@ class SaaSPlatformsApi:
     @validate_call
     def delete_note_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a note to delete.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a note to delete.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1333,9 +1333,9 @@ class SaaSPlatformsApi:
         Delete a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a note to delete. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1386,8 +1386,8 @@ class SaaSPlatformsApi:
     @validate_call
     def delete_note_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a note to delete.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a note to delete.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1406,9 +1406,9 @@ class SaaSPlatformsApi:
         Delete a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a note to delete. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1522,7 +1522,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_changelog(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to retrieve changelog for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to retrieve changelog for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1543,7 +1543,7 @@ class SaaSPlatformsApi:
         Get paginated changelog for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to retrieve changelog for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1601,7 +1601,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_changelog_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to retrieve changelog for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to retrieve changelog for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1622,7 +1622,7 @@ class SaaSPlatformsApi:
         Get paginated changelog for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to retrieve changelog for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1680,7 +1680,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_changelog_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to retrieve changelog for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to retrieve changelog for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1701,7 +1701,7 @@ class SaaSPlatformsApi:
         Get paginated changelog for a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to retrieve changelog for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1829,7 +1829,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_details(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to get.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to get.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1848,7 +1848,7 @@ class SaaSPlatformsApi:
         Get the details of a specific SaaS Platform.
 
         :param id: The asset ID of the SaaS Platform to get. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1900,7 +1900,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_details_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to get.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to get.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1919,7 +1919,7 @@ class SaaSPlatformsApi:
         Get the details of a specific SaaS Platform.
 
         :param id: The asset ID of the SaaS Platform to get. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1971,7 +1971,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_details_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to get.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to get.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1990,7 +1990,7 @@ class SaaSPlatformsApi:
         Get the details of a specific SaaS Platform.
 
         :param id: The asset ID of the SaaS Platform to get. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2102,7 +2102,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_notes(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to list notes of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to list notes of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2123,7 +2123,7 @@ class SaaSPlatformsApi:
         List the Notes of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to list notes of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2179,7 +2179,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_notes_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to list notes of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to list notes of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2200,7 +2200,7 @@ class SaaSPlatformsApi:
         List the Notes of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to list notes of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2256,7 +2256,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_asset_saas_platform_notes_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to list notes of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to list notes of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2277,7 +2277,7 @@ class SaaSPlatformsApi:
         List the Notes of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to list notes of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2403,7 +2403,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_custom_properties_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2424,7 +2424,7 @@ class SaaSPlatformsApi:
         List the Custom Properties of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2481,7 +2481,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_custom_properties_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2502,7 +2502,7 @@ class SaaSPlatformsApi:
         List the Custom Properties of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2559,7 +2559,7 @@ class SaaSPlatformsApi:
     @validate_call
     def get_custom_properties_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2580,7 +2580,7 @@ class SaaSPlatformsApi:
         List the Custom Properties of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -3162,7 +3162,7 @@ class SaaSPlatformsApi:
     @validate_call
     def set_criticality_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3182,7 +3182,7 @@ class SaaSPlatformsApi:
         Set or update the criticality level of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to set criticality for. (required)
-        :type id: float
+        :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3238,7 +3238,7 @@ class SaaSPlatformsApi:
     @validate_call
     def set_criticality_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3258,7 +3258,7 @@ class SaaSPlatformsApi:
         Set or update the criticality level of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to set criticality for. (required)
-        :type id: float
+        :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3314,7 +3314,7 @@ class SaaSPlatformsApi:
     @validate_call
     def set_criticality_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3334,7 +3334,7 @@ class SaaSPlatformsApi:
         Set or update the criticality level of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to set criticality for. (required)
-        :type id: float
+        :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3466,7 +3466,7 @@ class SaaSPlatformsApi:
     @validate_call
     def unassign_saas_platform_from_business_units(
         self,
-        id: Annotated[StrictFloat, Field(description="The SaaS Platform asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The SaaS Platform asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-seperated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3486,7 +3486,7 @@ class SaaSPlatformsApi:
         Unassign a specific SaaS Platform asset from a list of Business Units
 
         :param id: The SaaS Platform asset's ID. (required)
-        :type id: float
+        :type id: int
         :param business_unit_ids: List of comma-seperated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
         :param _request_timeout: timeout setting for this request. If one
@@ -3541,7 +3541,7 @@ class SaaSPlatformsApi:
     @validate_call
     def unassign_saas_platform_from_business_units_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The SaaS Platform asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The SaaS Platform asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-seperated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3561,7 +3561,7 @@ class SaaSPlatformsApi:
         Unassign a specific SaaS Platform asset from a list of Business Units
 
         :param id: The SaaS Platform asset's ID. (required)
-        :type id: float
+        :type id: int
         :param business_unit_ids: List of comma-seperated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
         :param _request_timeout: timeout setting for this request. If one
@@ -3616,7 +3616,7 @@ class SaaSPlatformsApi:
     @validate_call
     def unassign_saas_platform_from_business_units_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The SaaS Platform asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The SaaS Platform asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-seperated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3636,7 +3636,7 @@ class SaaSPlatformsApi:
         Unassign a specific SaaS Platform asset from a list of Business Units
 
         :param id: The SaaS Platform asset's ID. (required)
-        :type id: float
+        :type id: int
         :param business_unit_ids: List of comma-seperated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
         :param _request_timeout: timeout setting for this request. If one
@@ -3757,7 +3757,7 @@ class SaaSPlatformsApi:
     @validate_call
     def update_asset_saas_platform_status(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to update status of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to update status of.")],
         update_client_next_gen_asset_status_dto: UpdateClientNextGenAssetStatusDto,
         _request_timeout: Union[
             None,
@@ -3777,7 +3777,7 @@ class SaaSPlatformsApi:
         Update Status of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to update status of. (required)
-        :type id: float
+        :type id: int
         :param update_client_next_gen_asset_status_dto: (required)
         :type update_client_next_gen_asset_status_dto: UpdateClientNextGenAssetStatusDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3830,7 +3830,7 @@ class SaaSPlatformsApi:
     @validate_call
     def update_asset_saas_platform_status_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to update status of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to update status of.")],
         update_client_next_gen_asset_status_dto: UpdateClientNextGenAssetStatusDto,
         _request_timeout: Union[
             None,
@@ -3850,7 +3850,7 @@ class SaaSPlatformsApi:
         Update Status of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to update status of. (required)
-        :type id: float
+        :type id: int
         :param update_client_next_gen_asset_status_dto: (required)
         :type update_client_next_gen_asset_status_dto: UpdateClientNextGenAssetStatusDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3903,7 +3903,7 @@ class SaaSPlatformsApi:
     @validate_call
     def update_asset_saas_platform_status_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the SaaS Platform to update status of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the SaaS Platform to update status of.")],
         update_client_next_gen_asset_status_dto: UpdateClientNextGenAssetStatusDto,
         _request_timeout: Union[
             None,
@@ -3923,7 +3923,7 @@ class SaaSPlatformsApi:
         Update Status of a specific SaaS Platform asset.
 
         :param id: The asset ID of the SaaS Platform to update status of. (required)
-        :type id: float
+        :type id: int
         :param update_client_next_gen_asset_status_dto: (required)
         :type update_client_next_gen_asset_status_dto: UpdateClientNextGenAssetStatusDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4052,8 +4052,8 @@ class SaaSPlatformsApi:
     @validate_call
     def update_custom_property_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a custom property to update.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a custom property to update.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4073,9 +4073,9 @@ class SaaSPlatformsApi:
         Update a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a custom property to update. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4131,8 +4131,8 @@ class SaaSPlatformsApi:
     @validate_call
     def update_custom_property_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a custom property to update.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a custom property to update.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4152,9 +4152,9 @@ class SaaSPlatformsApi:
         Update a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a custom property to update. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4210,8 +4210,8 @@ class SaaSPlatformsApi:
     @validate_call
     def update_custom_property_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a custom property to update.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a custom property to update.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4231,9 +4231,9 @@ class SaaSPlatformsApi:
         Update a Custom Property for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a custom property to update. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4368,8 +4368,8 @@ class SaaSPlatformsApi:
     @validate_call
     def update_note_saas_platform(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a note to update.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a note to update.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -4389,9 +4389,9 @@ class SaaSPlatformsApi:
         Update a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a note to update. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4445,8 +4445,8 @@ class SaaSPlatformsApi:
     @validate_call
     def update_note_saas_platform_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a note to update.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a note to update.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -4466,9 +4466,9 @@ class SaaSPlatformsApi:
         Update a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a note to update. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4522,8 +4522,8 @@ class SaaSPlatformsApi:
     @validate_call
     def update_note_saas_platform_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a SaaS Platform with a note to update.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a SaaS Platform with a note to update.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -4543,9 +4543,9 @@ class SaaSPlatformsApi:
         Update a Note for a specific SaaS Platform asset.
 
         :param id: The asset ID of a SaaS Platform with a note to update. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one

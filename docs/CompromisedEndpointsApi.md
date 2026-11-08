@@ -45,7 +45,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.CompromisedEndpointsApi(api_client)
-    id = 3.4 # float | Compromised endpoint ID
+    id = 56 # int | Compromised endpoint ID
     page = 1 # float | Page number (optional) (default to 1)
     page_size = 10 # float | Number of items per page (optional) (default to 10)
     query = 'query_example' # str | Filter by username or URL (partial matching) (optional)
@@ -69,7 +69,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| Compromised endpoint ID | 
+ **id** | **int**| Compromised endpoint ID | 
  **page** | **float**| Page number | [optional] [default to 1]
  **page_size** | **float**| Number of items per page | [optional] [default to 10]
  **query** | **str**| Filter by username or URL (partial matching) | [optional] 

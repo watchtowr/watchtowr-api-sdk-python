@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictBool, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.assets_list_response import AssetsListResponse
@@ -537,7 +537,7 @@ class HuntsApi:
     @validate_call
     def get_list_asset_by_hunt(
         self,
-        id: Annotated[StrictFloat, Field(description="Hunt ID of the hunt to retrieve assets from.")],
+        id: Annotated[StrictInt, Field(description="Hunt ID of the hunt to retrieve assets from.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -558,7 +558,7 @@ class HuntsApi:
         Get a list of Hunt Assets for a specific Hunt.
 
         :param id: Hunt ID of the hunt to retrieve assets from. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -613,7 +613,7 @@ class HuntsApi:
     @validate_call
     def get_list_asset_by_hunt_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="Hunt ID of the hunt to retrieve assets from.")],
+        id: Annotated[StrictInt, Field(description="Hunt ID of the hunt to retrieve assets from.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -634,7 +634,7 @@ class HuntsApi:
         Get a list of Hunt Assets for a specific Hunt.
 
         :param id: Hunt ID of the hunt to retrieve assets from. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -689,7 +689,7 @@ class HuntsApi:
     @validate_call
     def get_list_asset_by_hunt_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="Hunt ID of the hunt to retrieve assets from.")],
+        id: Annotated[StrictInt, Field(description="Hunt ID of the hunt to retrieve assets from.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -710,7 +710,7 @@ class HuntsApi:
         Get a list of Hunt Assets for a specific Hunt.
 
         :param id: Hunt ID of the hunt to retrieve assets from. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -835,7 +835,7 @@ class HuntsApi:
     @validate_call
     def get_list_finding_by_hunt(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the hunt to retrieve findings from.")],
+        id: Annotated[StrictInt, Field(description="The ID of the hunt to retrieve findings from.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -856,7 +856,7 @@ class HuntsApi:
         List all findings for a specific hunt.
 
         :param id: The ID of the hunt to retrieve findings from. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -911,7 +911,7 @@ class HuntsApi:
     @validate_call
     def get_list_finding_by_hunt_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the hunt to retrieve findings from.")],
+        id: Annotated[StrictInt, Field(description="The ID of the hunt to retrieve findings from.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -932,7 +932,7 @@ class HuntsApi:
         List all findings for a specific hunt.
 
         :param id: The ID of the hunt to retrieve findings from. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -987,7 +987,7 @@ class HuntsApi:
     @validate_call
     def get_list_finding_by_hunt_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the hunt to retrieve findings from.")],
+        id: Annotated[StrictInt, Field(description="The ID of the hunt to retrieve findings from.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1008,7 +1008,7 @@ class HuntsApi:
         List all findings for a specific hunt.
 
         :param id: The ID of the hunt to retrieve findings from. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1133,7 +1133,7 @@ class HuntsApi:
     @validate_call
     def show_the_detail_hunt(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the hunt to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the hunt to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1152,7 +1152,7 @@ class HuntsApi:
         Get the details of a specific hunt.
 
         :param id: The ID of the hunt to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1201,7 +1201,7 @@ class HuntsApi:
     @validate_call
     def show_the_detail_hunt_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the hunt to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the hunt to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1220,7 +1220,7 @@ class HuntsApi:
         Get the details of a specific hunt.
 
         :param id: The ID of the hunt to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1269,7 +1269,7 @@ class HuntsApi:
     @validate_call
     def show_the_detail_hunt_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the hunt to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the hunt to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1288,7 +1288,7 @@ class HuntsApi:
         Get the details of a specific hunt.
 
         :param id: The ID of the hunt to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of

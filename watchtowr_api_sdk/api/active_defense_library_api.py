@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_active_defense_rule_data import ClientActiveDefenseRuleData
@@ -44,7 +44,7 @@ class ActiveDefenseLibraryApi:
     @validate_call
     def get_active_defense_library_rule_details(
         self,
-        rule_id: Annotated[StrictFloat, Field(description="The numeric rule ID of the Active Defense Library rule to retrieve.")],
+        rule_id: Annotated[StrictInt, Field(description="The numeric rule ID of the Active Defense Library rule to retrieve.")],
         mode: Annotated[Optional[StrictStr], Field(description="Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.")] = None,
         _request_timeout: Union[
             None,
@@ -64,7 +64,7 @@ class ActiveDefenseLibraryApi:
         Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule to retrieve. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param mode: Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.
         :type mode: str
         :param _request_timeout: timeout setting for this request. If one
@@ -119,7 +119,7 @@ class ActiveDefenseLibraryApi:
     @validate_call
     def get_active_defense_library_rule_details_with_http_info(
         self,
-        rule_id: Annotated[StrictFloat, Field(description="The numeric rule ID of the Active Defense Library rule to retrieve.")],
+        rule_id: Annotated[StrictInt, Field(description="The numeric rule ID of the Active Defense Library rule to retrieve.")],
         mode: Annotated[Optional[StrictStr], Field(description="Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.")] = None,
         _request_timeout: Union[
             None,
@@ -139,7 +139,7 @@ class ActiveDefenseLibraryApi:
         Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule to retrieve. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param mode: Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.
         :type mode: str
         :param _request_timeout: timeout setting for this request. If one
@@ -194,7 +194,7 @@ class ActiveDefenseLibraryApi:
     @validate_call
     def get_active_defense_library_rule_details_without_preload_content(
         self,
-        rule_id: Annotated[StrictFloat, Field(description="The numeric rule ID of the Active Defense Library rule to retrieve.")],
+        rule_id: Annotated[StrictInt, Field(description="The numeric rule ID of the Active Defense Library rule to retrieve.")],
         mode: Annotated[Optional[StrictStr], Field(description="Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.")] = None,
         _request_timeout: Union[
             None,
@@ -214,7 +214,7 @@ class ActiveDefenseLibraryApi:
         Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule to retrieve. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param mode: Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.
         :type mode: str
         :param _request_timeout: timeout setting for this request. If one
@@ -334,7 +334,7 @@ class ActiveDefenseLibraryApi:
     @validate_call
     def get_active_defense_library_rule_provider_template(
         self,
-        rule_id: Annotated[StrictFloat, Field(description="The numeric rule ID of the Active Defense Library rule.")],
+        rule_id: Annotated[StrictInt, Field(description="The numeric rule ID of the Active Defense Library rule.")],
         provider: Annotated[StrictStr, Field(description="The WAF provider whose rule template should be returned.")],
         mode: Annotated[Optional[StrictStr], Field(description="Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.")] = None,
         _request_timeout: Union[
@@ -355,7 +355,7 @@ class ActiveDefenseLibraryApi:
         Get the provider-specific rule template (e.g. Cloudflare expression, AWS WAF CFN, Fastly VCL) for a single Active Defense Library rule.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param provider: The WAF provider whose rule template should be returned. (required)
         :type provider: str
         :param mode: Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.
@@ -413,7 +413,7 @@ class ActiveDefenseLibraryApi:
     @validate_call
     def get_active_defense_library_rule_provider_template_with_http_info(
         self,
-        rule_id: Annotated[StrictFloat, Field(description="The numeric rule ID of the Active Defense Library rule.")],
+        rule_id: Annotated[StrictInt, Field(description="The numeric rule ID of the Active Defense Library rule.")],
         provider: Annotated[StrictStr, Field(description="The WAF provider whose rule template should be returned.")],
         mode: Annotated[Optional[StrictStr], Field(description="Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.")] = None,
         _request_timeout: Union[
@@ -434,7 +434,7 @@ class ActiveDefenseLibraryApi:
         Get the provider-specific rule template (e.g. Cloudflare expression, AWS WAF CFN, Fastly VCL) for a single Active Defense Library rule.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param provider: The WAF provider whose rule template should be returned. (required)
         :type provider: str
         :param mode: Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.
@@ -492,7 +492,7 @@ class ActiveDefenseLibraryApi:
     @validate_call
     def get_active_defense_library_rule_provider_template_without_preload_content(
         self,
-        rule_id: Annotated[StrictFloat, Field(description="The numeric rule ID of the Active Defense Library rule.")],
+        rule_id: Annotated[StrictInt, Field(description="The numeric rule ID of the Active Defense Library rule.")],
         provider: Annotated[StrictStr, Field(description="The WAF provider whose rule template should be returned.")],
         mode: Annotated[Optional[StrictStr], Field(description="Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.")] = None,
         _request_timeout: Union[
@@ -513,7 +513,7 @@ class ActiveDefenseLibraryApi:
         Get the provider-specific rule template (e.g. Cloudflare expression, AWS WAF CFN, Fastly VCL) for a single Active Defense Library rule.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule. (required)
-        :type rule_id: float
+        :type rule_id: int
         :param provider: The WAF provider whose rule template should be returned. (required)
         :type provider: str
         :param mode: Enforcement mode for the returned rule payloads. `block` (default) returns block-enforcing rules; `alert` returns the same rules transformed to a monitor-only action. Not every rule/provider combination has an alert-mode equivalent; those return 422.

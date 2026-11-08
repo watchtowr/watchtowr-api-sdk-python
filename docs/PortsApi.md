@@ -45,7 +45,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PortsApi(api_client)
-    id = 3.4 # float | The asset ID of a Port to get.
+    id = 56 # int | The asset ID of a Port to get.
 
     try:
         # Get Port
@@ -63,7 +63,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The asset ID of a Port to get. | 
+ **id** | **int**| The asset ID of a Port to get. | 
 
 ### Return type
 

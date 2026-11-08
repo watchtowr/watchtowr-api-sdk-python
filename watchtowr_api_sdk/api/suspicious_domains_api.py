@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictFloat, StrictStr, field_validator
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_suspicious_domain_data import ClientSuspiciousDomainData
@@ -500,7 +500,7 @@ class SuspiciousDomainsApi:
     @validate_call
     def get_suspicious_domain_details(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the suspicious domain to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the suspicious domain to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -519,7 +519,7 @@ class SuspiciousDomainsApi:
         Get the details of a specific suspicious domain.
 
         :param id: The ID of the suspicious domain to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -570,7 +570,7 @@ class SuspiciousDomainsApi:
     @validate_call
     def get_suspicious_domain_details_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the suspicious domain to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the suspicious domain to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -589,7 +589,7 @@ class SuspiciousDomainsApi:
         Get the details of a specific suspicious domain.
 
         :param id: The ID of the suspicious domain to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -640,7 +640,7 @@ class SuspiciousDomainsApi:
     @validate_call
     def get_suspicious_domain_details_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The ID of the suspicious domain to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The ID of the suspicious domain to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -659,7 +659,7 @@ class SuspiciousDomainsApi:
         Get the details of a specific suspicious domain.
 
         :param id: The ID of the suspicious domain to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of

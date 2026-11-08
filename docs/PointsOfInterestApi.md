@@ -45,7 +45,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.PointsOfInterestApi(api_client)
-    id = 3.4 # float | The ID of the Point of Interest to convert to a finding.
+    id = 56 # int | The ID of the Point of Interest to convert to a finding.
 
     try:
         # Convert Point of Interest to Finding
@@ -63,7 +63,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **float**| The ID of the Point of Interest to convert to a finding. | 
+ **id** | **int**| The ID of the Point of Interest to convert to a finding. | 
 
 ### Return type
 

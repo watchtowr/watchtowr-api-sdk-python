@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictFloat, StrictStr
+from pydantic import Field, StrictFloat, StrictInt, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
 from watchtowr_api_sdk.models.asset_business_unit_ids_dto import AssetBusinessUnitIdsDTO
@@ -58,7 +58,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def add_asset_cloud_asset_note(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to create a new note for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to create a new note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -78,7 +78,7 @@ class CloudIntegrationAssetsApi:
         Create a Note for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to create a new note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -132,7 +132,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def add_asset_cloud_asset_note_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to create a new note for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to create a new note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -152,7 +152,7 @@ class CloudIntegrationAssetsApi:
         Create a Note for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to create a new note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -206,7 +206,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def add_asset_cloud_asset_note_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to create a new note for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to create a new note for.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -226,7 +226,7 @@ class CloudIntegrationAssetsApi:
         Create a Note for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to create a new note for. (required)
-        :type id: float
+        :type id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -356,7 +356,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def assign_cloud_asset_to_business_units(
         self,
-        id: Annotated[StrictFloat, Field(description="The Cloud Integration Asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Cloud Integration Asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -376,7 +376,7 @@ class CloudIntegrationAssetsApi:
         Assign a specific Cloud Integration Asset to a list of Business Units
 
         :param id: The Cloud Integration Asset's ID. (required)
-        :type id: float
+        :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
         :param _request_timeout: timeout setting for this request. If one
@@ -431,7 +431,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def assign_cloud_asset_to_business_units_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The Cloud Integration Asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Cloud Integration Asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -451,7 +451,7 @@ class CloudIntegrationAssetsApi:
         Assign a specific Cloud Integration Asset to a list of Business Units
 
         :param id: The Cloud Integration Asset's ID. (required)
-        :type id: float
+        :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
         :param _request_timeout: timeout setting for this request. If one
@@ -506,7 +506,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def assign_cloud_asset_to_business_units_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The Cloud Integration Asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Cloud Integration Asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -526,7 +526,7 @@ class CloudIntegrationAssetsApi:
         Assign a specific Cloud Integration Asset to a list of Business Units
 
         :param id: The Cloud Integration Asset's ID. (required)
-        :type id: float
+        :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
         :param _request_timeout: timeout setting for this request. If one
@@ -657,7 +657,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def create_custom_property_cloud_asset(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -677,7 +677,7 @@ class CloudIntegrationAssetsApi:
         Create Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -732,7 +732,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def create_custom_property_cloud_asset_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -752,7 +752,7 @@ class CloudIntegrationAssetsApi:
         Create Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -807,7 +807,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def create_custom_property_cloud_asset_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset to create a new custom property for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset to create a new custom property for.")],
         create_client_custom_property_dto: CreateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -827,7 +827,7 @@ class CloudIntegrationAssetsApi:
         Create Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset to create a new custom property for. (required)
-        :type id: float
+        :type id: int
         :param create_client_custom_property_dto: (required)
         :type create_client_custom_property_dto: CreateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -958,8 +958,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def delete_asset_cloud_asset_note(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a note to delete.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a note to delete.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -978,9 +978,9 @@ class CloudIntegrationAssetsApi:
         Delete a Note from a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a note to delete. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1032,8 +1032,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def delete_asset_cloud_asset_note_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a note to delete.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a note to delete.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1052,9 +1052,9 @@ class CloudIntegrationAssetsApi:
         Delete a Note from a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a note to delete. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1106,8 +1106,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def delete_asset_cloud_asset_note_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a note to delete.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a note to delete.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1126,9 +1126,9 @@ class CloudIntegrationAssetsApi:
         Delete a Note from a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a note to delete. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to delete. (required)
-        :type note_id: float
+        :type note_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1243,8 +1243,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def delete_custom_property_cloud_asset(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a custom property to delete.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a custom property to delete.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1263,9 +1263,9 @@ class CloudIntegrationAssetsApi:
         Delete Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to delete. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1317,8 +1317,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def delete_custom_property_cloud_asset_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a custom property to delete.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a custom property to delete.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1337,9 +1337,9 @@ class CloudIntegrationAssetsApi:
         Delete Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to delete. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1391,8 +1391,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def delete_custom_property_cloud_asset_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a custom property to delete.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to delete.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a custom property to delete.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1411,9 +1411,9 @@ class CloudIntegrationAssetsApi:
         Delete Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to delete. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1528,7 +1528,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_changelog(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to retrieve changelog for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to retrieve changelog for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1549,7 +1549,7 @@ class CloudIntegrationAssetsApi:
         Get paginated changelog for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to retrieve changelog for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1607,7 +1607,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_changelog_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to retrieve changelog for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to retrieve changelog for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1628,7 +1628,7 @@ class CloudIntegrationAssetsApi:
         Get paginated changelog for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to retrieve changelog for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1686,7 +1686,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_changelog_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to retrieve changelog for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to retrieve changelog for.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -1707,7 +1707,7 @@ class CloudIntegrationAssetsApi:
         Get paginated changelog for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to retrieve changelog for. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -1835,7 +1835,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_details(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1854,7 +1854,7 @@ class CloudIntegrationAssetsApi:
         Get the details of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1906,7 +1906,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_details_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1925,7 +1925,7 @@ class CloudIntegrationAssetsApi:
         Get the details of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1977,7 +1977,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_details_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to retrieve.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to retrieve.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1996,7 +1996,7 @@ class CloudIntegrationAssetsApi:
         Get the details of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to retrieve. (required)
-        :type id: float
+        :type id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2108,7 +2108,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_notes(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to list notes of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to list notes of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2129,7 +2129,7 @@ class CloudIntegrationAssetsApi:
         List all notes for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to list notes of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2186,7 +2186,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_notes_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to list notes of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to list notes of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2207,7 +2207,7 @@ class CloudIntegrationAssetsApi:
         List all notes for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to list notes of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2264,7 +2264,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_asset_cloud_asset_notes_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to list notes of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to list notes of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2285,7 +2285,7 @@ class CloudIntegrationAssetsApi:
         List all notes for a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to list notes of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2412,7 +2412,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_custom_properties_cloud_asset(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2433,7 +2433,7 @@ class CloudIntegrationAssetsApi:
         List the Custom Properties of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2490,7 +2490,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_custom_properties_cloud_asset_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2511,7 +2511,7 @@ class CloudIntegrationAssetsApi:
         List the Custom Properties of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -2568,7 +2568,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def get_custom_properties_cloud_asset_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to list custom properties of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to list custom properties of.")],
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         _request_timeout: Union[
@@ -2589,7 +2589,7 @@ class CloudIntegrationAssetsApi:
         List the Custom Properties of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to list custom properties of. (required)
-        :type id: float
+        :type id: int
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
@@ -3222,7 +3222,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def set_criticality_cloud_asset(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Asset to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Asset to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3242,7 +3242,7 @@ class CloudIntegrationAssetsApi:
         Set or update the criticality level of a specific Cloud Asset asset.
 
         :param id: The asset ID of the Cloud Asset to set criticality for. (required)
-        :type id: float
+        :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3298,7 +3298,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def set_criticality_cloud_asset_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Asset to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Asset to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3318,7 +3318,7 @@ class CloudIntegrationAssetsApi:
         Set or update the criticality level of a specific Cloud Asset asset.
 
         :param id: The asset ID of the Cloud Asset to set criticality for. (required)
-        :type id: float
+        :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3374,7 +3374,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def set_criticality_cloud_asset_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Asset to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Asset to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3394,7 +3394,7 @@ class CloudIntegrationAssetsApi:
         Set or update the criticality level of a specific Cloud Asset asset.
 
         :param id: The asset ID of the Cloud Asset to set criticality for. (required)
-        :type id: float
+        :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3526,7 +3526,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def unassign_cloud_asset_from_business_units(
         self,
-        id: Annotated[StrictFloat, Field(description="The Cloud Integration Asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Cloud Integration Asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-seperated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3546,7 +3546,7 @@ class CloudIntegrationAssetsApi:
         Unassign a specific Cloud Integration Asset from a list of Business Units
 
         :param id: The Cloud Integration Asset's ID. (required)
-        :type id: float
+        :type id: int
         :param business_unit_ids: List of comma-seperated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
         :param _request_timeout: timeout setting for this request. If one
@@ -3601,7 +3601,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def unassign_cloud_asset_from_business_units_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The Cloud Integration Asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Cloud Integration Asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-seperated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3621,7 +3621,7 @@ class CloudIntegrationAssetsApi:
         Unassign a specific Cloud Integration Asset from a list of Business Units
 
         :param id: The Cloud Integration Asset's ID. (required)
-        :type id: float
+        :type id: int
         :param business_unit_ids: List of comma-seperated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
         :param _request_timeout: timeout setting for this request. If one
@@ -3676,7 +3676,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def unassign_cloud_asset_from_business_units_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The Cloud Integration Asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Cloud Integration Asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-seperated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3696,7 +3696,7 @@ class CloudIntegrationAssetsApi:
         Unassign a specific Cloud Integration Asset from a list of Business Units
 
         :param id: The Cloud Integration Asset's ID. (required)
-        :type id: float
+        :type id: int
         :param business_unit_ids: List of comma-seperated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
         :param _request_timeout: timeout setting for this request. If one
@@ -3817,8 +3817,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_asset_cloud_asset_note(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a note to update.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a note to update.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -3838,9 +3838,9 @@ class CloudIntegrationAssetsApi:
         Update a Note for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a note to update. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3895,8 +3895,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_asset_cloud_asset_note_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a note to update.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a note to update.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -3916,9 +3916,9 @@ class CloudIntegrationAssetsApi:
         Update a Note for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a note to update. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -3973,8 +3973,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_asset_cloud_asset_note_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a note to update.")],
-        note_id: Annotated[StrictFloat, Field(description="The ID of the note to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a note to update.")],
+        note_id: Annotated[StrictInt, Field(description="The ID of the note to update.")],
         create_client_note_dto: CreateClientNoteDto,
         _request_timeout: Union[
             None,
@@ -3994,9 +3994,9 @@ class CloudIntegrationAssetsApi:
         Update a Note for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a note to update. (required)
-        :type id: float
+        :type id: int
         :param note_id: The ID of the note to update. (required)
-        :type note_id: float
+        :type note_id: int
         :param create_client_note_dto: (required)
         :type create_client_note_dto: CreateClientNoteDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4130,7 +4130,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_asset_cloud_asset_status(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to update the status of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to update the status of.")],
         update_client_cloud_asset_status_dto: UpdateClientCloudAssetStatusDto,
         _request_timeout: Union[
             None,
@@ -4150,7 +4150,7 @@ class CloudIntegrationAssetsApi:
         Update the status of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to update the status of. (required)
-        :type id: float
+        :type id: int
         :param update_client_cloud_asset_status_dto: (required)
         :type update_client_cloud_asset_status_dto: UpdateClientCloudAssetStatusDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4203,7 +4203,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_asset_cloud_asset_status_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to update the status of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to update the status of.")],
         update_client_cloud_asset_status_dto: UpdateClientCloudAssetStatusDto,
         _request_timeout: Union[
             None,
@@ -4223,7 +4223,7 @@ class CloudIntegrationAssetsApi:
         Update the status of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to update the status of. (required)
-        :type id: float
+        :type id: int
         :param update_client_cloud_asset_status_dto: (required)
         :type update_client_cloud_asset_status_dto: UpdateClientCloudAssetStatusDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4276,7 +4276,7 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_asset_cloud_asset_status_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of the Cloud Integration Asset to update the status of.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Cloud Integration Asset to update the status of.")],
         update_client_cloud_asset_status_dto: UpdateClientCloudAssetStatusDto,
         _request_timeout: Union[
             None,
@@ -4296,7 +4296,7 @@ class CloudIntegrationAssetsApi:
         Update the status of a specific Cloud Integration Asset.
 
         :param id: The asset ID of the Cloud Integration Asset to update the status of. (required)
-        :type id: float
+        :type id: int
         :param update_client_cloud_asset_status_dto: (required)
         :type update_client_cloud_asset_status_dto: UpdateClientCloudAssetStatusDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4425,8 +4425,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_custom_property_cloud_asset(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a custom property to update.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a custom property to update.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4446,9 +4446,9 @@ class CloudIntegrationAssetsApi:
         Update a Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to update. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4504,8 +4504,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_custom_property_cloud_asset_with_http_info(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a custom property to update.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a custom property to update.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4525,9 +4525,9 @@ class CloudIntegrationAssetsApi:
         Update a Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to update. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
@@ -4583,8 +4583,8 @@ class CloudIntegrationAssetsApi:
     @validate_call
     def update_custom_property_cloud_asset_without_preload_content(
         self,
-        id: Annotated[StrictFloat, Field(description="The asset ID of a Cloud Integration Asset with a custom property to update.")],
-        custom_property_id: Annotated[StrictFloat, Field(description="The ID of the custom property to update.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Cloud Integration Asset with a custom property to update.")],
+        custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to update.")],
         update_client_custom_property_dto: UpdateClientCustomPropertyDto,
         _request_timeout: Union[
             None,
@@ -4604,9 +4604,9 @@ class CloudIntegrationAssetsApi:
         Update a Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to update. (required)
-        :type id: float
+        :type id: int
         :param custom_property_id: The ID of the custom property to update. (required)
-        :type custom_property_id: float
+        :type custom_property_id: int
         :param update_client_custom_property_dto: (required)
         :type update_client_custom_property_dto: UpdateClientCustomPropertyDto
         :param _request_timeout: timeout setting for this request. If one
