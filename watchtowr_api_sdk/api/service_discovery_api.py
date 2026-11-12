@@ -53,14 +53,14 @@ class ServiceDiscoveryApi:
         updated_from: Annotated[Optional[datetime], Field(description="Filter services updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter services updated before a given date and time.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search services by IP address.")] = None,
-        countries: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated subject countries that they're related to.")] = None,
+        countries: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated subject countries that they're related to.")] = None,
         technology: Annotated[Optional[StrictStr], Field(description="Filter services by technology name. Supports comma-separated values for multiple technologies (max 10).")] = None,
-        ports: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated port/protocols.")] = None,
-        port_numbers: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated ports.")] = None,
-        port_types: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated transport layer protocols (e.g. UDP/TCP).")] = None,
-        port_services: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated services.")] = None,
-        service_type_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma separated service type IDs.")] = None,
-        business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
+        ports: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated port/protocols.")] = None,
+        port_numbers: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated ports.")] = None,
+        port_types: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated transport layer protocols (e.g., UDP/TCP).")] = None,
+        port_services: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated services.")] = None,
+        service_type_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma-separated service type IDs.")] = None,
+        business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort services.")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Order services.")] = None,
         suppression_filter: Annotated[Optional[StrictStr], Field(description="Filter services by suppression status.")] = None,
@@ -99,21 +99,21 @@ class ServiceDiscoveryApi:
         :type updated_to: datetime
         :param search: Search services by IP address.
         :type search: str
-        :param countries: Filter services by a list of comma separated subject countries that they're related to.
+        :param countries: Filter services by a list of comma-separated subject countries that they're related to.
         :type countries: str
         :param technology: Filter services by technology name. Supports comma-separated values for multiple technologies (max 10).
         :type technology: str
-        :param ports: Filter services by a list of comma separated port/protocols.
+        :param ports: Filter services by a list of comma-separated port/protocols.
         :type ports: str
-        :param port_numbers: Filter services by a list of comma separated ports.
+        :param port_numbers: Filter services by a list of comma-separated ports.
         :type port_numbers: str
-        :param port_types: Filter services by a list of comma separated transport layer protocols (e.g. UDP/TCP).
+        :param port_types: Filter services by a list of comma-separated transport layer protocols (e.g., UDP/TCP).
         :type port_types: str
-        :param port_services: Filter services by a list of comma separated services.
+        :param port_services: Filter services by a list of comma-separated services.
         :type port_services: str
-        :param service_type_ids: Filter services by a list of comma separated service type IDs.
+        :param service_type_ids: Filter services by a list of comma-separated service type IDs.
         :type service_type_ids: List[float]
-        :param business_unit_ids: Filter services by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter services by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.
         :type business_unit_ids: List[float]
         :param sort_by: Sort services.
         :type sort_by: str
@@ -197,14 +197,14 @@ class ServiceDiscoveryApi:
         updated_from: Annotated[Optional[datetime], Field(description="Filter services updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter services updated before a given date and time.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search services by IP address.")] = None,
-        countries: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated subject countries that they're related to.")] = None,
+        countries: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated subject countries that they're related to.")] = None,
         technology: Annotated[Optional[StrictStr], Field(description="Filter services by technology name. Supports comma-separated values for multiple technologies (max 10).")] = None,
-        ports: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated port/protocols.")] = None,
-        port_numbers: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated ports.")] = None,
-        port_types: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated transport layer protocols (e.g. UDP/TCP).")] = None,
-        port_services: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated services.")] = None,
-        service_type_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma separated service type IDs.")] = None,
-        business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
+        ports: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated port/protocols.")] = None,
+        port_numbers: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated ports.")] = None,
+        port_types: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated transport layer protocols (e.g., UDP/TCP).")] = None,
+        port_services: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated services.")] = None,
+        service_type_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma-separated service type IDs.")] = None,
+        business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort services.")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Order services.")] = None,
         suppression_filter: Annotated[Optional[StrictStr], Field(description="Filter services by suppression status.")] = None,
@@ -243,21 +243,21 @@ class ServiceDiscoveryApi:
         :type updated_to: datetime
         :param search: Search services by IP address.
         :type search: str
-        :param countries: Filter services by a list of comma separated subject countries that they're related to.
+        :param countries: Filter services by a list of comma-separated subject countries that they're related to.
         :type countries: str
         :param technology: Filter services by technology name. Supports comma-separated values for multiple technologies (max 10).
         :type technology: str
-        :param ports: Filter services by a list of comma separated port/protocols.
+        :param ports: Filter services by a list of comma-separated port/protocols.
         :type ports: str
-        :param port_numbers: Filter services by a list of comma separated ports.
+        :param port_numbers: Filter services by a list of comma-separated ports.
         :type port_numbers: str
-        :param port_types: Filter services by a list of comma separated transport layer protocols (e.g. UDP/TCP).
+        :param port_types: Filter services by a list of comma-separated transport layer protocols (e.g., UDP/TCP).
         :type port_types: str
-        :param port_services: Filter services by a list of comma separated services.
+        :param port_services: Filter services by a list of comma-separated services.
         :type port_services: str
-        :param service_type_ids: Filter services by a list of comma separated service type IDs.
+        :param service_type_ids: Filter services by a list of comma-separated service type IDs.
         :type service_type_ids: List[float]
-        :param business_unit_ids: Filter services by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter services by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.
         :type business_unit_ids: List[float]
         :param sort_by: Sort services.
         :type sort_by: str
@@ -341,14 +341,14 @@ class ServiceDiscoveryApi:
         updated_from: Annotated[Optional[datetime], Field(description="Filter services updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter services updated before a given date and time.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search services by IP address.")] = None,
-        countries: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated subject countries that they're related to.")] = None,
+        countries: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated subject countries that they're related to.")] = None,
         technology: Annotated[Optional[StrictStr], Field(description="Filter services by technology name. Supports comma-separated values for multiple technologies (max 10).")] = None,
-        ports: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated port/protocols.")] = None,
-        port_numbers: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated ports.")] = None,
-        port_types: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated transport layer protocols (e.g. UDP/TCP).")] = None,
-        port_services: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma separated services.")] = None,
-        service_type_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma separated service type IDs.")] = None,
-        business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
+        ports: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated port/protocols.")] = None,
+        port_numbers: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated ports.")] = None,
+        port_types: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated transport layer protocols (e.g., UDP/TCP).")] = None,
+        port_services: Annotated[Optional[StrictStr], Field(description="Filter services by a list of comma-separated services.")] = None,
+        service_type_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma-separated service type IDs.")] = None,
+        business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter services by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort services.")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Order services.")] = None,
         suppression_filter: Annotated[Optional[StrictStr], Field(description="Filter services by suppression status.")] = None,
@@ -387,21 +387,21 @@ class ServiceDiscoveryApi:
         :type updated_to: datetime
         :param search: Search services by IP address.
         :type search: str
-        :param countries: Filter services by a list of comma separated subject countries that they're related to.
+        :param countries: Filter services by a list of comma-separated subject countries that they're related to.
         :type countries: str
         :param technology: Filter services by technology name. Supports comma-separated values for multiple technologies (max 10).
         :type technology: str
-        :param ports: Filter services by a list of comma separated port/protocols.
+        :param ports: Filter services by a list of comma-separated port/protocols.
         :type ports: str
-        :param port_numbers: Filter services by a list of comma separated ports.
+        :param port_numbers: Filter services by a list of comma-separated ports.
         :type port_numbers: str
-        :param port_types: Filter services by a list of comma separated transport layer protocols (e.g. UDP/TCP).
+        :param port_types: Filter services by a list of comma-separated transport layer protocols (e.g., UDP/TCP).
         :type port_types: str
-        :param port_services: Filter services by a list of comma separated services.
+        :param port_services: Filter services by a list of comma-separated services.
         :type port_services: str
-        :param service_type_ids: Filter services by a list of comma separated service type IDs.
+        :param service_type_ids: Filter services by a list of comma-separated service type IDs.
         :type service_type_ids: List[float]
-        :param business_unit_ids: Filter services by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter services by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.
         :type business_unit_ids: List[float]
         :param sort_by: Sort services.
         :type sort_by: str

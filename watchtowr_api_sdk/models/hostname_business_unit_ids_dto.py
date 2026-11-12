@@ -30,7 +30,7 @@ class HostnameBusinessUnitIDsDTO(BaseModel):
     """ # noqa: E501
     business_unit_ids: List[StrictFloat] = Field(description="List of business unit IDs to assign the asset to.", alias="businessUnitIds")
     cascade_subdomain: StrictBool = Field(description="Cascade business units to domain's subdomains", alias="cascadeSubdomain")
-    cascade_ip: StrictBool = Field(description="Cascade business units to domain's ipaddresses", alias="cascadeIp")
+    cascade_ip: StrictBool = Field(description="Cascade business units to the domain's IP addresses", alias="cascadeIp")
     __properties: ClassVar[List[str]] = ["businessUnitIds", "cascadeSubdomain", "cascadeIp"]
 
     model_config = ConfigDict(

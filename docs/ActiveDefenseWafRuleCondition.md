@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | Condition type, where the provider uses one. | [optional] 
-**category** | **str** | Category (e.g. huawei, imperva). | [optional] 
+**category** | **str** | Category (e.g., huawei, imperva). | [optional] 
 **contents** | **List[str]** | Match contents. | [optional] 
 **logic_operation** | **str** | Logic operation joining contents. | [optional] 
 **key** | **str** | Match key. | [optional] 

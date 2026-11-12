@@ -39,7 +39,8 @@ class Hunt(BaseModel):
     rapid_exposure_mechanism: Optional[StrictStr] = Field(default=None, description="Rapid exposure mechanism")
     title: StrictStr = Field(description="Title")
     status: StrictStr = Field(description="Status")
-    __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "title", "status"]
+    cves: List[StrictStr] = Field(description="CVE identifiers linked to this hunt. Empty when no CVEs are linked.")
+    __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "title", "status", "cves"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -150,7 +151,8 @@ class Hunt(BaseModel):
             "hunt_request_type": obj.get("hunt_request_type"),
             "rapid_exposure_mechanism": obj.get("rapid_exposure_mechanism"),
             "title": obj.get("title"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "cves": obj.get("cves")
         })
         return _obj
 

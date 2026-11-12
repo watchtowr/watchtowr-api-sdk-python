@@ -28,15 +28,15 @@ class ClientIntegrationItemDto(BaseModel):
     """
     ClientIntegrationItemDto
     """ # noqa: E501
-    integration_type: StrictStr = Field(description="Integration type. Valid values: aws, azure, googlecloud, cloudflare, alibabacloud, prismacloud, prismacloudapigee, huaweicloud, tencentcloud, wiz, servicenowcmdb, akamaiedge, armiscentrix, qualysvmdr, tenable")
+    integration_type: StrictStr = Field(description="Integration type. Valid values: aws, azure, googlecloud, cloudflare, alibabacloud, prismacloud, prismacloudapigee, huaweicloud, tencentcloud, oraclecloud, wiz, servicenowcmdb, akamaiedge, armiscentrix, qualysvmdr, tenable")
     integration_id: StrictInt = Field(description="Integration ID")
     __properties: ClassVar[List[str]] = ["integration_type", "integration_id"]
 
     @field_validator('integration_type')
     def integration_type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['aws', 'azure', 'googlecloud', 'cloudflare', 'alibabacloud', 'prismacloud', 'prismacloudapigee', 'huaweicloud', 'tencentcloud', 'wiz', 'servicenowcmdb', 'akamaiedge', 'armiscentrix', 'qualysvmdr', 'tenable']):
-            raise ValueError("must be one of enum values ('aws', 'azure', 'googlecloud', 'cloudflare', 'alibabacloud', 'prismacloud', 'prismacloudapigee', 'huaweicloud', 'tencentcloud', 'wiz', 'servicenowcmdb', 'akamaiedge', 'armiscentrix', 'qualysvmdr', 'tenable')")
+        if value not in set(['aws', 'azure', 'googlecloud', 'cloudflare', 'alibabacloud', 'prismacloud', 'prismacloudapigee', 'huaweicloud', 'tencentcloud', 'oraclecloud', 'wiz', 'servicenowcmdb', 'akamaiedge', 'armiscentrix', 'qualysvmdr', 'tenable']):
+            raise ValueError("must be one of enum values ('aws', 'azure', 'googlecloud', 'cloudflare', 'alibabacloud', 'prismacloud', 'prismacloudapigee', 'huaweicloud', 'tencentcloud', 'oraclecloud', 'wiz', 'servicenowcmdb', 'akamaiedge', 'armiscentrix', 'qualysvmdr', 'tenable')")
         return value
 
     model_config = ConfigDict(

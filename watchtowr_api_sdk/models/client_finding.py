@@ -49,7 +49,7 @@ class ClientFinding(BaseModel):
     cvssv3_metrics: StrictStr
     references: StrictStr = Field(description="Finding references from the knowledge base entry, or `\"No references.\"` when none exist.")
     status: StrictStr
-    state: Optional[StrictStr] = Field(default=None, description="Different to status, this is about tracking how the finding is being handled")
+    state: Optional[StrictStr] = Field(default=None, description="Different from status, this is about tracking how the finding is being handled")
     created_at: datetime
     affected: ClientFindingAffected = Field(description="Affected asset envelope. The asset object is nested under `data`; shape varies by asset type.")
     cve_id: Optional[StrictStr] = None

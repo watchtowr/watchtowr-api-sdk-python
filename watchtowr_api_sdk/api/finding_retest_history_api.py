@@ -45,16 +45,16 @@ class FindingRetestHistoryApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
-        severities: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated severities they're tagged with.")] = None,
-        attempts: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated attempt types.")] = None,
-        retest_run_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated retest run statuses.")] = None,
-        retest_result_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated result statuses. `unresolved` also includes aborted retests.")] = None,
+        severities: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated severities they're tagged with.")] = None,
+        attempts: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated attempt types.")] = None,
+        retest_run_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated retest run statuses.")] = None,
+        retest_result_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated result statuses. `unresolved` also includes aborted retests.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Filter retests by finding title.")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Filter retests by asset name.")] = None,
-        finding_id: Annotated[Optional[StrictStr], Field(description="Filter retests by finding ID (e.g. CORE-1234 or 1234).")] = None,
+        finding_id: Annotated[Optional[StrictStr], Field(description="Filter retests by finding ID (e.g., CORE-1234 or 1234).")] = None,
         triggered_by: Annotated[Optional[List[StrictStr]], Field(description="Filter retests by a comma-separated list of names of the users or service accounts that triggered them.")] = None,
         retest_start_date_from: Annotated[Optional[datetime], Field(description="Filter retests started after a given date and time.")] = None,
         retest_start_date_to: Annotated[Optional[datetime], Field(description="Filter retests started before a given date and time.")] = None,
@@ -79,25 +79,25 @@ class FindingRetestHistoryApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
         :type page_size: float
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param sort_by: Sort by field
         :type sort_by: str
         :param sort_order: Sort order
         :type sort_order: str
-        :param severities: Filter retests by a list of comma separated severities they're tagged with.
+        :param severities: Filter retests by a list of comma-separated severities they're tagged with.
         :type severities: str
-        :param attempts: Filter retests by a list of comma separated attempt types.
+        :param attempts: Filter retests by a list of comma-separated attempt types.
         :type attempts: str
-        :param retest_run_statuses: Filter retests by a list of comma separated retest run statuses.
+        :param retest_run_statuses: Filter retests by a list of comma-separated retest run statuses.
         :type retest_run_statuses: str
-        :param retest_result_statuses: Filter retests by a list of comma separated result statuses. `unresolved` also includes aborted retests.
+        :param retest_result_statuses: Filter retests by a list of comma-separated result statuses. `unresolved` also includes aborted retests.
         :type retest_result_statuses: str
         :param finding_title: Filter retests by finding title.
         :type finding_title: str
         :param asset_name: Filter retests by asset name.
         :type asset_name: str
-        :param finding_id: Filter retests by finding ID (e.g. CORE-1234 or 1234).
+        :param finding_id: Filter retests by finding ID (e.g., CORE-1234 or 1234).
         :type finding_id: str
         :param triggered_by: Filter retests by a comma-separated list of names of the users or service accounts that triggered them.
         :type triggered_by: List[str]
@@ -169,16 +169,16 @@ class FindingRetestHistoryApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
-        severities: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated severities they're tagged with.")] = None,
-        attempts: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated attempt types.")] = None,
-        retest_run_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated retest run statuses.")] = None,
-        retest_result_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated result statuses. `unresolved` also includes aborted retests.")] = None,
+        severities: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated severities they're tagged with.")] = None,
+        attempts: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated attempt types.")] = None,
+        retest_run_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated retest run statuses.")] = None,
+        retest_result_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated result statuses. `unresolved` also includes aborted retests.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Filter retests by finding title.")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Filter retests by asset name.")] = None,
-        finding_id: Annotated[Optional[StrictStr], Field(description="Filter retests by finding ID (e.g. CORE-1234 or 1234).")] = None,
+        finding_id: Annotated[Optional[StrictStr], Field(description="Filter retests by finding ID (e.g., CORE-1234 or 1234).")] = None,
         triggered_by: Annotated[Optional[List[StrictStr]], Field(description="Filter retests by a comma-separated list of names of the users or service accounts that triggered them.")] = None,
         retest_start_date_from: Annotated[Optional[datetime], Field(description="Filter retests started after a given date and time.")] = None,
         retest_start_date_to: Annotated[Optional[datetime], Field(description="Filter retests started before a given date and time.")] = None,
@@ -203,25 +203,25 @@ class FindingRetestHistoryApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
         :type page_size: float
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param sort_by: Sort by field
         :type sort_by: str
         :param sort_order: Sort order
         :type sort_order: str
-        :param severities: Filter retests by a list of comma separated severities they're tagged with.
+        :param severities: Filter retests by a list of comma-separated severities they're tagged with.
         :type severities: str
-        :param attempts: Filter retests by a list of comma separated attempt types.
+        :param attempts: Filter retests by a list of comma-separated attempt types.
         :type attempts: str
-        :param retest_run_statuses: Filter retests by a list of comma separated retest run statuses.
+        :param retest_run_statuses: Filter retests by a list of comma-separated retest run statuses.
         :type retest_run_statuses: str
-        :param retest_result_statuses: Filter retests by a list of comma separated result statuses. `unresolved` also includes aborted retests.
+        :param retest_result_statuses: Filter retests by a list of comma-separated result statuses. `unresolved` also includes aborted retests.
         :type retest_result_statuses: str
         :param finding_title: Filter retests by finding title.
         :type finding_title: str
         :param asset_name: Filter retests by asset name.
         :type asset_name: str
-        :param finding_id: Filter retests by finding ID (e.g. CORE-1234 or 1234).
+        :param finding_id: Filter retests by finding ID (e.g., CORE-1234 or 1234).
         :type finding_id: str
         :param triggered_by: Filter retests by a comma-separated list of names of the users or service accounts that triggered them.
         :type triggered_by: List[str]
@@ -293,16 +293,16 @@ class FindingRetestHistoryApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
-        severities: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated severities they're tagged with.")] = None,
-        attempts: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated attempt types.")] = None,
-        retest_run_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated retest run statuses.")] = None,
-        retest_result_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma separated result statuses. `unresolved` also includes aborted retests.")] = None,
+        severities: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated severities they're tagged with.")] = None,
+        attempts: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated attempt types.")] = None,
+        retest_run_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated retest run statuses.")] = None,
+        retest_result_statuses: Annotated[Optional[StrictStr], Field(description="Filter retests by a list of comma-separated result statuses. `unresolved` also includes aborted retests.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Filter retests by finding title.")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Filter retests by asset name.")] = None,
-        finding_id: Annotated[Optional[StrictStr], Field(description="Filter retests by finding ID (e.g. CORE-1234 or 1234).")] = None,
+        finding_id: Annotated[Optional[StrictStr], Field(description="Filter retests by finding ID (e.g., CORE-1234 or 1234).")] = None,
         triggered_by: Annotated[Optional[List[StrictStr]], Field(description="Filter retests by a comma-separated list of names of the users or service accounts that triggered them.")] = None,
         retest_start_date_from: Annotated[Optional[datetime], Field(description="Filter retests started after a given date and time.")] = None,
         retest_start_date_to: Annotated[Optional[datetime], Field(description="Filter retests started before a given date and time.")] = None,
@@ -327,25 +327,25 @@ class FindingRetestHistoryApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
         :type page_size: float
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param sort_by: Sort by field
         :type sort_by: str
         :param sort_order: Sort order
         :type sort_order: str
-        :param severities: Filter retests by a list of comma separated severities they're tagged with.
+        :param severities: Filter retests by a list of comma-separated severities they're tagged with.
         :type severities: str
-        :param attempts: Filter retests by a list of comma separated attempt types.
+        :param attempts: Filter retests by a list of comma-separated attempt types.
         :type attempts: str
-        :param retest_run_statuses: Filter retests by a list of comma separated retest run statuses.
+        :param retest_run_statuses: Filter retests by a list of comma-separated retest run statuses.
         :type retest_run_statuses: str
-        :param retest_result_statuses: Filter retests by a list of comma separated result statuses. `unresolved` also includes aborted retests.
+        :param retest_result_statuses: Filter retests by a list of comma-separated result statuses. `unresolved` also includes aborted retests.
         :type retest_result_statuses: str
         :param finding_title: Filter retests by finding title.
         :type finding_title: str
         :param asset_name: Filter retests by asset name.
         :type asset_name: str
-        :param finding_id: Filter retests by finding ID (e.g. CORE-1234 or 1234).
+        :param finding_id: Filter retests by finding ID (e.g., CORE-1234 or 1234).
         :type finding_id: str
         :param triggered_by: Filter retests by a comma-separated list of names of the users or service accounts that triggered them.
         :type triggered_by: List[str]

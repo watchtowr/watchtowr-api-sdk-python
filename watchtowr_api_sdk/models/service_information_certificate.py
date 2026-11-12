@@ -34,7 +34,7 @@ class ServiceInformationCertificate(BaseModel):
     subject_organisation: Optional[StrictStr] = Field(description="Subject Organization", alias="subjectOrganisation")
     subject_alt_names: Optional[List[StrictStr]] = Field(description="Subject Alt Names", alias="subjectAltNames")
     subject_country: Optional[StrictStr] = Field(description="Subject Country", alias="subjectCountry")
-    issuer_common_name: Optional[StrictStr] = Field(description="Issuer CommonName", alias="issuerCommonName")
+    issuer_common_name: Optional[StrictStr] = Field(description="Issuer Common Name", alias="issuerCommonName")
     issuer_organisation: Optional[StrictStr] = Field(description="Issuer Organization", alias="issuerOrganisation")
     issuer_country: Optional[StrictStr] = Field(description="Issuer Country", alias="issuerCountry")
     fingerprint: StrictStr = Field(description="Fingerprint")

@@ -30,7 +30,7 @@ class ClientPort(BaseModel):
     """
     ClientPort
     """ # noqa: E501
-    type: StrictStr = Field(description="Port protocol, always uppercased (e.g. `TCP`, `UDP`).")
+    type: StrictStr = Field(description="Port protocol, always uppercased (e.g., `TCP`, `UDP`).")
     status: Optional[StrictStr] = None
     created_at: datetime
     last_seen_at: datetime
@@ -40,7 +40,7 @@ class ClientPort(BaseModel):
     port: StrictInt
     banner: Optional[StrictStr] = None
     service: StrictStr
-    state: Optional[StrictStr] = Field(default=None, description="Port state (e.g. `open`, `closed`, `filtered`).")
+    state: Optional[StrictStr] = Field(default=None, description="Port state (e.g., `open`, `closed`, `filtered`).")
     business_units: List[ClientBusinessUnit] = Field(alias="businessUnits")
     metadata: Dict[str, Any] = Field(description="Asset-type-specific metadata. Always empty for ports.")
     __properties: ClassVar[List[str]] = ["type", "status", "created_at", "last_seen_at", "id", "ip", "ip_id", "port", "banner", "service", "state", "businessUnits", "metadata"]

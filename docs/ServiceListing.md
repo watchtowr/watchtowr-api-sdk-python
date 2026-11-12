@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **banner** | **str** | Banner | [optional] 
 **service** | **str** | Service | [optional] 
 **source** | **str** | Asset source | [optional] 
-**last_seen** | **datetime** | Last seen date Range | [optional] 
+**last_seen** | **datetime** | Last seen date range | [optional] 
 **technologies** | [**List[Technology]**](Technology.md) | Technology list | 
 **service_types** | [**List[ServiceType]**](ServiceType.md) | Service types | 
 **business_units** | [**List[ClientBusinessUnit]**](ClientBusinessUnit.md) | Business Units | 

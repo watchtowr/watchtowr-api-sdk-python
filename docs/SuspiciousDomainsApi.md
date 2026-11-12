@@ -54,7 +54,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     search = 'watchtowr.com' # str | Search suspicious domains by text within the domain. (optional)
     discovery_reason = 'suspicious-words' # str | Search suspicious domains by discovery reason. (optional)
     whois_search = 'Name%20Server:%20malicious.ns.com' # str | Search suspicious domains by contents of Whois data. (optional)
-    statuses = ['pending,malicious,legitimate,benign'] # List[str] | Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`). (optional)
+    statuses = ['pending,malicious,legitimate,benign'] # List[str] | Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`). (optional)
 
     try:
         # List Suspicious Domains
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
  **search** | **str**| Search suspicious domains by text within the domain. | [optional] 
  **discovery_reason** | **str**| Search suspicious domains by discovery reason. | [optional] 
  **whois_search** | **str**| Search suspicious domains by contents of Whois data. | [optional] 
- **statuses** | [**List[str]**](str.md)| Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. &#x60;pending,malicious&#x60;). | [optional] 
+ **statuses** | [**List[str]**](str.md)| Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., &#x60;pending,malicious&#x60;). | [optional] 
 
 ### Return type
 

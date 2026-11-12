@@ -30,7 +30,7 @@ class ActiveDefenseWafRuleCondition(BaseModel):
     ActiveDefenseWafRuleCondition
     """ # noqa: E501
     type: Optional[StrictStr] = Field(default=None, description="Condition type, where the provider uses one.")
-    category: Optional[StrictStr] = Field(default=None, description="Category (e.g. huawei, imperva).")
+    category: Optional[StrictStr] = Field(default=None, description="Category (e.g., huawei, imperva).")
     contents: Optional[List[StrictStr]] = Field(default=None, description="Match contents.")
     logic_operation: Optional[StrictStr] = Field(default=None, description="Logic operation joining contents.")
     key: Optional[StrictStr] = Field(default=None, description="Match key.")

@@ -47,7 +47,8 @@ class TestPaginatedHunts(unittest.TestCase):
                         hunt_request_type = 'Others', 
                         rapid_exposure_mechanism = 'impactLessPoc', 
                         title = '...', 
-                        status = 'completed', )
+                        status = 'completed', 
+                        cves = ["CVE-2024-3400"], )
                     ],
                 meta = watchtowr_api_sdk.models.meta.Meta(
                     pagination = {"total":20,"count":10,"per_page":10,"current_page":1,"total_pages":2,"links":{"previous":"url","next":"url"}}, )
@@ -65,7 +66,8 @@ class TestPaginatedHunts(unittest.TestCase):
                         hunt_request_type = 'Others', 
                         rapid_exposure_mechanism = 'impactLessPoc', 
                         title = '...', 
-                        status = 'completed', )
+                        status = 'completed', 
+                        cves = ["CVE-2024-3400"], )
                     ],
                 meta = watchtowr_api_sdk.models.meta.Meta(
                     pagination = {"total":20,"count":10,"per_page":10,"current_page":1,"total_pages":2,"links":{"previous":"url","next":"url"}}, ),

@@ -321,7 +321,7 @@ class PortsApi:
         created_from: Annotated[Optional[datetime], Field(description="Filter ports created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter ports created before a given date and time.")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Search ports by port number.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         custom_property_key: Annotated[Optional[StrictStr], Field(description="Filter assets by custom property key.")] = None,
         custom_property_value: Annotated[Optional[StrictStr], Field(description="Filter assets by custom property value. Must be used together with customPropertyKey.")] = None,
         _request_timeout: Union[
@@ -355,7 +355,7 @@ class PortsApi:
         :type created_to: datetime
         :param asset_name: Search ports by port number.
         :type asset_name: str
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param custom_property_key: Filter assets by custom property key.
         :type custom_property_key: str
@@ -425,7 +425,7 @@ class PortsApi:
         created_from: Annotated[Optional[datetime], Field(description="Filter ports created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter ports created before a given date and time.")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Search ports by port number.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         custom_property_key: Annotated[Optional[StrictStr], Field(description="Filter assets by custom property key.")] = None,
         custom_property_value: Annotated[Optional[StrictStr], Field(description="Filter assets by custom property value. Must be used together with customPropertyKey.")] = None,
         _request_timeout: Union[
@@ -459,7 +459,7 @@ class PortsApi:
         :type created_to: datetime
         :param asset_name: Search ports by port number.
         :type asset_name: str
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param custom_property_key: Filter assets by custom property key.
         :type custom_property_key: str
@@ -529,7 +529,7 @@ class PortsApi:
         created_from: Annotated[Optional[datetime], Field(description="Filter ports created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter ports created before a given date and time.")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Search ports by port number.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         custom_property_key: Annotated[Optional[StrictStr], Field(description="Filter assets by custom property key.")] = None,
         custom_property_value: Annotated[Optional[StrictStr], Field(description="Filter assets by custom property value. Must be used together with customPropertyKey.")] = None,
         _request_timeout: Union[
@@ -563,7 +563,7 @@ class PortsApi:
         :type created_to: datetime
         :param asset_name: Search ports by port number.
         :type asset_name: str
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param custom_property_key: Filter assets by custom property key.
         :type custom_property_key: str

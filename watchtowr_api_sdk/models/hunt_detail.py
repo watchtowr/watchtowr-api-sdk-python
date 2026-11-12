@@ -37,15 +37,16 @@ class HuntDetail(BaseModel):
     total_assets: StrictInt = Field(description="Total assets")
     hunt_request_type: Optional[StrictStr] = Field(description="Hunt request type")
     rapid_exposure_mechanism: Optional[StrictStr] = Field(default=None, description="Rapid exposure mechanism")
+    cves: List[StrictStr] = Field(description="CVE identifiers linked to this hunt. Empty when no CVEs are linked.")
     title: StrictStr = Field(description="Title")
     description: Optional[StrictStr]
     hypothesis: Optional[StrictStr] = Field(description="Hypothesis")
     references: Optional[List[Optional[StrictStr]]] = Field(description="references")
     completed_at: Optional[datetime] = Field(description="Completed at")
     completed_by: Optional[StrictStr] = Field(default=None, description="Completed by")
-    requested_by: Optional[StrictStr] = Field(description="Request by")
+    requested_by: Optional[StrictStr] = Field(description="Requested by")
     status: StrictStr = Field(description="Status")
-    __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status"]
+    __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "cves", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -185,6 +186,7 @@ class HuntDetail(BaseModel):
             "total_assets": obj.get("total_assets"),
             "hunt_request_type": obj.get("hunt_request_type"),
             "rapid_exposure_mechanism": obj.get("rapid_exposure_mechanism"),
+            "cves": obj.get("cves"),
             "title": obj.get("title"),
             "description": obj.get("description"),
             "hypothesis": obj.get("hypothesis"),

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **cvssv3_metrics** | **str** |  | 
 **references** | **str** | Finding references from the knowledge base entry, or &#x60;\&quot;No references.\&quot;&#x60; when none exist. | 
 **status** | **str** |  | 
-**state** | **str** | Different to status, this is about tracking how the finding is being handled | [optional] 
+**state** | **str** | Different from status, this is about tracking how the finding is being handled | [optional] 
 **created_at** | **datetime** |  | 
 **affected** | [**ClientFindingAffected**](ClientFindingAffected.md) | Affected asset envelope. The asset object is nested under &#x60;data&#x60;; shape varies by asset type. | 
 **cve_id** | **str** |  | [optional] 

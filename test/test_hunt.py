@@ -45,7 +45,8 @@ class TestHunt(unittest.TestCase):
                 hunt_request_type = 'Others',
                 rapid_exposure_mechanism = 'impactLessPoc',
                 title = '...',
-                status = 'completed'
+                status = 'completed',
+                cves = ["CVE-2024-3400"]
             )
         else:
             return Hunt(
@@ -58,6 +59,7 @@ class TestHunt(unittest.TestCase):
                 hunt_request_type = 'Others',
                 title = '...',
                 status = 'completed',
+                cves = ["CVE-2024-3400"],
         )
         """
 

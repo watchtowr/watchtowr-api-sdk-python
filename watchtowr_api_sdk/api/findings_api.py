@@ -2926,20 +2926,23 @@ class FindingsApi:
         created_to: Annotated[Optional[datetime], Field(description="Filter findings created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter findings updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter findings updated before a given date and time.")] = None,
-        statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
+        statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
         finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Search findings by title contents.")] = None,
-        severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated severities they're tagged with.")] = None,
-        asset_title: Annotated[Optional[StrictStr], Field(description="Search by findings by affected asset.")] = None,
-        asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of affected asset types.")] = None,
+        severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
+        asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
+        asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of affected asset types.")] = None,
         assignee: Annotated[Optional[StrictStr], Field(description="Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.")] = None,
-        tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of tags.")] = None,
+        tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of tags.")] = None,
         only_validated_exploitable: Annotated[Optional[StrictBool], Field(description="Filter to only show findings validated as exploitable.")] = None,
         only_ai_discovered: Annotated[Optional[StrictBool], Field(description="Filter to only show findings discovered by AI.")] = None,
         only_unacknowledged: Annotated[Optional[StrictBool], Field(description="Deprecated. This parameter has no effect and is ignored.")] = None,
-        exploitation_risk_level: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of exploitation risk levels.")] = None,
+        exploitation_risk_level: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of exploitation risk levels.")] = None,
         cve: Annotated[Optional[StrictStr], Field(description="Filter findings by a CVE ID in the form `CVE-YYYY-NNNN`. Returns the findings whose watchTowr knowledge-base entry maps to that CVE, the same mapping vulnerability intelligence's `isAffected` uses for CVE rows. A watchTowr vulnerability ID (`wT-…`) is rejected. Returns findings of every status except `unconfirmed` unless `statuses` is set.")] = None,
+        custom_property_key: Annotated[Optional[StrictStr], Field(description="Filter findings by custom property key. Returns the findings that have a custom property with this key. Use with `customPropertyValue` to match its value. Keys and values match ignoring case.")] = None,
+        custom_property_value: Annotated[Optional[StrictStr], Field(description="Filter findings by custom property value. Returns the findings whose `customPropertyKey` property has this value. Must be used together with customPropertyKey.")] = None,
+        exclude_custom_property_key: Annotated[Optional[StrictStr], Field(description="Exclude findings by custom property key. Returns the findings that do not have a custom property with this key. Cannot be the same key as `customPropertyKey`.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort findings by ID, creation date, last update or last seen date. Defaults to `id`. Findings with no `last_seen` sort first in ascending order and last in descending order.")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="The direction to sort findings in. Defaults to `DESC`.")] = None,
         _request_timeout: Union[
@@ -2971,23 +2974,23 @@ class FindingsApi:
         :type updated_from: datetime
         :param updated_to: Filter findings updated before a given date and time.
         :type updated_to: datetime
-        :param statuses: Filter findings by a list of comma separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.
+        :param statuses: Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.
         :type statuses: str
-        :param business_unit_ids: Filter findings by a list of comma separated business unit IDs that they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param finding_impact_threshold: Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
         :type finding_impact_threshold: str
         :param finding_title: Search findings by title contents.
         :type finding_title: str
-        :param severities: Filter findings by a list of comma separated severities they're tagged with.
+        :param severities: Filter findings by a list of comma-separated severities they're tagged with.
         :type severities: str
-        :param asset_title: Search by findings by affected asset.
+        :param asset_title: Search findings by affected asset.
         :type asset_title: str
-        :param asset_types: Filter findings by a comma separated list of affected asset types.
+        :param asset_types: Filter findings by a comma-separated list of affected asset types.
         :type asset_types: str
         :param assignee: Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
         :type assignee: str
-        :param tags: Filter findings by a comma separated list of tags.
+        :param tags: Filter findings by a comma-separated list of tags.
         :type tags: str
         :param only_validated_exploitable: Filter to only show findings validated as exploitable.
         :type only_validated_exploitable: bool
@@ -2995,10 +2998,16 @@ class FindingsApi:
         :type only_ai_discovered: bool
         :param only_unacknowledged: Deprecated. This parameter has no effect and is ignored.
         :type only_unacknowledged: bool
-        :param exploitation_risk_level: Filter findings by a comma separated list of exploitation risk levels.
+        :param exploitation_risk_level: Filter findings by a comma-separated list of exploitation risk levels.
         :type exploitation_risk_level: str
         :param cve: Filter findings by a CVE ID in the form `CVE-YYYY-NNNN`. Returns the findings whose watchTowr knowledge-base entry maps to that CVE, the same mapping vulnerability intelligence's `isAffected` uses for CVE rows. A watchTowr vulnerability ID (`wT-…`) is rejected. Returns findings of every status except `unconfirmed` unless `statuses` is set.
         :type cve: str
+        :param custom_property_key: Filter findings by custom property key. Returns the findings that have a custom property with this key. Use with `customPropertyValue` to match its value. Keys and values match ignoring case.
+        :type custom_property_key: str
+        :param custom_property_value: Filter findings by custom property value. Returns the findings whose `customPropertyKey` property has this value. Must be used together with customPropertyKey.
+        :type custom_property_value: str
+        :param exclude_custom_property_key: Exclude findings by custom property key. Returns the findings that do not have a custom property with this key. Cannot be the same key as `customPropertyKey`.
+        :type exclude_custom_property_key: str
         :param sort_by: Sort findings by ID, creation date, last update or last seen date. Defaults to `id`. Findings with no `last_seen` sort first in ascending order and last in descending order.
         :type sort_by: str
         :param sort_order: The direction to sort findings in. Defaults to `DESC`.
@@ -3046,6 +3055,9 @@ class FindingsApi:
             only_unacknowledged=only_unacknowledged,
             exploitation_risk_level=exploitation_risk_level,
             cve=cve,
+            custom_property_key=custom_property_key,
+            custom_property_value=custom_property_value,
+            exclude_custom_property_key=exclude_custom_property_key,
             sort_by=sort_by,
             sort_order=sort_order,
             _request_auth=_request_auth,
@@ -3079,20 +3091,23 @@ class FindingsApi:
         created_to: Annotated[Optional[datetime], Field(description="Filter findings created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter findings updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter findings updated before a given date and time.")] = None,
-        statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
+        statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
         finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Search findings by title contents.")] = None,
-        severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated severities they're tagged with.")] = None,
-        asset_title: Annotated[Optional[StrictStr], Field(description="Search by findings by affected asset.")] = None,
-        asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of affected asset types.")] = None,
+        severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
+        asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
+        asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of affected asset types.")] = None,
         assignee: Annotated[Optional[StrictStr], Field(description="Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.")] = None,
-        tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of tags.")] = None,
+        tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of tags.")] = None,
         only_validated_exploitable: Annotated[Optional[StrictBool], Field(description="Filter to only show findings validated as exploitable.")] = None,
         only_ai_discovered: Annotated[Optional[StrictBool], Field(description="Filter to only show findings discovered by AI.")] = None,
         only_unacknowledged: Annotated[Optional[StrictBool], Field(description="Deprecated. This parameter has no effect and is ignored.")] = None,
-        exploitation_risk_level: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of exploitation risk levels.")] = None,
+        exploitation_risk_level: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of exploitation risk levels.")] = None,
         cve: Annotated[Optional[StrictStr], Field(description="Filter findings by a CVE ID in the form `CVE-YYYY-NNNN`. Returns the findings whose watchTowr knowledge-base entry maps to that CVE, the same mapping vulnerability intelligence's `isAffected` uses for CVE rows. A watchTowr vulnerability ID (`wT-…`) is rejected. Returns findings of every status except `unconfirmed` unless `statuses` is set.")] = None,
+        custom_property_key: Annotated[Optional[StrictStr], Field(description="Filter findings by custom property key. Returns the findings that have a custom property with this key. Use with `customPropertyValue` to match its value. Keys and values match ignoring case.")] = None,
+        custom_property_value: Annotated[Optional[StrictStr], Field(description="Filter findings by custom property value. Returns the findings whose `customPropertyKey` property has this value. Must be used together with customPropertyKey.")] = None,
+        exclude_custom_property_key: Annotated[Optional[StrictStr], Field(description="Exclude findings by custom property key. Returns the findings that do not have a custom property with this key. Cannot be the same key as `customPropertyKey`.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort findings by ID, creation date, last update or last seen date. Defaults to `id`. Findings with no `last_seen` sort first in ascending order and last in descending order.")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="The direction to sort findings in. Defaults to `DESC`.")] = None,
         _request_timeout: Union[
@@ -3124,23 +3139,23 @@ class FindingsApi:
         :type updated_from: datetime
         :param updated_to: Filter findings updated before a given date and time.
         :type updated_to: datetime
-        :param statuses: Filter findings by a list of comma separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.
+        :param statuses: Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.
         :type statuses: str
-        :param business_unit_ids: Filter findings by a list of comma separated business unit IDs that they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param finding_impact_threshold: Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
         :type finding_impact_threshold: str
         :param finding_title: Search findings by title contents.
         :type finding_title: str
-        :param severities: Filter findings by a list of comma separated severities they're tagged with.
+        :param severities: Filter findings by a list of comma-separated severities they're tagged with.
         :type severities: str
-        :param asset_title: Search by findings by affected asset.
+        :param asset_title: Search findings by affected asset.
         :type asset_title: str
-        :param asset_types: Filter findings by a comma separated list of affected asset types.
+        :param asset_types: Filter findings by a comma-separated list of affected asset types.
         :type asset_types: str
         :param assignee: Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
         :type assignee: str
-        :param tags: Filter findings by a comma separated list of tags.
+        :param tags: Filter findings by a comma-separated list of tags.
         :type tags: str
         :param only_validated_exploitable: Filter to only show findings validated as exploitable.
         :type only_validated_exploitable: bool
@@ -3148,10 +3163,16 @@ class FindingsApi:
         :type only_ai_discovered: bool
         :param only_unacknowledged: Deprecated. This parameter has no effect and is ignored.
         :type only_unacknowledged: bool
-        :param exploitation_risk_level: Filter findings by a comma separated list of exploitation risk levels.
+        :param exploitation_risk_level: Filter findings by a comma-separated list of exploitation risk levels.
         :type exploitation_risk_level: str
         :param cve: Filter findings by a CVE ID in the form `CVE-YYYY-NNNN`. Returns the findings whose watchTowr knowledge-base entry maps to that CVE, the same mapping vulnerability intelligence's `isAffected` uses for CVE rows. A watchTowr vulnerability ID (`wT-…`) is rejected. Returns findings of every status except `unconfirmed` unless `statuses` is set.
         :type cve: str
+        :param custom_property_key: Filter findings by custom property key. Returns the findings that have a custom property with this key. Use with `customPropertyValue` to match its value. Keys and values match ignoring case.
+        :type custom_property_key: str
+        :param custom_property_value: Filter findings by custom property value. Returns the findings whose `customPropertyKey` property has this value. Must be used together with customPropertyKey.
+        :type custom_property_value: str
+        :param exclude_custom_property_key: Exclude findings by custom property key. Returns the findings that do not have a custom property with this key. Cannot be the same key as `customPropertyKey`.
+        :type exclude_custom_property_key: str
         :param sort_by: Sort findings by ID, creation date, last update or last seen date. Defaults to `id`. Findings with no `last_seen` sort first in ascending order and last in descending order.
         :type sort_by: str
         :param sort_order: The direction to sort findings in. Defaults to `DESC`.
@@ -3199,6 +3220,9 @@ class FindingsApi:
             only_unacknowledged=only_unacknowledged,
             exploitation_risk_level=exploitation_risk_level,
             cve=cve,
+            custom_property_key=custom_property_key,
+            custom_property_value=custom_property_value,
+            exclude_custom_property_key=exclude_custom_property_key,
             sort_by=sort_by,
             sort_order=sort_order,
             _request_auth=_request_auth,
@@ -3232,20 +3256,23 @@ class FindingsApi:
         created_to: Annotated[Optional[datetime], Field(description="Filter findings created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter findings updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter findings updated before a given date and time.")] = None,
-        statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
+        statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
         finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Search findings by title contents.")] = None,
-        severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma separated severities they're tagged with.")] = None,
-        asset_title: Annotated[Optional[StrictStr], Field(description="Search by findings by affected asset.")] = None,
-        asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of affected asset types.")] = None,
+        severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
+        asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
+        asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of affected asset types.")] = None,
         assignee: Annotated[Optional[StrictStr], Field(description="Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.")] = None,
-        tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of tags.")] = None,
+        tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of tags.")] = None,
         only_validated_exploitable: Annotated[Optional[StrictBool], Field(description="Filter to only show findings validated as exploitable.")] = None,
         only_ai_discovered: Annotated[Optional[StrictBool], Field(description="Filter to only show findings discovered by AI.")] = None,
         only_unacknowledged: Annotated[Optional[StrictBool], Field(description="Deprecated. This parameter has no effect and is ignored.")] = None,
-        exploitation_risk_level: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma separated list of exploitation risk levels.")] = None,
+        exploitation_risk_level: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of exploitation risk levels.")] = None,
         cve: Annotated[Optional[StrictStr], Field(description="Filter findings by a CVE ID in the form `CVE-YYYY-NNNN`. Returns the findings whose watchTowr knowledge-base entry maps to that CVE, the same mapping vulnerability intelligence's `isAffected` uses for CVE rows. A watchTowr vulnerability ID (`wT-…`) is rejected. Returns findings of every status except `unconfirmed` unless `statuses` is set.")] = None,
+        custom_property_key: Annotated[Optional[StrictStr], Field(description="Filter findings by custom property key. Returns the findings that have a custom property with this key. Use with `customPropertyValue` to match its value. Keys and values match ignoring case.")] = None,
+        custom_property_value: Annotated[Optional[StrictStr], Field(description="Filter findings by custom property value. Returns the findings whose `customPropertyKey` property has this value. Must be used together with customPropertyKey.")] = None,
+        exclude_custom_property_key: Annotated[Optional[StrictStr], Field(description="Exclude findings by custom property key. Returns the findings that do not have a custom property with this key. Cannot be the same key as `customPropertyKey`.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort findings by ID, creation date, last update or last seen date. Defaults to `id`. Findings with no `last_seen` sort first in ascending order and last in descending order.")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="The direction to sort findings in. Defaults to `DESC`.")] = None,
         _request_timeout: Union[
@@ -3277,23 +3304,23 @@ class FindingsApi:
         :type updated_from: datetime
         :param updated_to: Filter findings updated before a given date and time.
         :type updated_to: datetime
-        :param statuses: Filter findings by a list of comma separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.
+        :param statuses: Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.
         :type statuses: str
-        :param business_unit_ids: Filter findings by a list of comma separated business unit IDs that they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param finding_impact_threshold: Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
         :type finding_impact_threshold: str
         :param finding_title: Search findings by title contents.
         :type finding_title: str
-        :param severities: Filter findings by a list of comma separated severities they're tagged with.
+        :param severities: Filter findings by a list of comma-separated severities they're tagged with.
         :type severities: str
-        :param asset_title: Search by findings by affected asset.
+        :param asset_title: Search findings by affected asset.
         :type asset_title: str
-        :param asset_types: Filter findings by a comma separated list of affected asset types.
+        :param asset_types: Filter findings by a comma-separated list of affected asset types.
         :type asset_types: str
         :param assignee: Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
         :type assignee: str
-        :param tags: Filter findings by a comma separated list of tags.
+        :param tags: Filter findings by a comma-separated list of tags.
         :type tags: str
         :param only_validated_exploitable: Filter to only show findings validated as exploitable.
         :type only_validated_exploitable: bool
@@ -3301,10 +3328,16 @@ class FindingsApi:
         :type only_ai_discovered: bool
         :param only_unacknowledged: Deprecated. This parameter has no effect and is ignored.
         :type only_unacknowledged: bool
-        :param exploitation_risk_level: Filter findings by a comma separated list of exploitation risk levels.
+        :param exploitation_risk_level: Filter findings by a comma-separated list of exploitation risk levels.
         :type exploitation_risk_level: str
         :param cve: Filter findings by a CVE ID in the form `CVE-YYYY-NNNN`. Returns the findings whose watchTowr knowledge-base entry maps to that CVE, the same mapping vulnerability intelligence's `isAffected` uses for CVE rows. A watchTowr vulnerability ID (`wT-…`) is rejected. Returns findings of every status except `unconfirmed` unless `statuses` is set.
         :type cve: str
+        :param custom_property_key: Filter findings by custom property key. Returns the findings that have a custom property with this key. Use with `customPropertyValue` to match its value. Keys and values match ignoring case.
+        :type custom_property_key: str
+        :param custom_property_value: Filter findings by custom property value. Returns the findings whose `customPropertyKey` property has this value. Must be used together with customPropertyKey.
+        :type custom_property_value: str
+        :param exclude_custom_property_key: Exclude findings by custom property key. Returns the findings that do not have a custom property with this key. Cannot be the same key as `customPropertyKey`.
+        :type exclude_custom_property_key: str
         :param sort_by: Sort findings by ID, creation date, last update or last seen date. Defaults to `id`. Findings with no `last_seen` sort first in ascending order and last in descending order.
         :type sort_by: str
         :param sort_order: The direction to sort findings in. Defaults to `DESC`.
@@ -3352,6 +3385,9 @@ class FindingsApi:
             only_unacknowledged=only_unacknowledged,
             exploitation_risk_level=exploitation_risk_level,
             cve=cve,
+            custom_property_key=custom_property_key,
+            custom_property_value=custom_property_value,
+            exclude_custom_property_key=exclude_custom_property_key,
             sort_by=sort_by,
             sort_order=sort_order,
             _request_auth=_request_auth,
@@ -3394,6 +3430,9 @@ class FindingsApi:
         only_unacknowledged,
         exploitation_risk_level,
         cve,
+        custom_property_key,
+        custom_property_value,
+        exclude_custom_property_key,
         sort_by,
         sort_order,
         _request_auth,
@@ -3533,6 +3572,18 @@ class FindingsApi:
         if cve is not None:
             
             _query_params.append(('cve', cve))
+            
+        if custom_property_key is not None:
+            
+            _query_params.append(('customPropertyKey', custom_property_key))
+            
+        if custom_property_value is not None:
+            
+            _query_params.append(('customPropertyValue', custom_property_value))
+            
+        if exclude_custom_property_key is not None:
+            
+            _query_params.append(('excludeCustomPropertyKey', exclude_custom_property_key))
             
         if sort_by is not None:
             

@@ -48,9 +48,9 @@ class HuntsApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
-        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`).")] = None,
+        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`).")] = None,
         hunt_search: Annotated[Optional[StrictStr], Field(description="Search for hunts by text in hunt name.")] = None,
-        types: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`).")] = None,
+        types: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`).")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter hunts created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter hunts created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter hunts updated after a given date and time.")] = None,
@@ -79,11 +79,11 @@ class HuntsApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
         :type page_size: float
-        :param statuses: Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`).
+        :param statuses: Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`).
         :type statuses: List[str]
         :param hunt_search: Search for hunts by text in hunt name.
         :type hunt_search: str
-        :param types: Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`).
+        :param types: Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`).
         :type types: List[str]
         :param created_from: Filter hunts created after a given date and time.
         :type created_from: datetime
@@ -160,9 +160,9 @@ class HuntsApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
-        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`).")] = None,
+        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`).")] = None,
         hunt_search: Annotated[Optional[StrictStr], Field(description="Search for hunts by text in hunt name.")] = None,
-        types: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`).")] = None,
+        types: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`).")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter hunts created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter hunts created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter hunts updated after a given date and time.")] = None,
@@ -191,11 +191,11 @@ class HuntsApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
         :type page_size: float
-        :param statuses: Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`).
+        :param statuses: Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`).
         :type statuses: List[str]
         :param hunt_search: Search for hunts by text in hunt name.
         :type hunt_search: str
-        :param types: Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`).
+        :param types: Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`).
         :type types: List[str]
         :param created_from: Filter hunts created after a given date and time.
         :type created_from: datetime
@@ -272,9 +272,9 @@ class HuntsApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
-        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`).")] = None,
+        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`).")] = None,
         hunt_search: Annotated[Optional[StrictStr], Field(description="Search for hunts by text in hunt name.")] = None,
-        types: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`).")] = None,
+        types: Annotated[Optional[List[StrictStr]], Field(description="Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`).")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter hunts created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter hunts created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter hunts updated after a given date and time.")] = None,
@@ -303,11 +303,11 @@ class HuntsApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.
         :type page_size: float
-        :param statuses: Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`).
+        :param statuses: Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`).
         :type statuses: List[str]
         :param hunt_search: Search for hunts by text in hunt name.
         :type hunt_search: str
-        :param types: Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`).
+        :param types: Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`).
         :type types: List[str]
         :param created_from: Filter hunts created after a given date and time.
         :type created_from: datetime

@@ -49,9 +49,9 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     api_instance = watchtowr_api_sdk.HuntsApi(api_client)
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
-    statuses = ['received,in-progress,completed,not-covered,outdated'] # List[str] | Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. `received,in-progress`). (optional)
+    statuses = ['received,in-progress,completed,not-covered,outdated'] # List[str] | Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., `received,in-progress`). (optional)
     hunt_search = 'remote%20code%20execution' # str | Search for hunts by text in hunt name. (optional)
-    types = ['bespoke,proactive'] # List[str] | Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. `bespoke,proactive`). (optional)
+    types = ['bespoke,proactive'] # List[str] | Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., `bespoke,proactive`). (optional)
     created_from = '2022-02-22T22:00Z' # datetime | Filter hunts created after a given date and time. (optional)
     created_to = '2022-02-23T22:00Z' # datetime | Filter hunts created before a given date and time. (optional)
     updated_from = '2022-02-22T22:00Z' # datetime | Filter hunts updated after a given date and time. (optional)
@@ -78,9 +78,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
- **statuses** | [**List[str]**](str.md)| Filter hunts by a comma separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g. &#x60;received,in-progress&#x60;). | [optional] 
+ **statuses** | [**List[str]**](str.md)| Filter hunts by a comma-separated list of hunt statuses. Values are case-sensitive — pass the canonical lowercase form (e.g., &#x60;received,in-progress&#x60;). | [optional] 
  **hunt_search** | **str**| Search for hunts by text in hunt name. | [optional] 
- **types** | [**List[str]**](str.md)| Filter hunts by a comma separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g. &#x60;bespoke,proactive&#x60;). | [optional] 
+ **types** | [**List[str]**](str.md)| Filter hunts by a comma-separated list of hunt types. Values are case-sensitive — pass the canonical lowercase form (e.g., &#x60;bespoke,proactive&#x60;). | [optional] 
  **created_from** | **datetime**| Filter hunts created after a given date and time. | [optional] 
  **created_to** | **datetime**| Filter hunts created before a given date and time. | [optional] 
  **updated_from** | **datetime**| Filter hunts updated after a given date and time. | [optional] 

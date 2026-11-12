@@ -33,7 +33,7 @@ class PointsOfInterest(BaseModel):
     id: StrictInt = Field(description="ID")
     name: StrictStr = Field(description="Name")
     type: StrictStr = Field(description="Type")
-    url: StrictStr = Field(description="Url")
+    url: StrictStr = Field(description="URL")
     discovery_date: Optional[datetime] = Field(default=None, description="Discovery date", alias="discoveryDate")
     asset_id: Optional[StrictInt] = Field(description="Asset ID", alias="assetId")
     asset_name: Optional[StrictStr] = Field(description="Asset name", alias="assetName")

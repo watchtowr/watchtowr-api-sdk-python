@@ -53,7 +53,7 @@ class SuspiciousDomainsApi:
         search: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by text within the domain.")] = None,
         discovery_reason: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by discovery reason.")] = None,
         whois_search: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by contents of Whois data.")] = None,
-        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`).")] = None,
+        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -89,7 +89,7 @@ class SuspiciousDomainsApi:
         :type discovery_reason: str
         :param whois_search: Search suspicious domains by contents of Whois data.
         :type whois_search: str
-        :param statuses: Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`).
+        :param statuses: Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`).
         :type statuses: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -157,7 +157,7 @@ class SuspiciousDomainsApi:
         search: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by text within the domain.")] = None,
         discovery_reason: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by discovery reason.")] = None,
         whois_search: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by contents of Whois data.")] = None,
-        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`).")] = None,
+        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -193,7 +193,7 @@ class SuspiciousDomainsApi:
         :type discovery_reason: str
         :param whois_search: Search suspicious domains by contents of Whois data.
         :type whois_search: str
-        :param statuses: Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`).
+        :param statuses: Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`).
         :type statuses: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -261,7 +261,7 @@ class SuspiciousDomainsApi:
         search: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by text within the domain.")] = None,
         discovery_reason: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by discovery reason.")] = None,
         whois_search: Annotated[Optional[StrictStr], Field(description="Search suspicious domains by contents of Whois data.")] = None,
-        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`).")] = None,
+        statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -297,7 +297,7 @@ class SuspiciousDomainsApi:
         :type discovery_reason: str
         :param whois_search: Search suspicious domains by contents of Whois data.
         :type whois_search: str
-        :param statuses: Filter suspicious domains by a list of comma separated statuses that asset is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g. `pending,malicious`).
+        :param statuses: Filter suspicious domains by a list of comma-separated statuses that the domain is tagged with. Values are case-sensitive — pass the canonical lowercase form (e.g., `pending,malicious`).
         :type statuses: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **need_investigation** | **bool** | Whether manual investigation is required | 
 **request_type** | **str** | Type of hunt request | 
 **resolved_status** | **bool** | Whether the hunt has been resolved | 
-**acknowledgement** | [**HuntAcknowledgementDto**](HuntAcknowledgementDto.md) | Hunt acknowledgement data | 
+**acknowledgement** | [**HuntAcknowledgementDto**](HuntAcknowledgementDto.md) | Hunt acknowledgment data | 
 **threat_actors** | [**List[ThreatActorDto]**](ThreatActorDto.md) | Associated threat actors | 
 
 ## Example

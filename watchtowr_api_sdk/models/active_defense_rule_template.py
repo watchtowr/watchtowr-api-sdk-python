@@ -31,7 +31,7 @@ class ActiveDefenseRuleTemplate(BaseModel):
     """ # noqa: E501
     type: StrictStr
     content: Dict[str, Any] = Field(description="Provider-specific rule content (shape varies by provider). Deprecated: use rules for structured per-variant content.")
-    rules: Optional[List[ActiveDefenseWafRule]] = Field(default=None, description="Structured rule variants for this provider. Null when the upstream content is not in the expected vendorised format.")
+    rules: Optional[List[ActiveDefenseWafRule]] = Field(default=None, description="Structured rule variants for this provider. Null when the upstream content is not in the expected vendorized format.")
     __properties: ClassVar[List[str]] = ["type", "content", "rules"]
 
     @field_validator('type')

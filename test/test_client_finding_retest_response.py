@@ -40,7 +40,7 @@ class TestClientFindingRetestResponse(unittest.TestCase):
                     id = 1, 
                     title = 'Valid Credentials Discovered In Business System', 
                     platform_url = 'https://tenant.client.watchtowr.io/findings/1', 
-                    description = 'Through watchTowr's Credential Stuffing capabilities, a valid set of credentials have been identified to work to authenticate to a legitimately exposed business system. 
+                    description = 'Through watchTowr's Credential Stuffing capabilities, a valid set of credentials has been identified that authenticates to a legitimately exposed business system. 
 
 These credentials have been confirmed as valid against the identified system, and are publicly available.', 
                     impact = 'Depending on the system, if leveraged by an attacker it may be possible to:
@@ -63,8 +63,8 @@ Password: user123!
 MFA status: Single-factor authentication', 
                     recommendation = 'As a priority, it is recommended that the identified credentials be revoked and rotated. As a follow-up an analysis should also be performed to ensure that the identified credentials have not previously been utilized by an attacker.
 
-As a long-term measure to ensure that the security impact of breach credentials are minimized, it is recommended that:
-* Two-factor authentication (2FA) to be enabled for all business systems that support it, which provides an additional layer of security
+As a long-term measure to ensure that the security impact of breached credentials is minimized, it is recommended that:
+* Two-factor authentication (2FA) be enabled for all business systems that support it, which provides an additional layer of security
 * Use a Single Sign-On (SSO) service for business systems, where possible
 ', 
                     severity = 'high', 
@@ -104,7 +104,7 @@ As a long-term measure to ensure that the security impact of breach credentials 
                     id = 1, 
                     title = 'Valid Credentials Discovered In Business System', 
                     platform_url = 'https://tenant.client.watchtowr.io/findings/1', 
-                    description = 'Through watchTowr's Credential Stuffing capabilities, a valid set of credentials have been identified to work to authenticate to a legitimately exposed business system. 
+                    description = 'Through watchTowr's Credential Stuffing capabilities, a valid set of credentials has been identified that authenticates to a legitimately exposed business system. 
 
 These credentials have been confirmed as valid against the identified system, and are publicly available.', 
                     impact = 'Depending on the system, if leveraged by an attacker it may be possible to:
@@ -127,8 +127,8 @@ Password: user123!
 MFA status: Single-factor authentication', 
                     recommendation = 'As a priority, it is recommended that the identified credentials be revoked and rotated. As a follow-up an analysis should also be performed to ensure that the identified credentials have not previously been utilized by an attacker.
 
-As a long-term measure to ensure that the security impact of breach credentials are minimized, it is recommended that:
-* Two-factor authentication (2FA) to be enabled for all business systems that support it, which provides an additional layer of security
+As a long-term measure to ensure that the security impact of breached credentials is minimized, it is recommended that:
+* Two-factor authentication (2FA) be enabled for all business systems that support it, which provides an additional layer of security
 * Use a Single Sign-On (SSO) service for business systems, where possible
 ', 
                     severity = 'high', 

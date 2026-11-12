@@ -42,7 +42,7 @@ class ServiceListing(BaseModel):
     banner: Optional[StrictStr] = Field(default=None, description="Banner")
     service: Optional[StrictStr] = Field(default=None, description="Service")
     source: Optional[StrictStr] = Field(default=None, description="Asset source")
-    last_seen: Optional[datetime] = Field(default=None, description="Last seen date Range", alias="lastSeen")
+    last_seen: Optional[datetime] = Field(default=None, description="Last seen date range", alias="lastSeen")
     technologies: List[Technology] = Field(description="Technology list")
     service_types: List[ServiceType] = Field(description="Service types", alias="serviceTypes")
     business_units: List[ClientBusinessUnit] = Field(description="Business Units", alias="businessUnits")

@@ -47,9 +47,9 @@ class ActivityLogApi:
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter logs created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter logs created before a given date and time.")] = None,
-        types: Annotated[Optional[StrictStr], Field(description="Filter logs by a comma separated list of types.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search logs across various fields such as user, or description.")] = None,
-        user_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter logs by a comma separated list of user IDs.")] = None,
+        types: Annotated[Optional[StrictStr], Field(description="Filter logs by a comma-separated list of types.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search logs across various fields such as user or description.")] = None,
+        user_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter logs by a comma-separated list of user IDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -75,11 +75,11 @@ class ActivityLogApi:
         :type created_from: datetime
         :param created_to: Filter logs created before a given date and time.
         :type created_to: datetime
-        :param types: Filter logs by a comma separated list of types.
+        :param types: Filter logs by a comma-separated list of types.
         :type types: str
-        :param search: Search logs across various fields such as user, or description.
+        :param search: Search logs across various fields such as user or description.
         :type search: str
-        :param user_ids: Filter logs by a comma separated list of user IDs.
+        :param user_ids: Filter logs by a comma-separated list of user IDs.
         :type user_ids: List[float]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -139,9 +139,9 @@ class ActivityLogApi:
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter logs created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter logs created before a given date and time.")] = None,
-        types: Annotated[Optional[StrictStr], Field(description="Filter logs by a comma separated list of types.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search logs across various fields such as user, or description.")] = None,
-        user_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter logs by a comma separated list of user IDs.")] = None,
+        types: Annotated[Optional[StrictStr], Field(description="Filter logs by a comma-separated list of types.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search logs across various fields such as user or description.")] = None,
+        user_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter logs by a comma-separated list of user IDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -167,11 +167,11 @@ class ActivityLogApi:
         :type created_from: datetime
         :param created_to: Filter logs created before a given date and time.
         :type created_to: datetime
-        :param types: Filter logs by a comma separated list of types.
+        :param types: Filter logs by a comma-separated list of types.
         :type types: str
-        :param search: Search logs across various fields such as user, or description.
+        :param search: Search logs across various fields such as user or description.
         :type search: str
-        :param user_ids: Filter logs by a comma separated list of user IDs.
+        :param user_ids: Filter logs by a comma-separated list of user IDs.
         :type user_ids: List[float]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -231,9 +231,9 @@ class ActivityLogApi:
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter logs created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter logs created before a given date and time.")] = None,
-        types: Annotated[Optional[StrictStr], Field(description="Filter logs by a comma separated list of types.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search logs across various fields such as user, or description.")] = None,
-        user_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter logs by a comma separated list of user IDs.")] = None,
+        types: Annotated[Optional[StrictStr], Field(description="Filter logs by a comma-separated list of types.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search logs across various fields such as user or description.")] = None,
+        user_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter logs by a comma-separated list of user IDs.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -259,11 +259,11 @@ class ActivityLogApi:
         :type created_from: datetime
         :param created_to: Filter logs created before a given date and time.
         :type created_to: datetime
-        :param types: Filter logs by a comma separated list of types.
+        :param types: Filter logs by a comma-separated list of types.
         :type types: str
-        :param search: Search logs across various fields such as user, or description.
+        :param search: Search logs across various fields such as user or description.
         :type search: str
-        :param user_ids: Filter logs by a comma separated list of user IDs.
+        :param user_ids: Filter logs by a comma-separated list of user IDs.
         :type user_ids: List[float]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

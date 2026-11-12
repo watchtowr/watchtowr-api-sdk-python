@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **rapid_exposure_mechanism** | **str** | Rapid exposure mechanism | [optional] 
 **title** | **str** | Title | 
 **status** | **str** | Status | 
+**cves** | **List[str]** | CVE identifiers linked to this hunt. Empty when no CVEs are linked. | 
 
 ## Example
 

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **subject_organisation** | **str** | Subject Organization | 
 **subject_alt_names** | **List[str]** | Subject Alt Names | 
 **subject_country** | **str** | Subject Country | 
-**issuer_common_name** | **str** | Issuer CommonName | 
+**issuer_common_name** | **str** | Issuer Common Name | 
 **issuer_organisation** | **str** | Issuer Organization | 
 **issuer_country** | **str** | Issuer Country | 
 **fingerprint** | **str** | Fingerprint | 

@@ -29,7 +29,7 @@ class ClientSeedDataAssetLink(BaseModel):
     ClientSeedDataAssetLink
     """ # noqa: E501
     id: StrictInt = Field(description="ID of the resolved asset")
-    type: StrictStr = Field(description="Type of the resolved asset. Matches the asset type values used elsewhere in the API (e.g. domain, subdomain, ip, ipRange, saasPlatform, ...).")
+    type: StrictStr = Field(description="Type of the resolved asset. Matches the asset type values used elsewhere in the API (e.g., domain, subdomain, ip, ipRange, saasPlatform, ...).")
     __properties: ClassVar[List[str]] = ["id", "type"]
 
     model_config = ConfigDict(

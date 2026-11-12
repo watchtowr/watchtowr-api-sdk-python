@@ -139,10 +139,10 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     subject_common_name_search = 'example.com' # str | Search certificates by Subject Common Name. (optional)
     subject_alt_name_search = 'example.com' # str | Search certificates by Subject Alt Name. (optional)
     subject_organisation_search = 'example' # str | Search by subject organization. (optional)
-    subject_countries = ['subject_countries_example'] # List[str] | Filter certificates by a list of comma separated subject countries that they're related to. (optional)
+    subject_countries = ['subject_countries_example'] # List[str] | Filter certificates by a list of comma-separated subject countries that they're related to. (optional)
     asset_name_search = 'example.watchTowr.com' # str | Search Certificates by the name of the associated asset. (optional)
-    statuses = 'Expired,Expiring Within 30 Days,Valid' # str | Filter certificates by a list of comma separated statuses that they're tagged with. (optional)
-    business_unit_ids = '1,2,3' # str | Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer. (optional)
+    statuses = 'Expired,Expiring Within 30 Days,Valid' # str | Filter certificates by a list of comma-separated statuses that they're tagged with. (optional)
+    business_unit_ids = '1,2,3' # str | Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer. (optional)
 
     try:
         # List Certificates
@@ -171,10 +171,10 @@ Name | Type | Description  | Notes
  **subject_common_name_search** | **str**| Search certificates by Subject Common Name. | [optional] 
  **subject_alt_name_search** | **str**| Search certificates by Subject Alt Name. | [optional] 
  **subject_organisation_search** | **str**| Search by subject organization. | [optional] 
- **subject_countries** | [**List[str]**](str.md)| Filter certificates by a list of comma separated subject countries that they&#39;re related to. | [optional] 
+ **subject_countries** | [**List[str]**](str.md)| Filter certificates by a list of comma-separated subject countries that they&#39;re related to. | [optional] 
  **asset_name_search** | **str**| Search Certificates by the name of the associated asset. | [optional] 
- **statuses** | **str**| Filter certificates by a list of comma separated statuses that they&#39;re tagged with. | [optional] 
- **business_unit_ids** | **str**| Filter certificates by a list of comma separated business unit IDs they&#39;re related to. Each ID must be a positive integer. | [optional] 
+ **statuses** | **str**| Filter certificates by a list of comma-separated statuses that they&#39;re tagged with. | [optional] 
+ **business_unit_ids** | **str**| Filter certificates by a list of comma-separated business unit IDs they&#39;re related to. Each ID must be a positive integer. | [optional] 
 
 ### Return type
 

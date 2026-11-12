@@ -133,7 +133,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     created_from = '2022-02-22T22:00Z' # datetime | Filter ports created after a given date and time. (optional)
     created_to = '2022-02-23T22:00Z' # datetime | Filter ports created before a given date and time. (optional)
     asset_name = '80' # str | Search ports by port number. (optional)
-    business_unit_ids = '1,2,3' # str | Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer. (optional)
+    business_unit_ids = '1,2,3' # str | Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer. (optional)
     custom_property_key = 'environment' # str | Filter assets by custom property key. (optional)
     custom_property_value = 'production' # str | Filter assets by custom property value. Must be used together with customPropertyKey. (optional)
 
@@ -160,7 +160,7 @@ Name | Type | Description  | Notes
  **created_from** | **datetime**| Filter ports created after a given date and time. | [optional] 
  **created_to** | **datetime**| Filter ports created before a given date and time. | [optional] 
  **asset_name** | **str**| Search ports by port number. | [optional] 
- **business_unit_ids** | **str**| Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer. | [optional] 
+ **business_unit_ids** | **str**| Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer. | [optional] 
  **custom_property_key** | **str**| Filter assets by custom property key. | [optional] 
  **custom_property_value** | **str**| Filter assets by custom property value. Must be used together with customPropertyKey. | [optional] 
 

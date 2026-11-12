@@ -28,7 +28,7 @@ class UpdateClientFindingStateRequestBody(BaseModel):
     """
     UpdateClientFindingStateRequestBody
     """ # noqa: E501
-    state: StrictStr = Field(description="Finding state. Different to status, this is about tracking how the finding is being handled.")
+    state: StrictStr = Field(description="Finding state. Different from status, this is about tracking how the finding is being handled.")
     __properties: ClassVar[List[str]] = ["state"]
 
     @field_validator('state')

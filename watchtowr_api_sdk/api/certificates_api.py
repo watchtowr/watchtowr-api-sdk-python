@@ -325,10 +325,10 @@ class CertificatesApi:
         subject_common_name_search: Annotated[Optional[StrictStr], Field(description="Search certificates by Subject Common Name.")] = None,
         subject_alt_name_search: Annotated[Optional[StrictStr], Field(description="Search certificates by Subject Alt Name.")] = None,
         subject_organisation_search: Annotated[Optional[StrictStr], Field(description="Search by subject organization.")] = None,
-        subject_countries: Annotated[Optional[List[StrictStr]], Field(description="Filter certificates by a list of comma separated subject countries that they're related to.")] = None,
+        subject_countries: Annotated[Optional[List[StrictStr]], Field(description="Filter certificates by a list of comma-separated subject countries that they're related to.")] = None,
         asset_name_search: Annotated[Optional[StrictStr], Field(description="Search Certificates by the name of the associated asset.")] = None,
-        statuses: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma separated statuses that they're tagged with.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
+        statuses: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma-separated statuses that they're tagged with.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -368,13 +368,13 @@ class CertificatesApi:
         :type subject_alt_name_search: str
         :param subject_organisation_search: Search by subject organization.
         :type subject_organisation_search: str
-        :param subject_countries: Filter certificates by a list of comma separated subject countries that they're related to.
+        :param subject_countries: Filter certificates by a list of comma-separated subject countries that they're related to.
         :type subject_countries: List[str]
         :param asset_name_search: Search Certificates by the name of the associated asset.
         :type asset_name_search: str
-        :param statuses: Filter certificates by a list of comma separated statuses that they're tagged with.
+        :param statuses: Filter certificates by a list of comma-separated statuses that they're tagged with.
         :type statuses: str
-        :param business_unit_ids: Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -449,10 +449,10 @@ class CertificatesApi:
         subject_common_name_search: Annotated[Optional[StrictStr], Field(description="Search certificates by Subject Common Name.")] = None,
         subject_alt_name_search: Annotated[Optional[StrictStr], Field(description="Search certificates by Subject Alt Name.")] = None,
         subject_organisation_search: Annotated[Optional[StrictStr], Field(description="Search by subject organization.")] = None,
-        subject_countries: Annotated[Optional[List[StrictStr]], Field(description="Filter certificates by a list of comma separated subject countries that they're related to.")] = None,
+        subject_countries: Annotated[Optional[List[StrictStr]], Field(description="Filter certificates by a list of comma-separated subject countries that they're related to.")] = None,
         asset_name_search: Annotated[Optional[StrictStr], Field(description="Search Certificates by the name of the associated asset.")] = None,
-        statuses: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma separated statuses that they're tagged with.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
+        statuses: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma-separated statuses that they're tagged with.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -492,13 +492,13 @@ class CertificatesApi:
         :type subject_alt_name_search: str
         :param subject_organisation_search: Search by subject organization.
         :type subject_organisation_search: str
-        :param subject_countries: Filter certificates by a list of comma separated subject countries that they're related to.
+        :param subject_countries: Filter certificates by a list of comma-separated subject countries that they're related to.
         :type subject_countries: List[str]
         :param asset_name_search: Search Certificates by the name of the associated asset.
         :type asset_name_search: str
-        :param statuses: Filter certificates by a list of comma separated statuses that they're tagged with.
+        :param statuses: Filter certificates by a list of comma-separated statuses that they're tagged with.
         :type statuses: str
-        :param business_unit_ids: Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -573,10 +573,10 @@ class CertificatesApi:
         subject_common_name_search: Annotated[Optional[StrictStr], Field(description="Search certificates by Subject Common Name.")] = None,
         subject_alt_name_search: Annotated[Optional[StrictStr], Field(description="Search certificates by Subject Alt Name.")] = None,
         subject_organisation_search: Annotated[Optional[StrictStr], Field(description="Search by subject organization.")] = None,
-        subject_countries: Annotated[Optional[List[StrictStr]], Field(description="Filter certificates by a list of comma separated subject countries that they're related to.")] = None,
+        subject_countries: Annotated[Optional[List[StrictStr]], Field(description="Filter certificates by a list of comma-separated subject countries that they're related to.")] = None,
         asset_name_search: Annotated[Optional[StrictStr], Field(description="Search Certificates by the name of the associated asset.")] = None,
-        statuses: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma separated statuses that they're tagged with.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
+        statuses: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma-separated statuses that they're tagged with.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -616,13 +616,13 @@ class CertificatesApi:
         :type subject_alt_name_search: str
         :param subject_organisation_search: Search by subject organization.
         :type subject_organisation_search: str
-        :param subject_countries: Filter certificates by a list of comma separated subject countries that they're related to.
+        :param subject_countries: Filter certificates by a list of comma-separated subject countries that they're related to.
         :type subject_countries: List[str]
         :param asset_name_search: Search Certificates by the name of the associated asset.
         :type asset_name_search: str
-        :param statuses: Filter certificates by a list of comma separated statuses that they're tagged with.
+        :param statuses: Filter certificates by a list of comma-separated statuses that they're tagged with.
         :type statuses: str
-        :param business_unit_ids: Filter certificates by a list of comma separated business unit IDs they're related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter certificates by a list of comma-separated business unit IDs they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

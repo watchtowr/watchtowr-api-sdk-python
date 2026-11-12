@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **id** | **int** | ID | 
 **name** | **str** | Name | 
 **type** | **str** | Type | 
-**url** | **str** | Url | 
+**url** | **str** | URL | 
 **discovery_date** | **datetime** | Discovery date | [optional] 
 **asset_id** | **int** | Asset ID | 
 **asset_name** | **str** | Asset name | 

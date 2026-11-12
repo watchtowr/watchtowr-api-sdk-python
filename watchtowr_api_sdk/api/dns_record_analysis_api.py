@@ -45,13 +45,13 @@ class DNSRecordAnalysisApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[StrictFloat], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 20. The maximum for pageSize is 100.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Filter by asset name")] = None,
         record_name: Annotated[Optional[StrictStr], Field(description="Filter by record name")] = None,
         record_value: Annotated[Optional[StrictStr], Field(description="Filter by record value")] = None,
-        record_types: Annotated[Optional[StrictStr], Field(description="Filter by record types (comma separated)")] = None,
+        record_types: Annotated[Optional[StrictStr], Field(description="Filter by record types (comma-separated)")] = None,
         start_date: Annotated[Optional[datetime], Field(description="Filter by start date")] = None,
         end_date: Annotated[Optional[datetime], Field(description="Filter by end date")] = None,
         _request_timeout: Union[
@@ -75,7 +75,7 @@ class DNSRecordAnalysisApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 20. The maximum for pageSize is 100.
         :type page_size: float
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param sort_by: Sort by field
         :type sort_by: str
@@ -87,7 +87,7 @@ class DNSRecordAnalysisApi:
         :type record_name: str
         :param record_value: Filter by record value
         :type record_value: str
-        :param record_types: Filter by record types (comma separated)
+        :param record_types: Filter by record types (comma-separated)
         :type record_types: str
         :param start_date: Filter by start date
         :type start_date: datetime
@@ -153,13 +153,13 @@ class DNSRecordAnalysisApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[StrictFloat], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 20. The maximum for pageSize is 100.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Filter by asset name")] = None,
         record_name: Annotated[Optional[StrictStr], Field(description="Filter by record name")] = None,
         record_value: Annotated[Optional[StrictStr], Field(description="Filter by record value")] = None,
-        record_types: Annotated[Optional[StrictStr], Field(description="Filter by record types (comma separated)")] = None,
+        record_types: Annotated[Optional[StrictStr], Field(description="Filter by record types (comma-separated)")] = None,
         start_date: Annotated[Optional[datetime], Field(description="Filter by start date")] = None,
         end_date: Annotated[Optional[datetime], Field(description="Filter by end date")] = None,
         _request_timeout: Union[
@@ -183,7 +183,7 @@ class DNSRecordAnalysisApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 20. The maximum for pageSize is 100.
         :type page_size: float
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param sort_by: Sort by field
         :type sort_by: str
@@ -195,7 +195,7 @@ class DNSRecordAnalysisApi:
         :type record_name: str
         :param record_value: Filter by record value
         :type record_value: str
-        :param record_types: Filter by record types (comma separated)
+        :param record_types: Filter by record types (comma-separated)
         :type record_types: str
         :param start_date: Filter by start date
         :type start_date: datetime
@@ -261,13 +261,13 @@ class DNSRecordAnalysisApi:
         self,
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[StrictFloat], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 20. The maximum for pageSize is 100.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
         asset_name: Annotated[Optional[StrictStr], Field(description="Filter by asset name")] = None,
         record_name: Annotated[Optional[StrictStr], Field(description="Filter by record name")] = None,
         record_value: Annotated[Optional[StrictStr], Field(description="Filter by record value")] = None,
-        record_types: Annotated[Optional[StrictStr], Field(description="Filter by record types (comma separated)")] = None,
+        record_types: Annotated[Optional[StrictStr], Field(description="Filter by record types (comma-separated)")] = None,
         start_date: Annotated[Optional[datetime], Field(description="Filter by start date")] = None,
         end_date: Annotated[Optional[datetime], Field(description="Filter by end date")] = None,
         _request_timeout: Union[
@@ -291,7 +291,7 @@ class DNSRecordAnalysisApi:
         :type page: float
         :param page_size: The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 20. The maximum for pageSize is 100.
         :type page_size: float
-        :param business_unit_ids: Filter assets by a list of comma separated business unit IDs that the asset is related to. Each ID must be a positive integer.
+        :param business_unit_ids: Filter assets by a list of comma-separated business unit IDs that the asset is related to. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param sort_by: Sort by field
         :type sort_by: str
@@ -303,7 +303,7 @@ class DNSRecordAnalysisApi:
         :type record_name: str
         :param record_value: Filter by record value
         :type record_value: str
-        :param record_types: Filter by record types (comma separated)
+        :param record_types: Filter by record types (comma-separated)
         :type record_types: str
         :param start_date: Filter by start date
         :type start_date: datetime

@@ -13,13 +13,14 @@ Name | Type | Description | Notes
 **total_assets** | **int** | Total assets | 
 **hunt_request_type** | **str** | Hunt request type | 
 **rapid_exposure_mechanism** | **str** | Rapid exposure mechanism | [optional] 
+**cves** | **List[str]** | CVE identifiers linked to this hunt. Empty when no CVEs are linked. | 
 **title** | **str** | Title | 
 **description** | **str** |  | 
 **hypothesis** | **str** | Hypothesis | 
 **references** | **List[Optional[str]]** | references | 
 **completed_at** | **datetime** | Completed at | 
 **completed_by** | **str** | Completed by | [optional] 
-**requested_by** | **str** | Request by | 
+**requested_by** | **str** | Requested by | 
 **status** | **str** | Status | 
 
 ## Example

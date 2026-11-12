@@ -325,12 +325,12 @@ class PointsOfInterestApi:
         updated_to: Annotated[Optional[datetime], Field(description="Filter points of interest updated before a given date and time.")] = None,
         discovered_date_order: Annotated[Optional[StrictStr], Field(description="Order points of interest by their discovery date.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search Points of Interest by name or URL.")] = None,
-        types: Annotated[Optional[List[StrictStr]], Field(description="Filter by a comma separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g. `admin-panel,open-directory`).")] = None,
+        types: Annotated[Optional[List[StrictStr]], Field(description="Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`).")] = None,
         has_finding: Annotated[Optional[StrictBool], Field(description="Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs.")] = None,
         start_date: Annotated[Optional[datetime], Field(description="Filter points of interest by start date.")] = None,
         end_date: Annotated[Optional[datetime], Field(description="Filter points of interest by end date.")] = None,
-        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma separated list of asset statuses.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma separated list of business unit IDs. Each ID must be a positive integer.")] = None,
+        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma-separated list of asset statuses.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma-separated list of business unit IDs. Each ID must be a positive integer.")] = None,
         suppression_filter: Annotated[Optional[StrictStr], Field(description="Filter points of interest by suppression status.")] = None,
         _request_timeout: Union[
             None,
@@ -365,7 +365,7 @@ class PointsOfInterestApi:
         :type discovered_date_order: str
         :param search: Search Points of Interest by name or URL.
         :type search: str
-        :param types: Filter by a comma separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g. `admin-panel,open-directory`).
+        :param types: Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`).
         :type types: List[str]
         :param has_finding: Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs.
         :type has_finding: bool
@@ -373,9 +373,9 @@ class PointsOfInterestApi:
         :type start_date: datetime
         :param end_date: Filter points of interest by end date.
         :type end_date: datetime
-        :param asset_statuses: Filter points of interest by a comma separated list of asset statuses.
+        :param asset_statuses: Filter points of interest by a comma-separated list of asset statuses.
         :type asset_statuses: str
-        :param business_unit_ids: Filter points of interest by a comma separated list of business unit IDs. Each ID must be a positive integer.
+        :param business_unit_ids: Filter points of interest by a comma-separated list of business unit IDs. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param suppression_filter: Filter points of interest by suppression status.
         :type suppression_filter: str
@@ -449,12 +449,12 @@ class PointsOfInterestApi:
         updated_to: Annotated[Optional[datetime], Field(description="Filter points of interest updated before a given date and time.")] = None,
         discovered_date_order: Annotated[Optional[StrictStr], Field(description="Order points of interest by their discovery date.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search Points of Interest by name or URL.")] = None,
-        types: Annotated[Optional[List[StrictStr]], Field(description="Filter by a comma separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g. `admin-panel,open-directory`).")] = None,
+        types: Annotated[Optional[List[StrictStr]], Field(description="Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`).")] = None,
         has_finding: Annotated[Optional[StrictBool], Field(description="Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs.")] = None,
         start_date: Annotated[Optional[datetime], Field(description="Filter points of interest by start date.")] = None,
         end_date: Annotated[Optional[datetime], Field(description="Filter points of interest by end date.")] = None,
-        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma separated list of asset statuses.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma separated list of business unit IDs. Each ID must be a positive integer.")] = None,
+        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma-separated list of asset statuses.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma-separated list of business unit IDs. Each ID must be a positive integer.")] = None,
         suppression_filter: Annotated[Optional[StrictStr], Field(description="Filter points of interest by suppression status.")] = None,
         _request_timeout: Union[
             None,
@@ -489,7 +489,7 @@ class PointsOfInterestApi:
         :type discovered_date_order: str
         :param search: Search Points of Interest by name or URL.
         :type search: str
-        :param types: Filter by a comma separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g. `admin-panel,open-directory`).
+        :param types: Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`).
         :type types: List[str]
         :param has_finding: Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs.
         :type has_finding: bool
@@ -497,9 +497,9 @@ class PointsOfInterestApi:
         :type start_date: datetime
         :param end_date: Filter points of interest by end date.
         :type end_date: datetime
-        :param asset_statuses: Filter points of interest by a comma separated list of asset statuses.
+        :param asset_statuses: Filter points of interest by a comma-separated list of asset statuses.
         :type asset_statuses: str
-        :param business_unit_ids: Filter points of interest by a comma separated list of business unit IDs. Each ID must be a positive integer.
+        :param business_unit_ids: Filter points of interest by a comma-separated list of business unit IDs. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param suppression_filter: Filter points of interest by suppression status.
         :type suppression_filter: str
@@ -573,12 +573,12 @@ class PointsOfInterestApi:
         updated_to: Annotated[Optional[datetime], Field(description="Filter points of interest updated before a given date and time.")] = None,
         discovered_date_order: Annotated[Optional[StrictStr], Field(description="Order points of interest by their discovery date.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search Points of Interest by name or URL.")] = None,
-        types: Annotated[Optional[List[StrictStr]], Field(description="Filter by a comma separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g. `admin-panel,open-directory`).")] = None,
+        types: Annotated[Optional[List[StrictStr]], Field(description="Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`).")] = None,
         has_finding: Annotated[Optional[StrictBool], Field(description="Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs.")] = None,
         start_date: Annotated[Optional[datetime], Field(description="Filter points of interest by start date.")] = None,
         end_date: Annotated[Optional[datetime], Field(description="Filter points of interest by end date.")] = None,
-        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma separated list of asset statuses.")] = None,
-        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma separated list of business unit IDs. Each ID must be a positive integer.")] = None,
+        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma-separated list of asset statuses.")] = None,
+        business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter points of interest by a comma-separated list of business unit IDs. Each ID must be a positive integer.")] = None,
         suppression_filter: Annotated[Optional[StrictStr], Field(description="Filter points of interest by suppression status.")] = None,
         _request_timeout: Union[
             None,
@@ -613,7 +613,7 @@ class PointsOfInterestApi:
         :type discovered_date_order: str
         :param search: Search Points of Interest by name or URL.
         :type search: str
-        :param types: Filter by a comma separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g. `admin-panel,open-directory`).
+        :param types: Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`).
         :type types: List[str]
         :param has_finding: Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs.
         :type has_finding: bool
@@ -621,9 +621,9 @@ class PointsOfInterestApi:
         :type start_date: datetime
         :param end_date: Filter points of interest by end date.
         :type end_date: datetime
-        :param asset_statuses: Filter points of interest by a comma separated list of asset statuses.
+        :param asset_statuses: Filter points of interest by a comma-separated list of asset statuses.
         :type asset_statuses: str
-        :param business_unit_ids: Filter points of interest by a comma separated list of business unit IDs. Each ID must be a positive integer.
+        :param business_unit_ids: Filter points of interest by a comma-separated list of business unit IDs. Each ID must be a positive integer.
         :type business_unit_ids: str
         :param suppression_filter: Filter points of interest by suppression status.
         :type suppression_filter: str

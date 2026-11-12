@@ -38,7 +38,7 @@ class LatestExecutedHuntDto(BaseModel):
     need_investigation: StrictBool = Field(description="Whether manual investigation is required", alias="needInvestigation")
     request_type: Optional[StrictStr] = Field(description="Type of hunt request", alias="requestType")
     resolved_status: StrictBool = Field(description="Whether the hunt has been resolved", alias="resolvedStatus")
-    acknowledgement: HuntAcknowledgementDto = Field(description="Hunt acknowledgement data")
+    acknowledgement: HuntAcknowledgementDto = Field(description="Hunt acknowledgment data")
     threat_actors: List[ThreatActorDto] = Field(description="Associated threat actors", alias="threatActors")
     __properties: ClassVar[List[str]] = ["id", "title", "status", "totalFindings", "totalAssets", "needInvestigation", "requestType", "resolvedStatus", "acknowledgement", "threatActors"]
 
