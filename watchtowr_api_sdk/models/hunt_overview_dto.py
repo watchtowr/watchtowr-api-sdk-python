@@ -32,6 +32,7 @@ class HuntOverviewDto(BaseModel):
     total_hunts_executed: StrictInt = Field(description="Total number of rapid reaction hunts executed", alias="totalHuntsExecuted")
     total_unresolved_hunts: StrictInt = Field(description="Total number of unresolved hunts", alias="totalUnresolvedHunts")
     latest_executed_hunts: List[LatestExecutedHuntDto] = Field(description="Array of latest executed hunts", alias="latestExecutedHunts")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["totalHuntsExecuted", "totalUnresolvedHunts", "latestExecutedHunts"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class HuntOverviewDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -80,6 +83,11 @@ class HuntOverviewDto(BaseModel):
                 if _item_latest_executed_hunts:
                     _items.append(_item_latest_executed_hunts.to_dict())
             _dict['latestExecutedHunts'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -91,16 +99,16 @@ class HuntOverviewDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in HuntOverviewDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "totalHuntsExecuted": obj.get("totalHuntsExecuted"),
             "totalUnresolvedHunts": obj.get("totalUnresolvedHunts"),
             "latestExecutedHunts": [LatestExecutedHuntDto.from_dict(_item) for _item in obj["latestExecutedHunts"]] if obj.get("latestExecutedHunts") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

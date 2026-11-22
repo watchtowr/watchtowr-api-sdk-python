@@ -58,7 +58,8 @@ class TestClientIpData(unittest.TestCase):
                             raw = 'NetRange:       45.33.0.0 - 45.33.127.255
 CIDR:           45.33.0.0/17
 NetName:        LINODE-US
-            ...', )
+            ...', 
+                            normalized = null, )
                         ], 
                     dns_records = null, 
                     metadata = {"tags":[{"key":"Name","value":"MyEC2Instance"},{"key":"Environment","value":"Production"}],"amiId":"ami-0abcdef1234567890","state":{"code":16,"name":"running"},"vpcId":"vpc-1a2b3c4d","keyName":"my-key-pair","subnetId":"subnet-6e7f829e","cpuOptions":{"coreCount":1,"threadsPerCore":1},"hypervisor":"xen","instanceId":"i-1234567890abcdef0","launchTime":"2024-07-10T10:20:30Z","instanceType":"t2.micro","rootDeviceName":"/dev/sda1","rootDeviceType":"ebs","securityGroups":[{"groupId":"sg-1a2b3c4d","groupName":"default"}],"publicIpAddress":"123.123.123.123","availabilityZone":"us-west-2a","privateIpAddress":"456.456.456.456","networkInterfaces":[{"vpcId":"vpc-1a2b3c4d","groups":[{"groupId":"sg-1a2b3c4d","groupName":"default"}],"ownerId":"123456789012","subnetId":"subnet-6e7f829e","attachment":{"status":"attached","attachTime":"2024-07-10T10:20:30Z","deviceIndex":0,"attachmentId":"eni-attach-1a2b3c4d","deleteOnTermination":true},"macAddress":"02:7f:42:3b:c4:57","description":"Primary network interface","privateIpAddress":"456.456.456.456","networkInterfaceId":"eni-1a2b3c4d"}],"iamInstanceProfile":{"id":"AIPAI1234567890abcdef","arn":"arn:aws:iam::123456789012:instance-profile/my-iam-role"},"virtualizationType":"hvm","blockDeviceMappings":[{"ebs":{"status":"attached","volumeId":"vol-049df61146c4d7901","attachTime":"2024-07-10T10:21:00Z","deleteOnTermination":true},"deviceName":"/dev/sda1"}]}, 
@@ -97,7 +98,8 @@ NetName:        LINODE-US
                             raw = 'NetRange:       45.33.0.0 - 45.33.127.255
 CIDR:           45.33.0.0/17
 NetName:        LINODE-US
-            ...', )
+            ...', 
+                            normalized = null, )
                         ], 
                     dns_records = null, 
                     metadata = {"tags":[{"key":"Name","value":"MyEC2Instance"},{"key":"Environment","value":"Production"}],"amiId":"ami-0abcdef1234567890","state":{"code":16,"name":"running"},"vpcId":"vpc-1a2b3c4d","keyName":"my-key-pair","subnetId":"subnet-6e7f829e","cpuOptions":{"coreCount":1,"threadsPerCore":1},"hypervisor":"xen","instanceId":"i-1234567890abcdef0","launchTime":"2024-07-10T10:20:30Z","instanceType":"t2.micro","rootDeviceName":"/dev/sda1","rootDeviceType":"ebs","securityGroups":[{"groupId":"sg-1a2b3c4d","groupName":"default"}],"publicIpAddress":"123.123.123.123","availabilityZone":"us-west-2a","privateIpAddress":"456.456.456.456","networkInterfaces":[{"vpcId":"vpc-1a2b3c4d","groups":[{"groupId":"sg-1a2b3c4d","groupName":"default"}],"ownerId":"123456789012","subnetId":"subnet-6e7f829e","attachment":{"status":"attached","attachTime":"2024-07-10T10:20:30Z","deviceIndex":0,"attachmentId":"eni-attach-1a2b3c4d","deleteOnTermination":true},"macAddress":"02:7f:42:3b:c4:57","description":"Primary network interface","privateIpAddress":"456.456.456.456","networkInterfaceId":"eni-1a2b3c4d"}],"iamInstanceProfile":{"id":"AIPAI1234567890abcdef","arn":"arn:aws:iam::123456789012:instance-profile/my-iam-role"},"virtualizationType":"hvm","blockDeviceMappings":[{"ebs":{"status":"attached","volumeId":"vol-049df61146c4d7901","attachTime":"2024-07-10T10:21:00Z","deleteOnTermination":true},"deviceName":"/dev/sda1"}]}, 

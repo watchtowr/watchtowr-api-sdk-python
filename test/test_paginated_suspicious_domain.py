@@ -53,7 +53,8 @@ Registrar URL: http://www.example.com
 Updated Date: 2023-04-13T19:03:58Z
 Creation Date: 1997-06-18T04:00:00Z
 Registrar Registration Expiration Date: 2027-06-17T04:00:00Z
-            ...', )
+            ...', 
+                                normalized = null, )
                             ], 
                         created_at = '2022-02-22T22:00Z', )
                     ],
@@ -79,7 +80,8 @@ Registrar URL: http://www.example.com
 Updated Date: 2023-04-13T19:03:58Z
 Creation Date: 1997-06-18T04:00:00Z
 Registrar Registration Expiration Date: 2027-06-17T04:00:00Z
-            ...', )
+            ...', 
+                                normalized = null, )
                             ], 
                         created_at = '2022-02-22T22:00Z', )
                     ],

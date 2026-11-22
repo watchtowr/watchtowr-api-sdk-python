@@ -31,6 +31,7 @@ class ClientActiveDefenseRuleProviderData(BaseModel):
     """ # noqa: E501
     data: ActiveDefenseRuleTemplate = Field(description="First matching rule template. Kept for backward compatibility — multi-variant rules have more than one template; use `templates` for the complete set.")
     templates: List[ActiveDefenseRuleTemplate] = Field(description="All rule templates for the requested provider. A rule may carry several variants (e.g., alternate trigger endpoints) — apply every template for a complete mitigation.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data", "templates"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class ClientActiveDefenseRuleProviderData(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -82,6 +85,11 @@ class ClientActiveDefenseRuleProviderData(BaseModel):
                 if _item_templates:
                     _items.append(_item_templates.to_dict())
             _dict['templates'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -93,15 +101,15 @@ class ClientActiveDefenseRuleProviderData(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientActiveDefenseRuleProviderData) in the input: " + _key)
-
         _obj = cls.model_validate({
             "data": ActiveDefenseRuleTemplate.from_dict(obj["data"]) if obj.get("data") is not None else None,
             "templates": [ActiveDefenseRuleTemplate.from_dict(_item) for _item in obj["templates"]] if obj.get("templates") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

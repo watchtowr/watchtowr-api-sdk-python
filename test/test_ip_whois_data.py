@@ -41,7 +41,8 @@ class TestIpWhoisData(unittest.TestCase):
                 raw = 'NetRange:       45.33.0.0 - 45.33.127.255
 CIDR:           45.33.0.0/17
 NetName:        LINODE-US
-            ...'
+            ...',
+                normalized = { }
             )
         else:
             return IpWhoisData(

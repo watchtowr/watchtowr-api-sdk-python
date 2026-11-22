@@ -43,6 +43,7 @@ class ClientPort(BaseModel):
     state: Optional[StrictStr] = Field(default=None, description="Port state (e.g., `open`, `closed`, `filtered`).")
     business_units: List[ClientBusinessUnit] = Field(alias="businessUnits")
     metadata: Dict[str, Any] = Field(description="Asset-type-specific metadata. Always empty for ports.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "status", "created_at", "last_seen_at", "id", "ip", "ip_id", "port", "banner", "service", "state", "businessUnits", "metadata"]
 
     model_config = ConfigDict(
@@ -75,8 +76,10 @@ class ClientPort(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -91,6 +94,11 @@ class ClientPort(BaseModel):
                 if _item_business_units:
                     _items.append(_item_business_units.to_dict())
             _dict['businessUnits'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if status (nullable) is None
         # and model_fields_set contains the field
         if self.status is None and "status" in self.model_fields_set:
@@ -127,11 +135,6 @@ class ClientPort(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientPort) in the input: " + _key)
-
         _obj = cls.model_validate({
             "type": obj.get("type"),
             "status": obj.get("status"),
@@ -147,6 +150,11 @@ class ClientPort(BaseModel):
             "businessUnits": [ClientBusinessUnit.from_dict(_item) for _item in obj["businessUnits"]] if obj.get("businessUnits") is not None else None,
             "metadata": obj.get("metadata")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

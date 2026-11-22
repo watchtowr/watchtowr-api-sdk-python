@@ -30,6 +30,7 @@ class ActiveDefenseRuleFinding(BaseModel):
     """ # noqa: E501
     id: StrictInt = Field(description="Finding ID.")
     active_defense_provider: Optional[StrictStr] = Field(default=None, description="Active Defense provider associated with the finding.", alias="activeDefenseProvider")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "activeDefenseProvider"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class ActiveDefenseRuleFinding(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -71,6 +74,11 @@ class ActiveDefenseRuleFinding(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if active_defense_provider (nullable) is None
         # and model_fields_set contains the field
         if self.active_defense_provider is None and "active_defense_provider" in self.model_fields_set:
@@ -87,15 +95,15 @@ class ActiveDefenseRuleFinding(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ActiveDefenseRuleFinding) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "activeDefenseProvider": obj.get("activeDefenseProvider")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

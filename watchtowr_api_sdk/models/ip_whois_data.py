@@ -19,8 +19,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from watchtowr_api_sdk.models.ip_whois_data_object import IpWhoisDataObject
+from watchtowr_api_sdk.models.normalized_whois_ip import NormalizedWhoisIp
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,9 @@ class IpWhoisData(BaseModel):
     id: StrictInt = Field(description="The unique identifier for the WHOIS record.")
     data: IpWhoisDataObject
     raw: StrictStr = Field(description="The full WHOIS text of the record.")
-    __properties: ClassVar[List[str]] = ["id", "data", "raw"]
+    normalized: Optional[NormalizedWhoisIp] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your tenant. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
+    additional_properties: Dict[str, Any] = {}
+    __properties: ClassVar[List[str]] = ["id", "data", "raw", "normalized"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -64,8 +67,10 @@ class IpWhoisData(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -76,6 +81,19 @@ class IpWhoisData(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of data
         if self.data:
             _dict['data'] = self.data.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of normalized
+        if self.normalized:
+            _dict['normalized'] = self.normalized.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
+        # set to None if normalized (nullable) is None
+        # and model_fields_set contains the field
+        if self.normalized is None and "normalized" in self.model_fields_set:
+            _dict['normalized'] = None
+
         return _dict
 
     @classmethod
@@ -87,16 +105,17 @@ class IpWhoisData(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in IpWhoisData) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "data": IpWhoisDataObject.from_dict(obj["data"]) if obj.get("data") is not None else None,
-            "raw": obj.get("raw")
+            "raw": obj.get("raw"),
+            "normalized": NormalizedWhoisIp.from_dict(obj["normalized"]) if obj.get("normalized") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -46,6 +46,7 @@ class HuntDetail(BaseModel):
     completed_by: Optional[StrictStr] = Field(default=None, description="Completed by")
     requested_by: Optional[StrictStr] = Field(description="Requested by")
     status: StrictStr = Field(description="Status")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "cves", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status"]
 
     @field_validator('type')
@@ -112,8 +113,10 @@ class HuntDetail(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -121,6 +124,11 @@ class HuntDetail(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if hunt_request_type (nullable) is None
         # and model_fields_set contains the field
         if self.hunt_request_type is None and "hunt_request_type" in self.model_fields_set:
@@ -172,11 +180,6 @@ class HuntDetail(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in HuntDetail) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "type": obj.get("type"),
@@ -196,6 +199,11 @@ class HuntDetail(BaseModel):
             "requested_by": obj.get("requested_by"),
             "status": obj.get("status")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

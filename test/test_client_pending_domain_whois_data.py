@@ -38,7 +38,8 @@ class TestClientPendingDomainWhoisData(unittest.TestCase):
             return ClientPendingDomainWhoisData(
                 raw = 'Domain Name: example.com
 Registrar: Example Registrar',
-                data = {"domainName":"example.com","registrar":"Example Registrar","creationDate":"2020-01-01T00:00:00.000Z"}
+                data = {"domainName":"example.com","registrar":"Example Registrar","creationDate":"2020-01-01T00:00:00.000Z"},
+                normalized = { }
             )
         else:
             return ClientPendingDomainWhoisData(

@@ -32,6 +32,7 @@ class AttackSurfaceResiliencyDto(BaseModel):
     concerning_points_of_interest: StrictInt = Field(description="Count of concerning points of interest", alias="concerningPointsOfInterest")
     valid_credentials: StrictInt = Field(description="Count of findings with valid credentials", alias="validCredentials")
     open_findings: StrictInt = Field(description="Total count of open findings", alias="openFindings")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["concerningServices", "concerningPointsOfInterest", "validCredentials", "openFindings"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class AttackSurfaceResiliencyDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -73,6 +76,11 @@ class AttackSurfaceResiliencyDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -84,17 +92,17 @@ class AttackSurfaceResiliencyDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in AttackSurfaceResiliencyDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "concerningServices": obj.get("concerningServices"),
             "concerningPointsOfInterest": obj.get("concerningPointsOfInterest"),
             "validCredentials": obj.get("validCredentials"),
             "openFindings": obj.get("openFindings")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

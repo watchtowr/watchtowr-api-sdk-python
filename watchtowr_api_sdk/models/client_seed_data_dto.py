@@ -33,6 +33,7 @@ class ClientSeedDataDto(BaseModel):
     type: StrictStr = Field(description="Asset Type for the new asset. Valid asset types are: [domain, subdomain, ip, ipRange, repository, cloudStorage, container, mobileApp, saasPlatform, apiDocumentation, packageManager]")
     value: StrictStr = Field(description="Value for the asset to be added.")
     values: Optional[IpRangeValues] = Field(default=None, description="Values object for ipRange asset type. Must contain both cidr and asn fields. Required when type is ipRange.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["title", "type", "value", "values"]
 
     @field_validator('type')
@@ -72,8 +73,10 @@ class ClientSeedDataDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -84,6 +87,11 @@ class ClientSeedDataDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of values
         if self.values:
             _dict['values'] = self.values.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -95,17 +103,17 @@ class ClientSeedDataDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientSeedDataDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "title": obj.get("title"),
             "type": obj.get("type"),
             "value": obj.get("value"),
             "values": IpRangeValues.from_dict(obj["values"]) if obj.get("values") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

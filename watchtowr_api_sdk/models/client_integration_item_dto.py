@@ -30,6 +30,7 @@ class ClientIntegrationItemDto(BaseModel):
     """ # noqa: E501
     integration_type: StrictStr = Field(description="Integration type. Valid values: aws, azure, googlecloud, cloudflare, alibabacloud, prismacloud, prismacloudapigee, huaweicloud, tencentcloud, oraclecloud, wiz, servicenowcmdb, akamaiedge, armiscentrix, qualysvmdr, tenable")
     integration_id: StrictInt = Field(description="Integration ID")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["integration_type", "integration_id"]
 
     @field_validator('integration_type')
@@ -69,8 +70,10 @@ class ClientIntegrationItemDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class ClientIntegrationItemDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -89,15 +97,15 @@ class ClientIntegrationItemDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientIntegrationItemDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "integration_type": obj.get("integration_type"),
             "integration_id": obj.get("integration_id")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

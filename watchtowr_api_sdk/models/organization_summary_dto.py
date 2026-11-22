@@ -36,6 +36,7 @@ class OrganizationSummaryDto(BaseModel):
     open_findings: OpenFindingsDto = Field(description="Breakdown of findings by severity level", alias="openFindings")
     mttr_metrics: MttrMetricsDto = Field(description="Mean Time To Remediation metrics", alias="mttrMetrics")
     findings_summary: FindingsSummaryDto = Field(description="Historical and categorized finding metrics", alias="findingsSummary")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["attackSurface", "openFindings", "mttrMetrics", "findingsSummary"]
 
     model_config = ConfigDict(
@@ -68,8 +69,10 @@ class OrganizationSummaryDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -89,6 +92,11 @@ class OrganizationSummaryDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of findings_summary
         if self.findings_summary:
             _dict['findingsSummary'] = self.findings_summary.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -100,17 +108,17 @@ class OrganizationSummaryDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in OrganizationSummaryDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "attackSurface": AttackSurfaceDto.from_dict(obj["attackSurface"]) if obj.get("attackSurface") is not None else None,
             "openFindings": OpenFindingsDto.from_dict(obj["openFindings"]) if obj.get("openFindings") is not None else None,
             "mttrMetrics": MttrMetricsDto.from_dict(obj["mttrMetrics"]) if obj.get("mttrMetrics") is not None else None,
             "findingsSummary": FindingsSummaryDto.from_dict(obj["findingsSummary"]) if obj.get("findingsSummary") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

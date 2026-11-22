@@ -34,6 +34,7 @@ class ServiceInformationResponse(BaseModel):
     response: StrictStr = Field(description="Response")
     certificate: ServiceInformationCertificate
     asset: ServiceInformationAsset
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "response", "certificate", "asset"]
 
     model_config = ConfigDict(
@@ -66,8 +67,10 @@ class ServiceInformationResponse(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -81,6 +84,11 @@ class ServiceInformationResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of asset
         if self.asset:
             _dict['asset'] = self.asset.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -92,17 +100,17 @@ class ServiceInformationResponse(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ServiceInformationResponse) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "response": obj.get("response"),
             "certificate": ServiceInformationCertificate.from_dict(obj["certificate"]) if obj.get("certificate") is not None else None,
             "asset": ServiceInformationAsset.from_dict(obj["asset"]) if obj.get("asset") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

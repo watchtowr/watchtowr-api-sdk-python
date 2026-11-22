@@ -36,6 +36,7 @@ class ClientActivityLog(BaseModel):
     properties: Optional[Dict[str, Any]] = Field(default=None, description="Log properties")
     created_at: Optional[datetime] = Field(default=None, description="Timestamp")
     caused_by: Causer
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "description", "type", "properties", "created_at", "caused_by"]
 
     model_config = ConfigDict(
@@ -68,8 +69,10 @@ class ClientActivityLog(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -80,6 +83,11 @@ class ClientActivityLog(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of caused_by
         if self.caused_by:
             _dict['caused_by'] = self.caused_by.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if type (nullable) is None
         # and model_fields_set contains the field
         if self.type is None and "type" in self.model_fields_set:
@@ -96,11 +104,6 @@ class ClientActivityLog(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientActivityLog) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "description": obj.get("description"),
@@ -109,6 +112,11 @@ class ClientActivityLog(BaseModel):
             "created_at": obj.get("created_at"),
             "caused_by": Causer.from_dict(obj["caused_by"]) if obj.get("caused_by") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

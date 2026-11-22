@@ -44,7 +44,8 @@ class TestClientPendingDomain(unittest.TestCase):
                 whois_data = watchtowr_api_sdk.models.client_pending_domain_whois_data.ClientPendingDomainWhoisData(
                     raw = 'Domain Name: example.com
 Registrar: Example Registrar', 
-                    data = {"domainName":"example.com","registrar":"Example Registrar","creationDate":"2020-01-01T00:00:00.000Z"}, )
+                    data = {"domainName":"example.com","registrar":"Example Registrar","creationDate":"2020-01-01T00:00:00.000Z"}, 
+                    normalized = null, )
             )
         else:
             return ClientPendingDomain(

@@ -45,6 +45,7 @@ class ClientIpRange(BaseModel):
     metadata: Dict[str, Any] = Field(description="Additional asset metadata; shape varies by asset type. Defaults to an empty object.")
     custom_properties: List[ClientCustomProperty] = Field(alias="customProperties")
     criticality: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["discovery_reason", "type", "source", "status", "created_at", "id", "iprange", "asn", "desc", "country", "businessUnits", "metadata", "customProperties", "criticality"]
 
     model_config = ConfigDict(
@@ -77,8 +78,10 @@ class ClientIpRange(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -100,6 +103,11 @@ class ClientIpRange(BaseModel):
                 if _item_custom_properties:
                     _items.append(_item_custom_properties.to_dict())
             _dict['customProperties'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if discovery_reason (nullable) is None
         # and model_fields_set contains the field
         if self.discovery_reason is None and "discovery_reason" in self.model_fields_set:
@@ -126,11 +134,6 @@ class ClientIpRange(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientIpRange) in the input: " + _key)
-
         _obj = cls.model_validate({
             "discovery_reason": obj.get("discovery_reason"),
             "type": obj.get("type"),
@@ -147,6 +150,11 @@ class ClientIpRange(BaseModel):
             "customProperties": [ClientCustomProperty.from_dict(_item) for _item in obj["customProperties"]] if obj.get("customProperties") is not None else None,
             "criticality": obj.get("criticality")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

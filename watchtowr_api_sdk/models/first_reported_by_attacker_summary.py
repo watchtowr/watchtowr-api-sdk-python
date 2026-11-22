@@ -32,6 +32,7 @@ class FirstReportedByAttackerSummary(BaseModel):
     apt_group_first_reported: Optional[datetime] = Field(default=None, alias="aptGroupFirstReported")
     ransomware_first_reported: Optional[datetime] = Field(default=None, alias="ransomwareFirstReported")
     botnet_first_reported: Optional[datetime] = Field(default=None, alias="botnetFirstReported")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["aptGroupFirstReported", "ransomwareFirstReported", "botnetFirstReported"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class FirstReportedByAttackerSummary(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -73,6 +76,11 @@ class FirstReportedByAttackerSummary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if apt_group_first_reported (nullable) is None
         # and model_fields_set contains the field
         if self.apt_group_first_reported is None and "apt_group_first_reported" in self.model_fields_set:
@@ -99,16 +107,16 @@ class FirstReportedByAttackerSummary(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in FirstReportedByAttackerSummary) in the input: " + _key)
-
         _obj = cls.model_validate({
             "aptGroupFirstReported": obj.get("aptGroupFirstReported"),
             "ransomwareFirstReported": obj.get("ransomwareFirstReported"),
             "botnetFirstReported": obj.get("botnetFirstReported")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

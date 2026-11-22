@@ -42,6 +42,7 @@ class ClientCompromisedEndpoint(BaseModel):
     discovery_value: Optional[StrictStr] = Field(description="Value used for discovery (e.g., credential, domain)", alias="discoveryValue")
     created_at: StrictStr = Field(description="Date when the endpoint was first discovered", alias="createdAt")
     updated_at: StrictStr = Field(description="Date when the endpoint record was last updated", alias="updatedAt")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "hostname", "ip", "stealerId", "stealerFamily", "status", "dateCompromised", "operatingSystem", "malwarePath", "country", "discoveryType", "discoveryValue", "createdAt", "updatedAt"]
 
     @field_validator('status')
@@ -81,8 +82,10 @@ class ClientCompromisedEndpoint(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -90,6 +93,11 @@ class ClientCompromisedEndpoint(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if hostname (nullable) is None
         # and model_fields_set contains the field
         if self.hostname is None and "hostname" in self.model_fields_set:
@@ -146,11 +154,6 @@ class ClientCompromisedEndpoint(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientCompromisedEndpoint) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "hostname": obj.get("hostname"),
@@ -167,6 +170,11 @@ class ClientCompromisedEndpoint(BaseModel):
             "createdAt": obj.get("createdAt"),
             "updatedAt": obj.get("updatedAt")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

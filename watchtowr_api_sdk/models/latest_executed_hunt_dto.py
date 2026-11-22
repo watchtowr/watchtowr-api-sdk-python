@@ -40,6 +40,7 @@ class LatestExecutedHuntDto(BaseModel):
     resolved_status: StrictBool = Field(description="Whether the hunt has been resolved", alias="resolvedStatus")
     acknowledgement: HuntAcknowledgementDto = Field(description="Hunt acknowledgment data")
     threat_actors: List[ThreatActorDto] = Field(description="Associated threat actors", alias="threatActors")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "title", "status", "totalFindings", "totalAssets", "needInvestigation", "requestType", "resolvedStatus", "acknowledgement", "threatActors"]
 
     @field_validator('status')
@@ -89,8 +90,10 @@ class LatestExecutedHuntDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -108,6 +111,11 @@ class LatestExecutedHuntDto(BaseModel):
                 if _item_threat_actors:
                     _items.append(_item_threat_actors.to_dict())
             _dict['threatActors'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if request_type (nullable) is None
         # and model_fields_set contains the field
         if self.request_type is None and "request_type" in self.model_fields_set:
@@ -124,11 +132,6 @@ class LatestExecutedHuntDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in LatestExecutedHuntDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "title": obj.get("title"),
@@ -141,6 +144,11 @@ class LatestExecutedHuntDto(BaseModel):
             "acknowledgement": HuntAcknowledgementDto.from_dict(obj["acknowledgement"]) if obj.get("acknowledgement") is not None else None,
             "threatActors": [ThreatActorDto.from_dict(_item) for _item in obj["threatActors"]] if obj.get("threatActors") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -41,6 +41,7 @@ class ClientCredentialsLog(BaseModel):
     finding_id: Optional[StrictInt] = Field(description="Finding ID if associated", alias="findingId")
     created_at: StrictStr = Field(description="Creation date", alias="createdAt")
     source_metadata: Optional[Dict[str, Any]] = Field(description="Source metadata containing additional contextual information about the credential attempt", alias="sourceMetadata")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "technology", "rawAsset", "status", "attemptedAt", "source", "credentials", "affectedAsset", "findingId", "createdAt", "sourceMetadata"]
 
     @field_validator('status')
@@ -90,8 +91,10 @@ class ClientCredentialsLog(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -105,6 +108,11 @@ class ClientCredentialsLog(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of affected_asset
         if self.affected_asset:
             _dict['affectedAsset'] = self.affected_asset.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if raw_asset (nullable) is None
         # and model_fields_set contains the field
         if self.raw_asset is None and "raw_asset" in self.model_fields_set:
@@ -141,11 +149,6 @@ class ClientCredentialsLog(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientCredentialsLog) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "technology": obj.get("technology"),
@@ -159,6 +162,11 @@ class ClientCredentialsLog(BaseModel):
             "createdAt": obj.get("createdAt"),
             "sourceMetadata": obj.get("sourceMetadata")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

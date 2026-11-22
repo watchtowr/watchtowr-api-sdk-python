@@ -30,6 +30,7 @@ class TargetIndustrySummary(BaseModel):
     """ # noqa: E501
     data: Optional[List[StrictStr]] = None
     total_count: Optional[StrictInt] = Field(default=None, alias="totalCount")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data", "totalCount"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class TargetIndustrySummary(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -71,6 +74,11 @@ class TargetIndustrySummary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -82,15 +90,15 @@ class TargetIndustrySummary(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in TargetIndustrySummary) in the input: " + _key)
-
         _obj = cls.model_validate({
             "data": obj.get("data"),
             "totalCount": obj.get("totalCount")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

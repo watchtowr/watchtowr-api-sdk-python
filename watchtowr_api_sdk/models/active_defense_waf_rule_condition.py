@@ -44,6 +44,7 @@ class ActiveDefenseWafRuleCondition(BaseModel):
     sub_key: Optional[StrictStr] = Field(default=None, description="Secondary match key (akamai).", alias="subKey")
     index: Optional[StrictStr] = Field(default=None, description="Condition position within its group.")
     conditions: Optional[List[Dict[str, Any]]] = Field(default=None, description="Nested condition group — same shape as this object, one level deeper.")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "category", "contents", "logic_operation", "key", "opValue", "values", "group_operator", "positiveMatch", "name", "value", "valueWildcard", "subKey", "index", "conditions"]
 
     model_config = ConfigDict(
@@ -76,8 +77,10 @@ class ActiveDefenseWafRuleCondition(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -88,6 +91,11 @@ class ActiveDefenseWafRuleCondition(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of values
         if self.values:
             _dict['values'] = self.values.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -98,11 +106,6 @@ class ActiveDefenseWafRuleCondition(BaseModel):
 
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
-
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ActiveDefenseWafRuleCondition) in the input: " + _key)
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
@@ -121,6 +124,11 @@ class ActiveDefenseWafRuleCondition(BaseModel):
             "index": obj.get("index"),
             "conditions": obj.get("conditions")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

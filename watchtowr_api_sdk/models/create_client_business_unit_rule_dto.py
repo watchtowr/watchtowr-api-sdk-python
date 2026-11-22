@@ -38,6 +38,7 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
     cascade_subdomain: Optional[StrictBool] = Field(default=True, description="Whether to cascade rule to subdomains. Not supported for CNAME and TLS_SSL keyword rules: for these rule types the value is ignored and the rule is always created with cascade_subdomain set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.")
     cascade_ip: Optional[StrictBool] = Field(default=True, description="Whether to cascade rule to IPs")
     include_all_integrations: Optional[StrictBool] = Field(default=False, description="Whether to include all integrations")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["name", "type", "keyword_matcher", "keyword_rule_type", "country_code", "integrations", "cascade_subdomain", "cascade_ip", "include_all_integrations"]
 
     @field_validator('type')
@@ -87,8 +88,10 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -103,6 +106,11 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
                 if _item_integrations:
                     _items.append(_item_integrations.to_dict())
             _dict['integrations'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -113,11 +121,6 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
 
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
-
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in CreateClientBusinessUnitRuleDto) in the input: " + _key)
 
         _obj = cls.model_validate({
             "name": obj.get("name"),
@@ -130,6 +133,11 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
             "cascade_ip": obj.get("cascade_ip") if obj.get("cascade_ip") is not None else True,
             "include_all_integrations": obj.get("include_all_integrations") if obj.get("include_all_integrations") is not None else False
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

@@ -33,6 +33,7 @@ class UpdateClientBusinessUnitDto(BaseModel):
     type: StrictStr = Field(description="Business unit type")
     parent_id: Optional[StrictFloat] = Field(default=None, description="Parent business unit ID. Set to null to remove parent relationship.")
     user_ids: Optional[List[StrictFloat]] = Field(default=None, description="Array of user IDs to assign to this business unit")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["name", "description", "type", "parent_id", "user_ids"]
 
     @field_validator('type')
@@ -72,8 +73,10 @@ class UpdateClientBusinessUnitDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -81,6 +84,11 @@ class UpdateClientBusinessUnitDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if parent_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_id is None and "parent_id" in self.model_fields_set:
@@ -97,11 +105,6 @@ class UpdateClientBusinessUnitDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in UpdateClientBusinessUnitDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description"),
@@ -109,6 +112,11 @@ class UpdateClientBusinessUnitDto(BaseModel):
             "parent_id": obj.get("parent_id"),
             "user_ids": obj.get("user_ids")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

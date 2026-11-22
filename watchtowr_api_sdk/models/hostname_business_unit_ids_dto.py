@@ -31,6 +31,7 @@ class HostnameBusinessUnitIDsDTO(BaseModel):
     business_unit_ids: List[StrictFloat] = Field(description="List of business unit IDs to assign the asset to.", alias="businessUnitIds")
     cascade_subdomain: StrictBool = Field(description="Cascade business units to domain's subdomains", alias="cascadeSubdomain")
     cascade_ip: StrictBool = Field(description="Cascade business units to the domain's IP addresses", alias="cascadeIp")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["businessUnitIds", "cascadeSubdomain", "cascadeIp"]
 
     model_config = ConfigDict(
@@ -63,8 +64,10 @@ class HostnameBusinessUnitIDsDTO(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -72,6 +75,11 @@ class HostnameBusinessUnitIDsDTO(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -83,16 +91,16 @@ class HostnameBusinessUnitIDsDTO(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in HostnameBusinessUnitIDsDTO) in the input: " + _key)
-
         _obj = cls.model_validate({
             "businessUnitIds": obj.get("businessUnitIds"),
             "cascadeSubdomain": obj.get("cascadeSubdomain"),
             "cascadeIp": obj.get("cascadeIp")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

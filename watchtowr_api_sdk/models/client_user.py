@@ -37,6 +37,7 @@ class ClientUser(BaseModel):
     office_phone_number: Optional[StrictStr] = Field(description="Office phone number (masked)")
     created_at: Optional[datetime] = Field(description="Created at timestamp")
     locked: Optional[StrictBool] = Field(description="Whether user is locked")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "email", "title", "mobile_phone_number", "office_phone_number", "created_at", "locked"]
 
     model_config = ConfigDict(
@@ -69,8 +70,10 @@ class ClientUser(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class ClientUser(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if mobile_phone_number (nullable) is None
         # and model_fields_set contains the field
         if self.mobile_phone_number is None and "mobile_phone_number" in self.model_fields_set:
@@ -109,11 +117,6 @@ class ClientUser(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientUser) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
@@ -124,6 +127,11 @@ class ClientUser(BaseModel):
             "created_at": obj.get("created_at"),
             "locked": obj.get("locked")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

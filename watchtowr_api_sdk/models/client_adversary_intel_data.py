@@ -30,6 +30,7 @@ class ClientAdversaryIntelData(BaseModel):
     ClientAdversaryIntelData
     """ # noqa: E501
     data: AdversaryIntelDetails
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data"]
 
     model_config = ConfigDict(
@@ -62,8 +63,10 @@ class ClientAdversaryIntelData(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -74,6 +77,11 @@ class ClientAdversaryIntelData(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of data
         if self.data:
             _dict['data'] = self.data.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -85,14 +93,14 @@ class ClientAdversaryIntelData(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientAdversaryIntelData) in the input: " + _key)
-
         _obj = cls.model_validate({
             "data": AdversaryIntelDetails.from_dict(obj["data"]) if obj.get("data") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

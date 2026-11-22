@@ -44,6 +44,7 @@ class ClientFindingRetestHistory(BaseModel):
     created_at: datetime = Field(description="Creation date", alias="createdAt")
     attempt_number: Optional[StrictInt] = Field(default=None, description="Retest attempt number for this finding", alias="attemptNumber")
     days_open_before_retest: Optional[StrictInt] = Field(default=None, description="Number of days the finding was open before this retest was triggered", alias="daysOpenBeforeRetest")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "finding", "asset", "triggeredBy", "currentRetestStatus", "result", "startedAt", "completedAt", "updatedAt", "createdAt", "attemptNumber", "daysOpenBeforeRetest"]
 
     @field_validator('result')
@@ -86,8 +87,10 @@ class ClientFindingRetestHistory(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -104,6 +107,11 @@ class ClientFindingRetestHistory(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of triggered_by
         if self.triggered_by:
             _dict['triggeredBy'] = self.triggered_by.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if finding (nullable) is None
         # and model_fields_set contains the field
         if self.finding is None and "finding" in self.model_fields_set:
@@ -140,11 +148,6 @@ class ClientFindingRetestHistory(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientFindingRetestHistory) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "finding": ClientFindingRetestHistoryFinding.from_dict(obj["finding"]) if obj.get("finding") is not None else None,
@@ -159,6 +162,11 @@ class ClientFindingRetestHistory(BaseModel):
             "attemptNumber": obj.get("attemptNumber"),
             "daysOpenBeforeRetest": obj.get("daysOpenBeforeRetest")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

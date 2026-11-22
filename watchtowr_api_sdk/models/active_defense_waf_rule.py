@@ -61,6 +61,7 @@ class ActiveDefenseWafRule(BaseModel):
     operation: Optional[StrictStr] = None
     structured: Optional[StrictBool] = None
     conditions: Optional[List[ActiveDefenseWafRuleCondition]] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "action_category", "action_type", "attack_type", "condition", "enabled", "group_operator", "message", "msg", "response_code", "risk", "rule", "secrule", "severity", "signature", "software_version", "strategies", "matchCriteria", "displayResponsePage", "oneAlertPerSession", "preview", "name", "template", "description", "expression", "filter", "vcl", "action", "tag", "operation", "structured", "conditions"]
 
     @field_validator('type')
@@ -100,8 +101,10 @@ class ActiveDefenseWafRule(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -116,6 +119,11 @@ class ActiveDefenseWafRule(BaseModel):
                 if _item_conditions:
                     _items.append(_item_conditions.to_dict())
             _dict['conditions'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -126,11 +134,6 @@ class ActiveDefenseWafRule(BaseModel):
 
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
-
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ActiveDefenseWafRule) in the input: " + _key)
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
@@ -166,6 +169,11 @@ class ActiveDefenseWafRule(BaseModel):
             "structured": obj.get("structured"),
             "conditions": [ActiveDefenseWafRuleCondition.from_dict(_item) for _item in obj["conditions"]] if obj.get("conditions") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

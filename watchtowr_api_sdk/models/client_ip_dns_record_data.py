@@ -33,6 +33,7 @@ class ClientIpDnsRecordData(BaseModel):
     dns_records_total_count: StrictInt
     dns_records_owned: ClientIpDnsRecordOwnedData
     dns_records_pointing_at: ClientIpDnsRecordPointingAtData
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dns_records_total_count", "dns_records_owned", "dns_records_pointing_at"]
 
     model_config = ConfigDict(
@@ -65,8 +66,10 @@ class ClientIpDnsRecordData(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -80,6 +83,11 @@ class ClientIpDnsRecordData(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of dns_records_pointing_at
         if self.dns_records_pointing_at:
             _dict['dns_records_pointing_at'] = self.dns_records_pointing_at.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -91,16 +99,16 @@ class ClientIpDnsRecordData(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientIpDnsRecordData) in the input: " + _key)
-
         _obj = cls.model_validate({
             "dns_records_total_count": obj.get("dns_records_total_count"),
             "dns_records_owned": ClientIpDnsRecordOwnedData.from_dict(obj["dns_records_owned"]) if obj.get("dns_records_owned") is not None else None,
             "dns_records_pointing_at": ClientIpDnsRecordPointingAtData.from_dict(obj["dns_records_pointing_at"]) if obj.get("dns_records_pointing_at") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

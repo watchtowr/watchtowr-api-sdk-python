@@ -37,6 +37,7 @@ class ClientFindingManualTicket(BaseModel):
     issue_link: StrictStr
     created_at: datetime
     updated_at: datetime
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "user_id", "finding_id", "organisation_id", "board_name", "issue_link", "created_at", "updated_at"]
 
     model_config = ConfigDict(
@@ -69,8 +70,10 @@ class ClientFindingManualTicket(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -78,6 +81,11 @@ class ClientFindingManualTicket(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -89,11 +97,6 @@ class ClientFindingManualTicket(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientFindingManualTicket) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "user_id": obj.get("user_id"),
@@ -104,6 +107,11 @@ class ClientFindingManualTicket(BaseModel):
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

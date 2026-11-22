@@ -63,6 +63,7 @@ class ClientFinding(BaseModel):
     criticality: Optional[StrictStr] = None
     custom_properties: List[ClientCustomProperty] = Field(alias="customProperties")
     detection_rules: List[Dict[str, Any]]
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "title", "platform_url", "description", "impact", "finding_impact", "tags", "evidence", "recommendation", "severity", "cvssv3_score", "cvssv3_metrics", "references", "status", "state", "created_at", "affected", "cve_id", "epss_score", "retest", "retest_history", "assigned_user", "last_seen", "last_status_updated_at", "age", "criticality", "customProperties", "detection_rules"]
 
     @field_validator('severity')
@@ -119,8 +120,10 @@ class ClientFinding(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -158,6 +161,11 @@ class ClientFinding(BaseModel):
                 if _item_custom_properties:
                     _items.append(_item_custom_properties.to_dict())
             _dict['customProperties'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if state (nullable) is None
         # and model_fields_set contains the field
         if self.state is None and "state" in self.model_fields_set:
@@ -209,11 +217,6 @@ class ClientFinding(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientFinding) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "title": obj.get("title"),
@@ -244,6 +247,11 @@ class ClientFinding(BaseModel):
             "customProperties": [ClientCustomProperty.from_dict(_item) for _item in obj["customProperties"]] if obj.get("customProperties") is not None else None,
             "detection_rules": obj.get("detection_rules")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

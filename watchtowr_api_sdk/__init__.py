@@ -241,6 +241,19 @@ __all__ = [
     "Media",
     "Meta",
     "MttrMetricsDto",
+    "NormalizedWhoisAsn",
+    "NormalizedWhoisContact",
+    "NormalizedWhoisContactAddress",
+    "NormalizedWhoisDates",
+    "NormalizedWhoisDatesRaw",
+    "NormalizedWhoisDomain",
+    "NormalizedWhoisDomainName",
+    "NormalizedWhoisIp",
+    "NormalizedWhoisNetwork",
+    "NormalizedWhoisQuality",
+    "NormalizedWhoisRegistrar",
+    "NormalizedWhoisRegistrarAbuse",
+    "NormalizedWhoisSource",
     "NotFound",
     "NotFoundResponse",
     "OpenFindingsDto",
@@ -571,6 +584,19 @@ from watchtowr_api_sdk.models.link import Link as Link
 from watchtowr_api_sdk.models.media import Media as Media
 from watchtowr_api_sdk.models.meta import Meta as Meta
 from watchtowr_api_sdk.models.mttr_metrics_dto import MttrMetricsDto as MttrMetricsDto
+from watchtowr_api_sdk.models.normalized_whois_asn import NormalizedWhoisAsn as NormalizedWhoisAsn
+from watchtowr_api_sdk.models.normalized_whois_contact import NormalizedWhoisContact as NormalizedWhoisContact
+from watchtowr_api_sdk.models.normalized_whois_contact_address import NormalizedWhoisContactAddress as NormalizedWhoisContactAddress
+from watchtowr_api_sdk.models.normalized_whois_dates import NormalizedWhoisDates as NormalizedWhoisDates
+from watchtowr_api_sdk.models.normalized_whois_dates_raw import NormalizedWhoisDatesRaw as NormalizedWhoisDatesRaw
+from watchtowr_api_sdk.models.normalized_whois_domain import NormalizedWhoisDomain as NormalizedWhoisDomain
+from watchtowr_api_sdk.models.normalized_whois_domain_name import NormalizedWhoisDomainName as NormalizedWhoisDomainName
+from watchtowr_api_sdk.models.normalized_whois_ip import NormalizedWhoisIp as NormalizedWhoisIp
+from watchtowr_api_sdk.models.normalized_whois_network import NormalizedWhoisNetwork as NormalizedWhoisNetwork
+from watchtowr_api_sdk.models.normalized_whois_quality import NormalizedWhoisQuality as NormalizedWhoisQuality
+from watchtowr_api_sdk.models.normalized_whois_registrar import NormalizedWhoisRegistrar as NormalizedWhoisRegistrar
+from watchtowr_api_sdk.models.normalized_whois_registrar_abuse import NormalizedWhoisRegistrarAbuse as NormalizedWhoisRegistrarAbuse
+from watchtowr_api_sdk.models.normalized_whois_source import NormalizedWhoisSource as NormalizedWhoisSource
 from watchtowr_api_sdk.models.not_found import NotFound as NotFound
 from watchtowr_api_sdk.models.not_found_response import NotFoundResponse as NotFoundResponse
 from watchtowr_api_sdk.models.open_findings_dto import OpenFindingsDto as OpenFindingsDto

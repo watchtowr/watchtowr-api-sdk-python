@@ -36,6 +36,7 @@ class SecurityPostureDashboardDto(BaseModel):
     hunt_overview: HuntOverviewDto = Field(description="Hunt-related metrics and status", alias="huntOverview")
     attack_surface_resiliency: AttackSurfaceResiliencyDto = Field(description="Long-term security resilience metrics", alias="attackSurfaceResiliency")
     organization_summary: OrganizationSummaryDto = Field(description="Overall organization metrics and summary", alias="organizationSummary")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["requiredActions", "huntOverview", "attackSurfaceResiliency", "organizationSummary"]
 
     model_config = ConfigDict(
@@ -68,8 +69,10 @@ class SecurityPostureDashboardDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -89,6 +92,11 @@ class SecurityPostureDashboardDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of organization_summary
         if self.organization_summary:
             _dict['organizationSummary'] = self.organization_summary.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -100,17 +108,17 @@ class SecurityPostureDashboardDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in SecurityPostureDashboardDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "requiredActions": RequiredActionsDto.from_dict(obj["requiredActions"]) if obj.get("requiredActions") is not None else None,
             "huntOverview": HuntOverviewDto.from_dict(obj["huntOverview"]) if obj.get("huntOverview") is not None else None,
             "attackSurfaceResiliency": AttackSurfaceResiliencyDto.from_dict(obj["attackSurfaceResiliency"]) if obj.get("attackSurfaceResiliency") is not None else None,
             "organizationSummary": OrganizationSummaryDto.from_dict(obj["organizationSummary"]) if obj.get("organizationSummary") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

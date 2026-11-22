@@ -32,6 +32,7 @@ class CreateClientSeedDataRequestBody(BaseModel):
     """ # noqa: E501
     data: List[ClientSeedDataDto] = Field(description="JSON array listing seed data assets to submit for review.")
     business_units: Optional[List[FilterByBusinessUnitInput]] = Field(default=None, description="List of business units to allocate new assets to. -1 indicates UNASSIGNED business unit", alias="businessUnits")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data", "businessUnits"]
 
     model_config = ConfigDict(
@@ -64,8 +65,10 @@ class CreateClientSeedDataRequestBody(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -87,6 +90,11 @@ class CreateClientSeedDataRequestBody(BaseModel):
                 if _item_business_units:
                     _items.append(_item_business_units.to_dict())
             _dict['businessUnits'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -98,15 +106,15 @@ class CreateClientSeedDataRequestBody(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in CreateClientSeedDataRequestBody) in the input: " + _key)
-
         _obj = cls.model_validate({
             "data": [ClientSeedDataDto.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
             "businessUnits": [FilterByBusinessUnitInput.from_dict(_item) for _item in obj["businessUnits"]] if obj.get("businessUnits") is not None else None
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

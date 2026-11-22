@@ -34,6 +34,7 @@ class UpdateClientEngineSettingsDto(BaseModel):
     intrusive_http_checks_enabled: StrictBool = Field(description="This setting manages the Intrusive HTTP Check engine coverage for the asset.", alias="intrusiveHttpChecksEnabled")
     credential_stuffing_enabled: StrictBool = Field(description="This setting manages the Credential Stuffing engine coverage for the asset.", alias="credentialStuffingEnabled")
     rapid_reaction_enabled: StrictBool = Field(description=" This setting manages the Rapid Reaction engine coverage for the asset", alias="rapidReactionEnabled")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["adversarySightEnabled", "dnsBruteforcingEnabled", "automatedRedTeamingEnabled", "intrusiveHttpChecksEnabled", "credentialStuffingEnabled", "rapidReactionEnabled"]
 
     model_config = ConfigDict(
@@ -66,8 +67,10 @@ class UpdateClientEngineSettingsDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -75,6 +78,11 @@ class UpdateClientEngineSettingsDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -86,11 +94,6 @@ class UpdateClientEngineSettingsDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in UpdateClientEngineSettingsDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "adversarySightEnabled": obj.get("adversarySightEnabled"),
             "dnsBruteforcingEnabled": obj.get("dnsBruteforcingEnabled"),
@@ -99,6 +102,11 @@ class UpdateClientEngineSettingsDto(BaseModel):
             "credentialStuffingEnabled": obj.get("credentialStuffingEnabled"),
             "rapidReactionEnabled": obj.get("rapidReactionEnabled")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

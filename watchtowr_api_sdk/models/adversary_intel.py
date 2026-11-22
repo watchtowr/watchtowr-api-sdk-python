@@ -43,6 +43,7 @@ class AdversaryIntel(BaseModel):
     affected_open_findings_count: Optional[StrictInt] = Field(default=None, alias="affectedOpenFindingsCount")
     is_affected: StrictBool = Field(description="Whether the user has confirmed open findings against vulnerabilities exploited by this adversary. Scoped to the requesting user's business units and the organization's finding impact threshold.", alias="isAffected")
     affected_kb_entry_ids: Optional[List[StrictInt]] = Field(default=None, description="KB entry IDs that drive the `isAffected` flag, scoped to the requesting user's business units.", alias="affectedKbEntryIds")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["attackerId", "name", "aliases", "type", "originCountryCode", "lastReportedDate", "victimCountries", "targetIndustries", "affectedTrackedHuntsCount", "affectedOpenFindingsCount", "isAffected", "affectedKbEntryIds"]
 
     model_config = ConfigDict(
@@ -75,8 +76,10 @@ class AdversaryIntel(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -90,6 +93,11 @@ class AdversaryIntel(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of target_industries
         if self.target_industries:
             _dict['targetIndustries'] = self.target_industries.to_dict()
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if origin_country_code (nullable) is None
         # and model_fields_set contains the field
         if self.origin_country_code is None and "origin_country_code" in self.model_fields_set:
@@ -111,11 +119,6 @@ class AdversaryIntel(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in AdversaryIntel) in the input: " + _key)
-
         _obj = cls.model_validate({
             "attackerId": obj.get("attackerId"),
             "name": obj.get("name"),
@@ -130,6 +133,11 @@ class AdversaryIntel(BaseModel):
             "isAffected": obj.get("isAffected"),
             "affectedKbEntryIds": obj.get("affectedKbEntryIds")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

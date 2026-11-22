@@ -42,6 +42,7 @@ class ClientBusinessUnitRuleDetail(BaseModel):
     integrations: Optional[List[ClientIntegrationItemDto]] = Field(default=None, description="List of integrations matched by this rule")
     include_all_integrations: StrictBool = Field(description="Whether to include all integrations")
     created_at: datetime = Field(description="Created At")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "keyword_matcher", "keyword_rule_type", "country", "cascade_subdomain", "cascade_ip", "integration_type", "integration_id", "integrations", "include_all_integrations", "created_at"]
 
     @field_validator('keyword_rule_type')
@@ -84,8 +85,10 @@ class ClientBusinessUnitRuleDetail(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -100,6 +103,11 @@ class ClientBusinessUnitRuleDetail(BaseModel):
                 if _item_integrations:
                     _items.append(_item_integrations.to_dict())
             _dict['integrations'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if country (nullable) is None
         # and model_fields_set contains the field
         if self.country is None and "country" in self.model_fields_set:
@@ -116,11 +124,6 @@ class ClientBusinessUnitRuleDetail(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in ClientBusinessUnitRuleDetail) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
@@ -135,6 +138,11 @@ class ClientBusinessUnitRuleDetail(BaseModel):
             "include_all_integrations": obj.get("include_all_integrations"),
             "created_at": obj.get("created_at")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

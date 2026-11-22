@@ -35,6 +35,7 @@ class FindingRetestResponseDto(BaseModel):
     status_occurred_at: Optional[datetime] = None
     completed_at: Optional[datetime] = None
     evidence: Optional[StrictStr] = None
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["requested_by", "requested_at", "retest_status", "status_occurred_at", "completed_at", "evidence"]
 
     @field_validator('retest_status')
@@ -74,8 +75,10 @@ class FindingRetestResponseDto(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -83,6 +86,11 @@ class FindingRetestResponseDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if status_occurred_at (nullable) is None
         # and model_fields_set contains the field
         if self.status_occurred_at is None and "status_occurred_at" in self.model_fields_set:
@@ -109,11 +117,6 @@ class FindingRetestResponseDto(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in FindingRetestResponseDto) in the input: " + _key)
-
         _obj = cls.model_validate({
             "requested_by": obj.get("requested_by"),
             "requested_at": obj.get("requested_at"),
@@ -122,6 +125,11 @@ class FindingRetestResponseDto(BaseModel):
             "completed_at": obj.get("completed_at"),
             "evidence": obj.get("evidence")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

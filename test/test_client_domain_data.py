@@ -61,7 +61,8 @@ Registrar URL: http://www.example.com
 Updated Date: 2023-04-13T19:03:58Z
 Creation Date: 1997-06-18T04:00:00Z
 Registrar Registration Expiration Date: 2027-06-17T04:00:00Z
-            ...', )
+            ...', 
+                            normalized = null, )
                         ], 
                     dns_records = [{"id":1690,"name":"example.com","type":"A","ttl":922,"value":"123.123.123.123","discovered_on":"2024-08-19T08:58:26.000Z"},{"id":1685,"name":"example.com","type":"AAAA","ttl":2687,"value":"0000:0000:0000:0000:0000:ffff:7b7b:7b7b","discovered_on":"2024-08-19T08:58:26.000Z"}], 
                     metadata = {"region":"us-west-1","service":"AWS"}, 
@@ -103,7 +104,8 @@ Registrar URL: http://www.example.com
 Updated Date: 2023-04-13T19:03:58Z
 Creation Date: 1997-06-18T04:00:00Z
 Registrar Registration Expiration Date: 2027-06-17T04:00:00Z
-            ...', )
+            ...', 
+                            normalized = null, )
                         ], 
                     dns_records = [{"id":1690,"name":"example.com","type":"A","ttl":922,"value":"123.123.123.123","discovered_on":"2024-08-19T08:58:26.000Z"},{"id":1685,"name":"example.com","type":"AAAA","ttl":2687,"value":"0000:0000:0000:0000:0000:ffff:7b7b:7b7b","discovered_on":"2024-08-19T08:58:26.000Z"}], 
                     metadata = {"region":"us-west-1","service":"AWS"}, 

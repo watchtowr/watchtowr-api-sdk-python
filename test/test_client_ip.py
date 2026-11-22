@@ -57,7 +57,8 @@ class TestClientIp(unittest.TestCase):
                         raw = 'NetRange:       45.33.0.0 - 45.33.127.255
 CIDR:           45.33.0.0/17
 NetName:        LINODE-US
-            ...', )
+            ...', 
+                        normalized = null, )
                     ],
                 dns_records = watchtowr_api_sdk.models.client_ip_detail_dns_records.ClientIpDetailDnsRecords(
                     dns_records_owned = [{"id":1351,"name":"123.123.123.123.in-addr.arpa","type":"PTR","ttl":300,"value":"123.123.123.123.in-addr.arpa","discovered_on":"2024-06-11T08:33:59.000Z"}], 

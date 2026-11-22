@@ -45,6 +45,7 @@ class PointsOfInterest(BaseModel):
     suppressed_at: Optional[datetime] = Field(default=None, description="Suppressed at timestamp", alias="suppressedAt")
     is_permanent_suppression: Optional[StrictBool] = Field(default=None, description="Whether the Point of Interest is permanently suppressed", alias="isPermanentSuppression")
     finding_id: Optional[StrictInt] = Field(default=None, description="Finding ID if the POI has been converted to a finding", alias="findingId")
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "type", "url", "discoveryDate", "assetId", "assetName", "assetType", "businessUnits", "lastSeen", "isConcerning", "suppressed", "suppressedAt", "isPermanentSuppression", "findingId"]
 
     model_config = ConfigDict(
@@ -77,8 +78,10 @@ class PointsOfInterest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -93,6 +96,11 @@ class PointsOfInterest(BaseModel):
                 if _item_business_units:
                     _items.append(_item_business_units.to_dict())
             _dict['businessUnits'] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if asset_id (nullable) is None
         # and model_fields_set contains the field
         if self.asset_id is None and "asset_id" in self.model_fields_set:
@@ -134,11 +142,6 @@ class PointsOfInterest(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        # raise errors for additional fields in the input
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                raise ValueError("Error due to additional fields (not defined in PointsOfInterest) in the input: " + _key)
-
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
@@ -156,6 +159,11 @@ class PointsOfInterest(BaseModel):
             "isPermanentSuppression": obj.get("isPermanentSuppression"),
             "findingId": obj.get("findingId")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 
