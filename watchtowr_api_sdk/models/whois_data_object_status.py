@@ -29,9 +29,9 @@ class WhoisDataObjectStatus(BaseModel):
     WhoisDataObjectStatus
     """
     # data type: List[str]
-    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="status")
+    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="Domain status codes (EPP status codes).")
     # data type: str
-    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="status")
+    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="Domain status codes (EPP status codes).")
     actual_instance: Optional[Union[List[str], str]] = None
     one_of_schemas: Set[str] = { "List[str]", "str" }
 

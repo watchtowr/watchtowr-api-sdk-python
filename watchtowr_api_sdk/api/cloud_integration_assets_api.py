@@ -373,7 +373,7 @@ class CloudIntegrationAssetsApi:
     ) -> ClientCloudAssetData:
         """Assign Cloud Integration Asset to Business Units
 
-        Assign a specific Cloud Integration Asset to a list of Business Units
+        Assign a specific cloud integration asset to a list of business units.
 
         :param id: The Cloud Integration Asset's ID. (required)
         :type id: int
@@ -448,7 +448,7 @@ class CloudIntegrationAssetsApi:
     ) -> ApiResponse[ClientCloudAssetData]:
         """Assign Cloud Integration Asset to Business Units
 
-        Assign a specific Cloud Integration Asset to a list of Business Units
+        Assign a specific cloud integration asset to a list of business units.
 
         :param id: The Cloud Integration Asset's ID. (required)
         :type id: int
@@ -523,7 +523,7 @@ class CloudIntegrationAssetsApi:
     ) -> RESTResponseType:
         """Assign Cloud Integration Asset to Business Units
 
-        Assign a specific Cloud Integration Asset to a list of Business Units
+        Assign a specific cloud integration asset to a list of business units.
 
         :param id: The Cloud Integration Asset's ID. (required)
         :type id: int
@@ -1260,7 +1260,7 @@ class CloudIntegrationAssetsApi:
     ) -> RemoveClientCustomPropertyResponseDto:
         """Delete Custom Property
 
-        Delete Custom Property for a specific Cloud Integration Asset.
+        Delete a Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to delete. (required)
         :type id: int
@@ -1334,7 +1334,7 @@ class CloudIntegrationAssetsApi:
     ) -> ApiResponse[RemoveClientCustomPropertyResponseDto]:
         """Delete Custom Property
 
-        Delete Custom Property for a specific Cloud Integration Asset.
+        Delete a Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to delete. (required)
         :type id: int
@@ -1408,7 +1408,7 @@ class CloudIntegrationAssetsApi:
     ) -> RESTResponseType:
         """Delete Custom Property
 
-        Delete Custom Property for a specific Cloud Integration Asset.
+        Delete a Custom Property for a specific Cloud Integration Asset.
 
         :param id: The asset ID of a Cloud Integration Asset with a custom property to delete. (required)
         :type id: int
@@ -3543,7 +3543,7 @@ class CloudIntegrationAssetsApi:
     ) -> ClientCloudAssetData:
         """Unassign Cloud Integration Asset from Business Units
 
-        Unassign a specific Cloud Integration Asset from a list of Business Units
+        Unassign a specific cloud integration asset from a list of business units.
 
         :param id: The Cloud Integration Asset's ID. (required)
         :type id: int
@@ -3618,7 +3618,7 @@ class CloudIntegrationAssetsApi:
     ) -> ApiResponse[ClientCloudAssetData]:
         """Unassign Cloud Integration Asset from Business Units
 
-        Unassign a specific Cloud Integration Asset from a list of Business Units
+        Unassign a specific cloud integration asset from a list of business units.
 
         :param id: The Cloud Integration Asset's ID. (required)
         :type id: int
@@ -3693,7 +3693,7 @@ class CloudIntegrationAssetsApi:
     ) -> RESTResponseType:
         """Unassign Cloud Integration Asset from Business Units
 
-        Unassign a specific Cloud Integration Asset from a list of Business Units
+        Unassign a specific cloud integration asset from a list of business units.
 
         :param id: The Cloud Integration Asset's ID. (required)
         :type id: int

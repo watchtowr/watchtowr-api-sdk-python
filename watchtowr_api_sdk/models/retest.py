@@ -29,7 +29,7 @@ class Retest(BaseModel):
     """
     Retest
     """ # noqa: E501
-    retest_remaining: Optional[StrictInt] = Field(default=None, description="The number of remaining test cases ")
+    retest_remaining: Optional[StrictInt] = Field(default=None, description="The number of remaining test cases.")
     current_retest: Optional[FindingRetestResponseDto] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["retest_remaining", "current_retest"]

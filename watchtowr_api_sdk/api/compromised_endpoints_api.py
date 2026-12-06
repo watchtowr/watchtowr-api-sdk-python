@@ -19,8 +19,11 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from watchtowr_api_sdk.models.client_compromised_endpoint_details_data import ClientCompromisedEndpointDetailsData
+from watchtowr_api_sdk.models.client_compromised_endpoint_summary_data import ClientCompromisedEndpointSummaryData
 from watchtowr_api_sdk.models.paginated_client_compromised_endpoint import PaginatedClientCompromisedEndpoint
 from watchtowr_api_sdk.models.paginated_client_compromised_endpoint_harvested_credentials import PaginatedClientCompromisedEndpointHarvestedCredentials
+from watchtowr_api_sdk.models.update_client_compromised_endpoint_status_dto import UpdateClientCompromisedEndpointStatusDto
 
 from watchtowr_api_sdk.api_client import ApiClient, RequestSerialized
 from watchtowr_api_sdk.api_response import ApiResponse
@@ -38,6 +41,528 @@ class CompromisedEndpointsApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def get_compromised_endpoint_details(
+        self,
+        id: Annotated[StrictInt, Field(description="The ID of the compromised endpoint to retrieve.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ClientCompromisedEndpointDetailsData:
+        """Get Compromised Endpoint Details
+
+        Get the details of a specific compromised endpoint. The values that come from its credential attempt logs are null when the caller cannot view credential attempt logs.
+
+        :param id: The ID of the compromised endpoint to retrieve. (required)
+        :type id: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_compromised_endpoint_details_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointDetailsData",
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+            '404': "NotFound",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_compromised_endpoint_details_with_http_info(
+        self,
+        id: Annotated[StrictInt, Field(description="The ID of the compromised endpoint to retrieve.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ClientCompromisedEndpointDetailsData]:
+        """Get Compromised Endpoint Details
+
+        Get the details of a specific compromised endpoint. The values that come from its credential attempt logs are null when the caller cannot view credential attempt logs.
+
+        :param id: The ID of the compromised endpoint to retrieve. (required)
+        :type id: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_compromised_endpoint_details_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointDetailsData",
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+            '404': "NotFound",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_compromised_endpoint_details_without_preload_content(
+        self,
+        id: Annotated[StrictInt, Field(description="The ID of the compromised endpoint to retrieve.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Compromised Endpoint Details
+
+        Get the details of a specific compromised endpoint. The values that come from its credential attempt logs are null when the caller cannot view credential attempt logs.
+
+        :param id: The ID of the compromised endpoint to retrieve. (required)
+        :type id: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_compromised_endpoint_details_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointDetailsData",
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+            '404': "NotFound",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_compromised_endpoint_details_serialize(
+        self,
+        id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/client/compromised-endpoints/show/{id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_compromised_endpoints_summary(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ClientCompromisedEndpointSummaryData:
+        """Get Compromised Endpoints Summary
+
+        Get the totals of the compromised endpoints and their breakdown by country, stealer family, operating system and status.
+
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_compromised_endpoints_summary_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointSummaryData",
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_compromised_endpoints_summary_with_http_info(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ClientCompromisedEndpointSummaryData]:
+        """Get Compromised Endpoints Summary
+
+        Get the totals of the compromised endpoints and their breakdown by country, stealer family, operating system and status.
+
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_compromised_endpoints_summary_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointSummaryData",
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_compromised_endpoints_summary_without_preload_content(
+        self,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Compromised Endpoints Summary
+
+        Get the totals of the compromised endpoints and their breakdown by country, stealer family, operating system and status.
+
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_compromised_endpoints_summary_serialize(
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointSummaryData",
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_compromised_endpoints_summary_serialize(
+        self,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/client/compromised-endpoints/summary',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -418,7 +943,7 @@ class CompromisedEndpointsApi:
         query: Annotated[Optional[StrictStr], Field(description="Filter by hostname or IP address (supports partial matching)")] = None,
         stealer_families: Annotated[Optional[List[StrictStr]], Field(description="Filter by stealer families")] = None,
         operating_systems: Annotated[Optional[List[StrictStr]], Field(description="Filter by operating systems")] = None,
-        countries: Annotated[Optional[List[StrictStr]], Field(description="Filter by countries")] = None,
+        countries: Annotated[Optional[List[StrictStr]], Field(description="The ISO 3166-1 alpha-2 country codes to filter by.")] = None,
         statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter by statuses")] = None,
         compromised_from: Annotated[Optional[StrictStr], Field(description="Filter compromised endpoints compromised after a given date and time.")] = None,
         compromised_to: Annotated[Optional[StrictStr], Field(description="Filter compromised endpoints compromised before a given date and time.")] = None,
@@ -453,7 +978,7 @@ class CompromisedEndpointsApi:
         :type stealer_families: List[str]
         :param operating_systems: Filter by operating systems
         :type operating_systems: List[str]
-        :param countries: Filter by countries
+        :param countries: The ISO 3166-1 alpha-2 country codes to filter by.
         :type countries: List[str]
         :param statuses: Filter by statuses
         :type statuses: List[str]
@@ -534,7 +1059,7 @@ class CompromisedEndpointsApi:
         query: Annotated[Optional[StrictStr], Field(description="Filter by hostname or IP address (supports partial matching)")] = None,
         stealer_families: Annotated[Optional[List[StrictStr]], Field(description="Filter by stealer families")] = None,
         operating_systems: Annotated[Optional[List[StrictStr]], Field(description="Filter by operating systems")] = None,
-        countries: Annotated[Optional[List[StrictStr]], Field(description="Filter by countries")] = None,
+        countries: Annotated[Optional[List[StrictStr]], Field(description="The ISO 3166-1 alpha-2 country codes to filter by.")] = None,
         statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter by statuses")] = None,
         compromised_from: Annotated[Optional[StrictStr], Field(description="Filter compromised endpoints compromised after a given date and time.")] = None,
         compromised_to: Annotated[Optional[StrictStr], Field(description="Filter compromised endpoints compromised before a given date and time.")] = None,
@@ -569,7 +1094,7 @@ class CompromisedEndpointsApi:
         :type stealer_families: List[str]
         :param operating_systems: Filter by operating systems
         :type operating_systems: List[str]
-        :param countries: Filter by countries
+        :param countries: The ISO 3166-1 alpha-2 country codes to filter by.
         :type countries: List[str]
         :param statuses: Filter by statuses
         :type statuses: List[str]
@@ -650,7 +1175,7 @@ class CompromisedEndpointsApi:
         query: Annotated[Optional[StrictStr], Field(description="Filter by hostname or IP address (supports partial matching)")] = None,
         stealer_families: Annotated[Optional[List[StrictStr]], Field(description="Filter by stealer families")] = None,
         operating_systems: Annotated[Optional[List[StrictStr]], Field(description="Filter by operating systems")] = None,
-        countries: Annotated[Optional[List[StrictStr]], Field(description="Filter by countries")] = None,
+        countries: Annotated[Optional[List[StrictStr]], Field(description="The ISO 3166-1 alpha-2 country codes to filter by.")] = None,
         statuses: Annotated[Optional[List[StrictStr]], Field(description="Filter by statuses")] = None,
         compromised_from: Annotated[Optional[StrictStr], Field(description="Filter compromised endpoints compromised after a given date and time.")] = None,
         compromised_to: Annotated[Optional[StrictStr], Field(description="Filter compromised endpoints compromised before a given date and time.")] = None,
@@ -685,7 +1210,7 @@ class CompromisedEndpointsApi:
         :type stealer_families: List[str]
         :param operating_systems: Filter by operating systems
         :type operating_systems: List[str]
-        :param countries: Filter by countries
+        :param countries: The ISO 3166-1 alpha-2 country codes to filter by.
         :type countries: List[str]
         :param statuses: Filter by statuses
         :type statuses: List[str]
@@ -869,6 +1394,307 @@ class CompromisedEndpointsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/api/client/compromised-endpoints/list',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_compromised_endpoint_status(
+        self,
+        id: Annotated[StrictInt, Field(description="The ID of the compromised endpoint to update.")],
+        update_client_compromised_endpoint_status_dto: UpdateClientCompromisedEndpointStatusDto,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ClientCompromisedEndpointDetailsData:
+        """Update Compromised Endpoint Status
+
+        Update the status of a specific compromised endpoint.
+
+        :param id: The ID of the compromised endpoint to update. (required)
+        :type id: int
+        :param update_client_compromised_endpoint_status_dto: (required)
+        :type update_client_compromised_endpoint_status_dto: UpdateClientCompromisedEndpointStatusDto
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_compromised_endpoint_status_serialize(
+            id=id,
+            update_client_compromised_endpoint_status_dto=update_client_compromised_endpoint_status_dto,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointDetailsData",
+            '400': None,
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+            '404': "NotFound",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_compromised_endpoint_status_with_http_info(
+        self,
+        id: Annotated[StrictInt, Field(description="The ID of the compromised endpoint to update.")],
+        update_client_compromised_endpoint_status_dto: UpdateClientCompromisedEndpointStatusDto,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ClientCompromisedEndpointDetailsData]:
+        """Update Compromised Endpoint Status
+
+        Update the status of a specific compromised endpoint.
+
+        :param id: The ID of the compromised endpoint to update. (required)
+        :type id: int
+        :param update_client_compromised_endpoint_status_dto: (required)
+        :type update_client_compromised_endpoint_status_dto: UpdateClientCompromisedEndpointStatusDto
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_compromised_endpoint_status_serialize(
+            id=id,
+            update_client_compromised_endpoint_status_dto=update_client_compromised_endpoint_status_dto,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointDetailsData",
+            '400': None,
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+            '404': "NotFound",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_compromised_endpoint_status_without_preload_content(
+        self,
+        id: Annotated[StrictInt, Field(description="The ID of the compromised endpoint to update.")],
+        update_client_compromised_endpoint_status_dto: UpdateClientCompromisedEndpointStatusDto,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update Compromised Endpoint Status
+
+        Update the status of a specific compromised endpoint.
+
+        :param id: The ID of the compromised endpoint to update. (required)
+        :type id: int
+        :param update_client_compromised_endpoint_status_dto: (required)
+        :type update_client_compromised_endpoint_status_dto: UpdateClientCompromisedEndpointStatusDto
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_compromised_endpoint_status_serialize(
+            id=id,
+            update_client_compromised_endpoint_status_dto=update_client_compromised_endpoint_status_dto,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ClientCompromisedEndpointDetailsData",
+            '400': None,
+            '401': "Unauthorized",
+            '403': "ForbiddenResponse",
+            '404': "NotFound",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_compromised_endpoint_status_serialize(
+        self,
+        id,
+        update_client_compromised_endpoint_status_dto,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if update_client_compromised_endpoint_status_dto is not None:
+            _body_params = update_client_compromised_endpoint_status_dto
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/api/client/compromised-endpoints/update-status/{id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

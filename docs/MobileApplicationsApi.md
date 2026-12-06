@@ -4,7 +4,7 @@ All URIs are relative to *https://your-tenant-id.sg.client.watchtowr.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**assign_mobile_app_to_business_units**](MobileApplicationsApi.md#assign_mobile_app_to_business_units) | **POST** /api/client/assets/mobileApp/show/{id}/business-units | Assign Mobile App to Business Units
+[**assign_mobile_app_to_business_units**](MobileApplicationsApi.md#assign_mobile_app_to_business_units) | **POST** /api/client/assets/mobileApp/show/{id}/business-units | Assign Mobile Application to Business Units
 [**create_custom_property_mobile_app**](MobileApplicationsApi.md#create_custom_property_mobile_app) | **POST** /api/client/assets/mobileApp/show/{id}/custom-property | Create Custom Property
 [**create_note_mobile_app**](MobileApplicationsApi.md#create_note_mobile_app) | **POST** /api/client/assets/mobileApp/show/{id}/note | Create Note
 [**delete_custom_property_mobile_app**](MobileApplicationsApi.md#delete_custom_property_mobile_app) | **DELETE** /api/client/assets/mobileApp/show/{id}/custom-property/{customPropertyId} | Delete Custom Property
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 [**get_custom_properties_mobile_app**](MobileApplicationsApi.md#get_custom_properties_mobile_app) | **GET** /api/client/assets/mobileApp/show/{id}/custom-properties | List Custom Properties
 [**get_list_asset_mobile_apps**](MobileApplicationsApi.md#get_list_asset_mobile_apps) | **GET** /api/client/assets/mobileApp/list | List Mobile Applications
 [**set_criticality_mobile_app**](MobileApplicationsApi.md#set_criticality_mobile_app) | **PUT** /api/client/assets/mobileApp/show/{id}/criticality | Set Criticality
-[**unassign_mobile_app_from_business_units**](MobileApplicationsApi.md#unassign_mobile_app_from_business_units) | **DELETE** /api/client/assets/mobileApp/show/{id}/business-units | Unassign Mobile App from Business Units
+[**unassign_mobile_app_from_business_units**](MobileApplicationsApi.md#unassign_mobile_app_from_business_units) | **DELETE** /api/client/assets/mobileApp/show/{id}/business-units | Unassign Mobile Application from Business Units
 [**update_asset_mobile_app_status**](MobileApplicationsApi.md#update_asset_mobile_app_status) | **PUT** /api/client/assets/mobileApp/update-status/{id} | Update Status
 [**update_custom_property_mobile_app**](MobileApplicationsApi.md#update_custom_property_mobile_app) | **PUT** /api/client/assets/mobileApp/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 [**update_note_mobile_app**](MobileApplicationsApi.md#update_note_mobile_app) | **PUT** /api/client/assets/mobileApp/show/{id}/note/{noteId} | Update Note
@@ -24,9 +24,9 @@ Method | HTTP request | Description
 # **assign_mobile_app_to_business_units**
 > ClientMobileAppData assign_mobile_app_to_business_units(id, asset_business_unit_ids_dto)
 
-Assign Mobile App to Business Units
+Assign Mobile Application to Business Units
 
-Assign a specific Mobile App asset to a list of Business Units
+Assign a specific mobile application asset to a list of business units.
 
 ### Example
 
@@ -59,11 +59,11 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.MobileApplicationsApi(api_client)
-    id = 56 # int | The Mobile App asset's ID.
+    id = 56 # int | The Mobile Application asset's ID.
     asset_business_unit_ids_dto = watchtowr_api_sdk.AssetBusinessUnitIdsDTO() # AssetBusinessUnitIdsDTO | 
 
     try:
-        # Assign Mobile App to Business Units
+        # Assign Mobile Application to Business Units
         api_response = api_instance.assign_mobile_app_to_business_units(id, asset_business_unit_ids_dto)
         print("The response of MobileApplicationsApi->assign_mobile_app_to_business_units:\n")
         pprint(api_response)
@@ -78,7 +78,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **int**| The Mobile App asset&#39;s ID. | 
+ **id** | **int**| The Mobile Application asset&#39;s ID. | 
  **asset_business_unit_ids_dto** | [**AssetBusinessUnitIdsDTO**](AssetBusinessUnitIdsDTO.md)|  | 
 
 ### Return type
@@ -880,7 +880,7 @@ Name | Type | Description  | Notes
 
 Set Criticality
 
-Set or update the criticality level of a specific Mobile App asset.
+Set or update the criticality level of a specific Mobile Application asset.
 
 ### Example
 
@@ -913,7 +913,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.MobileApplicationsApi(api_client)
-    id = 56 # int | The asset ID of the Mobile App to set criticality for.
+    id = 56 # int | The asset ID of the Mobile Application to set criticality for.
     set_criticality_dto = watchtowr_api_sdk.SetCriticalityDto() # SetCriticalityDto | 
 
     try:
@@ -932,7 +932,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **int**| The asset ID of the Mobile App to set criticality for. | 
+ **id** | **int**| The asset ID of the Mobile Application to set criticality for. | 
  **set_criticality_dto** | [**SetCriticalityDto**](SetCriticalityDto.md)|  | 
 
 ### Return type
@@ -957,16 +957,16 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
-**409** | Conflict - The asset already has this criticality. |  -  |
+**409** | Conflict — The asset already has this criticality. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **unassign_mobile_app_from_business_units**
 > ClientMobileAppData unassign_mobile_app_from_business_units(id, business_unit_ids)
 
-Unassign Mobile App from Business Units
+Unassign Mobile Application from Business Units
 
-Unassign a specific Mobile App asset from a list of Business Units
+Unassign a specific mobile application asset from a list of business units.
 
 ### Example
 
@@ -998,11 +998,11 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.MobileApplicationsApi(api_client)
-    id = 56 # int | The Mobile App asset's ID.
+    id = 56 # int | The Mobile Application asset's ID.
     business_unit_ids = ['business_unit_ids_example'] # List[str] | List of comma-separated business unit IDs to unassign from the asset.
 
     try:
-        # Unassign Mobile App from Business Units
+        # Unassign Mobile Application from Business Units
         api_response = api_instance.unassign_mobile_app_from_business_units(id, business_unit_ids)
         print("The response of MobileApplicationsApi->unassign_mobile_app_from_business_units:\n")
         pprint(api_response)
@@ -1017,7 +1017,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **int**| The Mobile App asset&#39;s ID. | 
+ **id** | **int**| The Mobile Application asset&#39;s ID. | 
  **business_unit_ids** | [**List[str]**](str.md)| List of comma-separated business unit IDs to unassign from the asset. | 
 
 ### Return type

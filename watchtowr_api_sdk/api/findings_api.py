@@ -2928,7 +2928,7 @@ class FindingsApi:
         updated_to: Annotated[Optional[datetime], Field(description="Filter findings updated before a given date and time.")] = None,
         statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
         business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
-        finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
+        finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Search findings by title contents.")] = None,
         severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
         asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
@@ -2978,7 +2978,7 @@ class FindingsApi:
         :type statuses: str
         :param business_unit_ids: Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
-        :param finding_impact_threshold: Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
+        :param finding_impact_threshold: Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
         :type finding_impact_threshold: str
         :param finding_title: Search findings by title contents.
         :type finding_title: str
@@ -3093,7 +3093,7 @@ class FindingsApi:
         updated_to: Annotated[Optional[datetime], Field(description="Filter findings updated before a given date and time.")] = None,
         statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
         business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
-        finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
+        finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Search findings by title contents.")] = None,
         severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
         asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
@@ -3143,7 +3143,7 @@ class FindingsApi:
         :type statuses: str
         :param business_unit_ids: Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
-        :param finding_impact_threshold: Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
+        :param finding_impact_threshold: Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
         :type finding_impact_threshold: str
         :param finding_title: Search findings by title contents.
         :type finding_title: str
@@ -3258,7 +3258,7 @@ class FindingsApi:
         updated_to: Annotated[Optional[datetime], Field(description="Filter findings updated before a given date and time.")] = None,
         statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set.")] = None,
         business_unit_ids: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.")] = None,
-        finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
+        finding_impact_threshold: Annotated[Optional[StrictStr], Field(description="Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.")] = None,
         finding_title: Annotated[Optional[StrictStr], Field(description="Search findings by title contents.")] = None,
         severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
         asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
@@ -3308,7 +3308,7 @@ class FindingsApi:
         :type statuses: str
         :param business_unit_ids: Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
         :type business_unit_ids: str
-        :param finding_impact_threshold: Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
+        :param finding_impact_threshold: Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
         :type finding_impact_threshold: str
         :param finding_title: Search findings by title contents.
         :type finding_title: str
@@ -3944,7 +3944,7 @@ class FindingsApi:
     ) -> ClientCustomProperty:
         """Update Custom Property
 
-        Update a Custom Property for a specific Finding
+        Update a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to update a custom property of. (required)
         :type id: int
@@ -4022,7 +4022,7 @@ class FindingsApi:
     ) -> ApiResponse[ClientCustomProperty]:
         """Update Custom Property
 
-        Update a Custom Property for a specific Finding
+        Update a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to update a custom property of. (required)
         :type id: int
@@ -4100,7 +4100,7 @@ class FindingsApi:
     ) -> RESTResponseType:
         """Update Custom Property
 
-        Update a Custom Property for a specific Finding
+        Update a Custom Property for a specific Finding.
 
         :param id: The ID of the finding to update a custom property of. (required)
         :type id: int

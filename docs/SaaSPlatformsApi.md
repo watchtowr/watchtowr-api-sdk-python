@@ -26,7 +26,7 @@ Method | HTTP request | Description
 
 Assign SaaS Platform to Business Units
 
-Assign a specific SaaS Platform asset to a list of Business Units
+Assign a specific SaaS platform asset to a list of business units.
 
 ### Example
 
@@ -957,7 +957,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
-**409** | Conflict - The asset already has this criticality. |  -  |
+**409** | Conflict — The asset already has this criticality. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -966,7 +966,7 @@ Name | Type | Description  | Notes
 
 Unassign SaaS Platform from Business Units
 
-Unassign a specific SaaS Platform asset from a list of Business Units
+Unassign a specific SaaS platform asset from a list of business units.
 
 ### Example
 

@@ -110,7 +110,7 @@ Name | Type | Description  | Notes
 
 Assign Package Manager to Business Units
 
-Assign a specific Package Manager asset to a list of Business Units
+Assign a specific package manager asset to a list of business units.
 
 ### Example
 
@@ -960,7 +960,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
-**409** | Conflict - The asset already has this criticality. |  -  |
+**409** | Conflict — The asset already has this criticality. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -969,7 +969,7 @@ Name | Type | Description  | Notes
 
 Unassign Package Manager from Business Units
 
-Unassign a specific Package Manager asset from a list of Business Units
+Unassign a specific package manager asset from a list of business units.
 
 ### Example
 

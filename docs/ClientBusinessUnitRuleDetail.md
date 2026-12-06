@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **integration_id** | **int** | Integration ID (deprecated — use integrations[0].integration_id instead) | [optional] 
 **integrations** | [**List[ClientIntegrationItemDto]**](ClientIntegrationItemDto.md) | List of integrations matched by this rule | [optional] 
 **include_all_integrations** | **bool** | Whether to include all integrations | 
-**created_at** | **datetime** | Created At | 
+**created_at** | **datetime** | Created at | 
 
 ## Example
 

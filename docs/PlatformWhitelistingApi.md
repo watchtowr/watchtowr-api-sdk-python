@@ -4,26 +4,26 @@ All URIs are relative to *https://your-tenant-id.sg.client.watchtowr.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_platform_api_whitelist_ip**](PlatformWhitelistingApi.md#create_platform_api_whitelist_ip) | **POST** /api/client/platform/whitelisting/api | Add API Whitelisted IP
-[**create_platform_dashboard_whitelist_ip**](PlatformWhitelistingApi.md#create_platform_dashboard_whitelist_ip) | **POST** /api/client/platform/whitelisting/dashboard | Add Dashboard Whitelisted IP
-[**delete_platform_api_whitelist_ip**](PlatformWhitelistingApi.md#delete_platform_api_whitelist_ip) | **DELETE** /api/client/platform/whitelisting/api/{id} | Remove API Whitelisted IP
-[**delete_platform_dashboard_whitelist_ip**](PlatformWhitelistingApi.md#delete_platform_dashboard_whitelist_ip) | **DELETE** /api/client/platform/whitelisting/dashboard/{id} | Remove Dashboard Whitelisted IP
-[**get_platform_api_whitelist_ips**](PlatformWhitelistingApi.md#get_platform_api_whitelist_ips) | **GET** /api/client/platform/whitelisting/api | List API Whitelisted IPs
-[**get_platform_api_whitelist_status**](PlatformWhitelistingApi.md#get_platform_api_whitelist_status) | **GET** /api/client/platform/whitelisting/api/status | Get API Whitelisting Status
-[**get_platform_dashboard_whitelist_ips**](PlatformWhitelistingApi.md#get_platform_dashboard_whitelist_ips) | **GET** /api/client/platform/whitelisting/dashboard | List Dashboard Whitelisted IPs
-[**get_platform_dashboard_whitelist_status**](PlatformWhitelistingApi.md#get_platform_dashboard_whitelist_status) | **GET** /api/client/platform/whitelisting/dashboard/status | Get Dashboard Whitelisting Status
-[**update_platform_api_whitelist_ip**](PlatformWhitelistingApi.md#update_platform_api_whitelist_ip) | **PUT** /api/client/platform/whitelisting/api/{id} | Update API Whitelisted IP
-[**update_platform_api_whitelist_status**](PlatformWhitelistingApi.md#update_platform_api_whitelist_status) | **PUT** /api/client/platform/whitelisting/api/status | Update API Whitelisting Status
-[**update_platform_dashboard_whitelist_ip**](PlatformWhitelistingApi.md#update_platform_dashboard_whitelist_ip) | **PUT** /api/client/platform/whitelisting/dashboard/{id} | Update Dashboard Whitelisted IP
-[**update_platform_dashboard_whitelist_status**](PlatformWhitelistingApi.md#update_platform_dashboard_whitelist_status) | **PUT** /api/client/platform/whitelisting/dashboard/status | Update Dashboard Whitelisting Status
+[**create_platform_api_whitelist_ip**](PlatformWhitelistingApi.md#create_platform_api_whitelist_ip) | **POST** /api/client/platform/whitelisting/api | Add API Allowlisted IP
+[**create_platform_dashboard_whitelist_ip**](PlatformWhitelistingApi.md#create_platform_dashboard_whitelist_ip) | **POST** /api/client/platform/whitelisting/dashboard | Add Dashboard Allowlisted IP
+[**delete_platform_api_whitelist_ip**](PlatformWhitelistingApi.md#delete_platform_api_whitelist_ip) | **DELETE** /api/client/platform/whitelisting/api/{id} | Remove API Allowlisted IP
+[**delete_platform_dashboard_whitelist_ip**](PlatformWhitelistingApi.md#delete_platform_dashboard_whitelist_ip) | **DELETE** /api/client/platform/whitelisting/dashboard/{id} | Remove Dashboard Allowlisted IP
+[**get_platform_api_whitelist_ips**](PlatformWhitelistingApi.md#get_platform_api_whitelist_ips) | **GET** /api/client/platform/whitelisting/api | List API Allowlisted IPs
+[**get_platform_api_whitelist_status**](PlatformWhitelistingApi.md#get_platform_api_whitelist_status) | **GET** /api/client/platform/whitelisting/api/status | Get API Allowlisting Status
+[**get_platform_dashboard_whitelist_ips**](PlatformWhitelistingApi.md#get_platform_dashboard_whitelist_ips) | **GET** /api/client/platform/whitelisting/dashboard | List Dashboard Allowlisted IPs
+[**get_platform_dashboard_whitelist_status**](PlatformWhitelistingApi.md#get_platform_dashboard_whitelist_status) | **GET** /api/client/platform/whitelisting/dashboard/status | Get Dashboard Allowlisting Status
+[**update_platform_api_whitelist_ip**](PlatformWhitelistingApi.md#update_platform_api_whitelist_ip) | **PUT** /api/client/platform/whitelisting/api/{id} | Update API Allowlisted IP
+[**update_platform_api_whitelist_status**](PlatformWhitelistingApi.md#update_platform_api_whitelist_status) | **PUT** /api/client/platform/whitelisting/api/status | Update API Allowlisting Status
+[**update_platform_dashboard_whitelist_ip**](PlatformWhitelistingApi.md#update_platform_dashboard_whitelist_ip) | **PUT** /api/client/platform/whitelisting/dashboard/{id} | Update Dashboard Allowlisted IP
+[**update_platform_dashboard_whitelist_status**](PlatformWhitelistingApi.md#update_platform_dashboard_whitelist_status) | **PUT** /api/client/platform/whitelisting/dashboard/status | Update Dashboard Allowlisting Status
 
 
 # **create_platform_api_whitelist_ip**
 > WhitelistIpDataSingle create_platform_api_whitelist_ip(create_organisation_whitelist_ip_dto)
 
-Add API Whitelisted IP
+Add API Allowlisted IP
 
-Add a new IP address to the API whitelist. Admin role required.
+Add a new IP address to the API allowlist. Admin role required.
 
 ### Example
 
@@ -59,7 +59,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     create_organisation_whitelist_ip_dto = watchtowr_api_sdk.CreateOrganisationWhitelistIpDto() # CreateOrganisationWhitelistIpDto | 
 
     try:
-        # Add API Whitelisted IP
+        # Add API Allowlisted IP
         api_response = api_instance.create_platform_api_whitelist_ip(create_organisation_whitelist_ip_dto)
         print("The response of PlatformWhitelistingApi->create_platform_api_whitelist_ip:\n")
         pprint(api_response)
@@ -96,16 +96,16 @@ Name | Type | Description  | Notes
 **201** | Created |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_platform_dashboard_whitelist_ip**
 > WhitelistIpDataSingle create_platform_dashboard_whitelist_ip(create_organisation_whitelist_ip_dto)
 
-Add Dashboard Whitelisted IP
+Add Dashboard Allowlisted IP
 
-Add a new IP address to the dashboard whitelist. Admin role required.
+Add a new IP address to the dashboard allowlist. Admin role required.
 
 ### Example
 
@@ -141,7 +141,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     create_organisation_whitelist_ip_dto = watchtowr_api_sdk.CreateOrganisationWhitelistIpDto() # CreateOrganisationWhitelistIpDto | 
 
     try:
-        # Add Dashboard Whitelisted IP
+        # Add Dashboard Allowlisted IP
         api_response = api_instance.create_platform_dashboard_whitelist_ip(create_organisation_whitelist_ip_dto)
         print("The response of PlatformWhitelistingApi->create_platform_dashboard_whitelist_ip:\n")
         pprint(api_response)
@@ -178,16 +178,16 @@ Name | Type | Description  | Notes
 **201** | Created |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_platform_api_whitelist_ip**
 > DeleteWhitelistIpData delete_platform_api_whitelist_ip(id)
 
-Remove API Whitelisted IP
+Remove API Allowlisted IP
 
-Remove an IP address from the API whitelist. Admin role required.
+Remove an IP address from the API allowlist. Admin role required.
 
 ### Example
 
@@ -222,7 +222,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     id = 56 # int | 
 
     try:
-        # Remove API Whitelisted IP
+        # Remove API Allowlisted IP
         api_response = api_instance.delete_platform_api_whitelist_ip(id)
         print("The response of PlatformWhitelistingApi->delete_platform_api_whitelist_ip:\n")
         pprint(api_response)
@@ -258,7 +258,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -266,9 +266,9 @@ Name | Type | Description  | Notes
 # **delete_platform_dashboard_whitelist_ip**
 > DeleteWhitelistIpData delete_platform_dashboard_whitelist_ip(id)
 
-Remove Dashboard Whitelisted IP
+Remove Dashboard Allowlisted IP
 
-Remove an IP address from the dashboard whitelist. Admin role required.
+Remove an IP address from the dashboard allowlist. Admin role required.
 
 ### Example
 
@@ -303,7 +303,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     id = 56 # int | 
 
     try:
-        # Remove Dashboard Whitelisted IP
+        # Remove Dashboard Allowlisted IP
         api_response = api_instance.delete_platform_dashboard_whitelist_ip(id)
         print("The response of PlatformWhitelistingApi->delete_platform_dashboard_whitelist_ip:\n")
         pprint(api_response)
@@ -339,7 +339,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -347,9 +347,9 @@ Name | Type | Description  | Notes
 # **get_platform_api_whitelist_ips**
 > WhitelistIpListData get_platform_api_whitelist_ips()
 
-List API Whitelisted IPs
+List API Allowlisted IPs
 
-Get all IP addresses whitelisted for API access. Admin role required.
+Get all IP addresses allowlisted for API access. Admin role required.
 
 ### Example
 
@@ -383,7 +383,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
 
     try:
-        # List API Whitelisted IPs
+        # List API Allowlisted IPs
         api_response = api_instance.get_platform_api_whitelist_ips()
         print("The response of PlatformWhitelistingApi->get_platform_api_whitelist_ips:\n")
         pprint(api_response)
@@ -416,16 +416,16 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_platform_api_whitelist_status**
 > WhitelistStatusData get_platform_api_whitelist_status()
 
-Get API Whitelisting Status
+Get API Allowlisting Status
 
-Get the current status of API IP whitelisting. Admin role required.
+Get the current status of API IP allowlisting. Admin role required.
 
 ### Example
 
@@ -459,7 +459,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
 
     try:
-        # Get API Whitelisting Status
+        # Get API Allowlisting Status
         api_response = api_instance.get_platform_api_whitelist_status()
         print("The response of PlatformWhitelistingApi->get_platform_api_whitelist_status:\n")
         pprint(api_response)
@@ -492,16 +492,16 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_platform_dashboard_whitelist_ips**
 > WhitelistIpListData get_platform_dashboard_whitelist_ips()
 
-List Dashboard Whitelisted IPs
+List Dashboard Allowlisted IPs
 
-Get all IP addresses whitelisted for dashboard access. Admin role required.
+Get all IP addresses allowlisted for dashboard access. Admin role required.
 
 ### Example
 
@@ -535,7 +535,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
 
     try:
-        # List Dashboard Whitelisted IPs
+        # List Dashboard Allowlisted IPs
         api_response = api_instance.get_platform_dashboard_whitelist_ips()
         print("The response of PlatformWhitelistingApi->get_platform_dashboard_whitelist_ips:\n")
         pprint(api_response)
@@ -568,16 +568,16 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_platform_dashboard_whitelist_status**
 > WhitelistStatusData get_platform_dashboard_whitelist_status()
 
-Get Dashboard Whitelisting Status
+Get Dashboard Allowlisting Status
 
-Get the current status of dashboard IP whitelisting. Admin role required.
+Get the current status of dashboard IP allowlisting. Admin role required.
 
 ### Example
 
@@ -611,7 +611,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     api_instance = watchtowr_api_sdk.PlatformWhitelistingApi(api_client)
 
     try:
-        # Get Dashboard Whitelisting Status
+        # Get Dashboard Allowlisting Status
         api_response = api_instance.get_platform_dashboard_whitelist_status()
         print("The response of PlatformWhitelistingApi->get_platform_dashboard_whitelist_status:\n")
         pprint(api_response)
@@ -644,16 +644,16 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_platform_api_whitelist_ip**
 > WhitelistIpDataSingle update_platform_api_whitelist_ip(id, update_organisation_whitelist_ip_dto)
 
-Update API Whitelisted IP
+Update API Allowlisted IP
 
-Update an existing API whitelisted IP address. Admin role required.
+Update an existing API allowlisted IP address. Admin role required.
 
 ### Example
 
@@ -690,7 +690,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     update_organisation_whitelist_ip_dto = watchtowr_api_sdk.UpdateOrganisationWhitelistIpDto() # UpdateOrganisationWhitelistIpDto | 
 
     try:
-        # Update API Whitelisted IP
+        # Update API Allowlisted IP
         api_response = api_instance.update_platform_api_whitelist_ip(id, update_organisation_whitelist_ip_dto)
         print("The response of PlatformWhitelistingApi->update_platform_api_whitelist_ip:\n")
         pprint(api_response)
@@ -728,7 +728,7 @@ Name | Type | Description  | Notes
 **200** | Success |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -736,9 +736,9 @@ Name | Type | Description  | Notes
 # **update_platform_api_whitelist_status**
 > WhitelistStatusData update_platform_api_whitelist_status(whitelist_status_dto)
 
-Update API Whitelisting Status
+Update API Allowlisting Status
 
-Enable or disable API IP whitelisting. Admin role required.
+Enable or disable API IP allowlisting. Admin role required.
 
 ### Example
 
@@ -774,7 +774,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     whitelist_status_dto = watchtowr_api_sdk.WhitelistStatusDto() # WhitelistStatusDto | 
 
     try:
-        # Update API Whitelisting Status
+        # Update API Allowlisting Status
         api_response = api_instance.update_platform_api_whitelist_status(whitelist_status_dto)
         print("The response of PlatformWhitelistingApi->update_platform_api_whitelist_status:\n")
         pprint(api_response)
@@ -810,16 +810,16 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_platform_dashboard_whitelist_ip**
 > WhitelistIpDataSingle update_platform_dashboard_whitelist_ip(id, update_organisation_whitelist_ip_dto)
 
-Update Dashboard Whitelisted IP
+Update Dashboard Allowlisted IP
 
-Update an existing dashboard whitelisted IP address. Admin role required.
+Update an existing dashboard allowlisted IP address. Admin role required.
 
 ### Example
 
@@ -856,7 +856,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     update_organisation_whitelist_ip_dto = watchtowr_api_sdk.UpdateOrganisationWhitelistIpDto() # UpdateOrganisationWhitelistIpDto | 
 
     try:
-        # Update Dashboard Whitelisted IP
+        # Update Dashboard Allowlisted IP
         api_response = api_instance.update_platform_dashboard_whitelist_ip(id, update_organisation_whitelist_ip_dto)
         print("The response of PlatformWhitelistingApi->update_platform_dashboard_whitelist_ip:\n")
         pprint(api_response)
@@ -894,7 +894,7 @@ Name | Type | Description  | Notes
 **200** | Success |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -902,9 +902,9 @@ Name | Type | Description  | Notes
 # **update_platform_dashboard_whitelist_status**
 > WhitelistStatusData update_platform_dashboard_whitelist_status(whitelist_status_dto)
 
-Update Dashboard Whitelisting Status
+Update Dashboard Allowlisting Status
 
-Enable or disable dashboard IP whitelisting. Admin role required.
+Enable or disable dashboard IP allowlisting. Admin role required.
 
 ### Example
 
@@ -940,7 +940,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     whitelist_status_dto = watchtowr_api_sdk.WhitelistStatusDto() # WhitelistStatusDto | 
 
     try:
-        # Update Dashboard Whitelisting Status
+        # Update Dashboard Allowlisting Status
         api_response = api_instance.update_platform_dashboard_whitelist_status(whitelist_status_dto)
         print("The response of PlatformWhitelistingApi->update_platform_dashboard_whitelist_status:\n")
         pprint(api_response)
@@ -977,7 +977,7 @@ Name | Type | Description  | Notes
 **200** | Success |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Admin role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

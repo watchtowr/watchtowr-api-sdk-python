@@ -30,9 +30,9 @@ class WhoisDataObjectCreationDate(BaseModel):
     WhoisDataObjectCreationDate
     """
     # data type: List[datetime]
-    oneof_schema_1_validator: Optional[List[datetime]] = Field(default=None, description="creation_date")
+    oneof_schema_1_validator: Optional[List[datetime]] = Field(default=None, description="Date and time the domain was registered.")
     # data type: datetime
-    oneof_schema_2_validator: Optional[datetime] = Field(default=None, description="creation_date")
+    oneof_schema_2_validator: Optional[datetime] = Field(default=None, description="Date and time the domain was registered.")
     actual_instance: Optional[Union[List[datetime], datetime]] = None
     one_of_schemas: Set[str] = { "List[datetime]", "datetime" }
 

@@ -36,13 +36,13 @@ class TestAssetAndBusinessUnitNotAssociatedConflictErrorResponse(unittest.TestCa
         model = AssetAndBusinessUnitNotAssociatedConflictErrorResponse()
         if include_optional:
             return AssetAndBusinessUnitNotAssociatedConflictErrorResponse(
-                message = 'Asset is currently not assigned with business unit ID(s) [2, 3]',
+                message = 'Asset is not currently assigned to business unit ID(s) [2, 3].',
                 status_code = 409,
                 error = 'Conflict'
             )
         else:
             return AssetAndBusinessUnitNotAssociatedConflictErrorResponse(
-                message = 'Asset is currently not assigned with business unit ID(s) [2, 3]',
+                message = 'Asset is not currently assigned to business unit ID(s) [2, 3].',
                 status_code = 409,
                 error = 'Conflict',
         )

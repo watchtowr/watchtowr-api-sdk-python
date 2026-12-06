@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **email** | **str** | Email address of the user to invite | 
 **role_type** | **str** | Role type for the user | 
-**business_unit_ids** | **List[float]** | Business Unit IDs to assign (required for BU_USER roles) | [optional] 
+**business_unit_ids** | **List[float]** | Business unit IDs to assign. Required when &#x60;roleType&#x60; is &#x60;BU_USER&#x60; or &#x60;BU_USER_READ_ONLY&#x60;. | [optional] 
 
 ## Example
 

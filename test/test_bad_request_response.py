@@ -36,11 +36,11 @@ class TestBadRequestResponse(unittest.TestCase):
         model = BadRequestResponse()
         if include_optional:
             return BadRequestResponse(
-                message = 'CREATE_WHITELISTED_IP_ERROR: IP address has already been whitelisted'
+                message = 'CREATE_WHITELISTED_IP_ERROR: IP address has already been whitelisted.'
             )
         else:
             return BadRequestResponse(
-                message = 'CREATE_WHITELISTED_IP_ERROR: IP address has already been whitelisted',
+                message = 'CREATE_WHITELISTED_IP_ERROR: IP address has already been whitelisted.',
         )
         """
 

@@ -75,7 +75,7 @@ class ContainersApi:
     ) -> ClientContainerData:
         """Assign Container to Business Units
 
-        Assign a specific Container asset to a list of Business Units
+        Assign a specific container asset to a list of business units.
 
         :param id: The Container asset's ID. (required)
         :type id: int
@@ -150,7 +150,7 @@ class ContainersApi:
     ) -> ApiResponse[ClientContainerData]:
         """Assign Container to Business Units
 
-        Assign a specific Container asset to a list of Business Units
+        Assign a specific container asset to a list of business units.
 
         :param id: The Container asset's ID. (required)
         :type id: int
@@ -225,7 +225,7 @@ class ContainersApi:
     ) -> RESTResponseType:
         """Assign Container to Business Units
 
-        Assign a specific Container asset to a list of Business Units
+        Assign a specific container asset to a list of business units.
 
         :param id: The Container asset's ID. (required)
         :type id: int
@@ -3477,7 +3477,7 @@ class ContainersApi:
     ) -> ClientContainerData:
         """Unassign Container from Business Units
 
-        Unassign a specific Container asset from a list of Business Units
+        Unassign a specific container asset from a list of business units.
 
         :param id: The Container asset's ID. (required)
         :type id: int
@@ -3552,7 +3552,7 @@ class ContainersApi:
     ) -> ApiResponse[ClientContainerData]:
         """Unassign Container from Business Units
 
-        Unassign a specific Container asset from a list of Business Units
+        Unassign a specific container asset from a list of business units.
 
         :param id: The Container asset's ID. (required)
         :type id: int
@@ -3627,7 +3627,7 @@ class ContainersApi:
     ) -> RESTResponseType:
         """Unassign Container from Business Units
 
-        Unassign a specific Container asset from a list of Business Units
+        Unassign a specific container asset from a list of business units.
 
         :param id: The Container asset's ID. (required)
         :type id: int

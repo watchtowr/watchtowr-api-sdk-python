@@ -31,7 +31,7 @@ class ClientPendingDomainWhoisData(BaseModel):
     """ # noqa: E501
     raw: StrictStr = Field(description="Raw WHOIS data")
     data: Dict[str, Any] = Field(description="Formatted WHOIS data")
-    normalized: Optional[NormalizedWhoisDomain] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your tenant. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
+    normalized: Optional[NormalizedWhoisDomain] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your organization. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["raw", "data", "normalized"]
 

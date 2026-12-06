@@ -29,9 +29,9 @@ class WhoisDataObjectNameServers(BaseModel):
     WhoisDataObjectNameServers
     """
     # data type: List[str]
-    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="name_servers")
+    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="Name servers of the domain.")
     # data type: str
-    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="name_servers")
+    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, description="Name servers of the domain.")
     actual_instance: Optional[Union[List[str], str]] = None
     one_of_schemas: Set[str] = { "List[str]", "str" }
 

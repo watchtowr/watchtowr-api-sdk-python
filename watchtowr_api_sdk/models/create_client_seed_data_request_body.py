@@ -31,7 +31,7 @@ class CreateClientSeedDataRequestBody(BaseModel):
     CreateClientSeedDataRequestBody
     """ # noqa: E501
     data: List[ClientSeedDataDto] = Field(description="JSON array listing seed data assets to submit for review.")
-    business_units: Optional[List[FilterByBusinessUnitInput]] = Field(default=None, description="List of business units to allocate new assets to. -1 indicates UNASSIGNED business unit", alias="businessUnits")
+    business_units: Optional[List[FilterByBusinessUnitInput]] = Field(default=None, description="List of business units to allocate new assets to. -1 indicates the unassigned business unit.", alias="businessUnits")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data", "businessUnits"]
 

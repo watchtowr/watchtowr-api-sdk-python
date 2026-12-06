@@ -35,8 +35,8 @@ class ClientBusinessUnitDetailWithRules(BaseModel):
     type: StrictStr = Field(description="Business unit type")
     parent_id: Optional[StrictInt] = Field(default=None, description="Parent business unit ID")
     user_ids: Optional[List[StrictInt]] = Field(default=None, description="Array of user IDs assigned to this business unit")
-    created_at: datetime = Field(description="Created At")
-    updated_at: datetime = Field(description="Updated At")
+    created_at: datetime = Field(description="Created at")
+    updated_at: datetime = Field(description="Updated at")
     rules: Dict[str, Any] = Field(description="Paginated rules for this business unit")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "description", "type", "parent_id", "user_ids", "created_at", "updated_at", "rules"]

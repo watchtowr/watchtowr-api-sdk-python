@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **get_list_credential_attempt_logs**
-> PaginatedClientCredentialsLog get_list_credential_attempt_logs(page=page, page_size=page_size, technologies=technologies, asset_name=asset_name, username=username, statuses=statuses, created_from=created_from, created_to=created_to, sort_by=sort_by, sort_order=sort_order, sources=sources, business_unit_ids=business_unit_ids)
+> PaginatedClientCredentialsLog get_list_credential_attempt_logs(page=page, page_size=page_size, technologies=technologies, asset_name=asset_name, username=username, statuses=statuses, created_from=created_from, created_to=created_to, sort_by=sort_by, sort_order=sort_order, sources=sources, stealer_id=stealer_id, business_unit_ids=business_unit_ids)
 
 List Credential Attempt Logs
 
@@ -55,11 +55,12 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     sort_by = attempted_at # str | Sort by field (optional) (default to attempted_at)
     sort_order = DESC # str | Sort order (optional) (default to DESC)
     sources = ['sources_example'] # List[str] | Filter by sources (optional)
+    stealer_id = 'stealer_id_example' # str | The stealer ID of a compromised endpoint, to list the attempts made with its credentials. (optional)
     business_unit_ids = [3.4] # List[float] | Filter by business unit IDs (for users with business unit restrictions) (optional)
 
     try:
         # List Credential Attempt Logs
-        api_response = api_instance.get_list_credential_attempt_logs(page=page, page_size=page_size, technologies=technologies, asset_name=asset_name, username=username, statuses=statuses, created_from=created_from, created_to=created_to, sort_by=sort_by, sort_order=sort_order, sources=sources, business_unit_ids=business_unit_ids)
+        api_response = api_instance.get_list_credential_attempt_logs(page=page, page_size=page_size, technologies=technologies, asset_name=asset_name, username=username, statuses=statuses, created_from=created_from, created_to=created_to, sort_by=sort_by, sort_order=sort_order, sources=sources, stealer_id=stealer_id, business_unit_ids=business_unit_ids)
         print("The response of CredentialAttemptLogsApi->get_list_credential_attempt_logs:\n")
         pprint(api_response)
     except Exception as e:
@@ -84,6 +85,7 @@ Name | Type | Description  | Notes
  **sort_by** | **str**| Sort by field | [optional] [default to attempted_at]
  **sort_order** | **str**| Sort order | [optional] [default to DESC]
  **sources** | [**List[str]**](str.md)| Filter by sources | [optional] 
+ **stealer_id** | **str**| The stealer ID of a compromised endpoint, to list the attempts made with its credentials. | [optional] 
  **business_unit_ids** | [**List[float]**](float.md)| Filter by business unit IDs (for users with business unit restrictions) | [optional] 
 
 ### Return type

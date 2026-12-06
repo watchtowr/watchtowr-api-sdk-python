@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ip** | **str** | IP address or CIDR range to whitelist | 
+**ip** | **str** | IP address or CIDR range to allowlist | 
 **description** | **str** | Description of the IP address | [optional] 
 
 ## Example

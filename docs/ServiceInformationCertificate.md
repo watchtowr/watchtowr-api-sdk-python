@@ -15,14 +15,15 @@ Name | Type | Description | Notes
 **issuer_country** | **str** | Issuer Country | 
 **fingerprint** | **str** | Fingerprint | 
 **serial_number** | **str** | Certificate serial number | 
-**public_key_info_alg** | **str** | PublicKeyInfoAlg | 
-**public_key_info_size** | **int** | PublicKeyInfoSize | 
+**public_key_info_alg** | **str** | Algorithm of the certificate public key. | 
+**public_key_info_size** | **int** | Size of the certificate public key, in bits. | 
+**signature_algorithm** | **str** | Algorithm the issuer signed the certificate with | 
 **status** | **str** |  | 
 **issued_by_status** | **str** | Trust provenance of the certificate issuer as classified upstream | 
 **created_at** | **datetime** | Discovery date | [optional] 
 **updated_at** | **datetime** | Last update timestamp | [optional] 
 **not_before** | **datetime** | Certificate validity start | 
-**not_after** | **datetime** | Certificate expiry | 
+**not_after** | **datetime** | Certificate expiration date | 
 **last_seen_at** | **datetime** | Last time the certificate was observed on the linked port | 
 
 ## Example

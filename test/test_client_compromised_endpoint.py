@@ -45,9 +45,21 @@ class TestClientCompromisedEndpoint(unittest.TestCase):
                 date_compromised = '2023-01-01T12:00:00.000Z',
                 operating_system = 'Windows 10 Pro',
                 malware_path = 'C:\Users\User\AppData\Local\Temp\malware.exe',
-                country = 'United States',
-                discovery_type = 'credential',
+                country = 'US',
+                discovery_type = 'email',
                 discovery_value = 'admin@example.com',
+                discovery_url = 'https://login.example.com',
+                discovery_login_username = 'admin@example.com',
+                status_reason = 'Device reimaged and credentials rotated',
+                resolved_by = watchtowr_api_sdk.models.causer.Causer(
+                    id = 1, 
+                    name = 'Example', ),
+                resolved_at = '2023-01-03T12:00:00.000Z',
+                unrelated_by = watchtowr_api_sdk.models.causer.Causer(
+                    id = 1, 
+                    name = 'Example', ),
+                unrelated_at = '2023-01-03T12:00:00.000Z',
+                harvested_credentials_count = 12,
                 created_at = '2023-01-01T12:00:00.000Z',
                 updated_at = '2023-01-02T12:00:00.000Z'
             )
@@ -62,9 +74,21 @@ class TestClientCompromisedEndpoint(unittest.TestCase):
                 date_compromised = '2023-01-01T12:00:00.000Z',
                 operating_system = 'Windows 10 Pro',
                 malware_path = 'C:\Users\User\AppData\Local\Temp\malware.exe',
-                country = 'United States',
-                discovery_type = 'credential',
+                country = 'US',
+                discovery_type = 'email',
                 discovery_value = 'admin@example.com',
+                discovery_url = 'https://login.example.com',
+                discovery_login_username = 'admin@example.com',
+                status_reason = 'Device reimaged and credentials rotated',
+                resolved_by = watchtowr_api_sdk.models.causer.Causer(
+                    id = 1, 
+                    name = 'Example', ),
+                resolved_at = '2023-01-03T12:00:00.000Z',
+                unrelated_by = watchtowr_api_sdk.models.causer.Causer(
+                    id = 1, 
+                    name = 'Example', ),
+                unrelated_at = '2023-01-03T12:00:00.000Z',
+                harvested_credentials_count = 12,
                 created_at = '2023-01-01T12:00:00.000Z',
                 updated_at = '2023-01-02T12:00:00.000Z',
         )

@@ -39,10 +39,11 @@ class ClientCredentialsLog(BaseModel):
     credentials: ClientCredentialsLogCredentials = Field(description="Credentials used in the attempt")
     affected_asset: Optional[ClientCredentialsLogAffectedAsset] = Field(description="Affected asset information", alias="affectedAsset")
     finding_id: Optional[StrictInt] = Field(description="Finding ID if associated", alias="findingId")
+    stealer_id: Optional[StrictStr] = Field(description="The stealer ID of the compromised endpoint whose credentials were used. Null when the attempt does not come from a compromised endpoint, or when the caller cannot view compromised endpoints.", alias="stealerId")
     created_at: StrictStr = Field(description="Creation date", alias="createdAt")
-    source_metadata: Optional[Dict[str, Any]] = Field(description="Source metadata containing additional contextual information about the credential attempt", alias="sourceMetadata")
+    source_metadata: Optional[Dict[str, Any]] = Field(description="Source metadata containing additional contextual information about the credential attempt. The stealer ID is left out when the caller cannot view compromised endpoints.", alias="sourceMetadata")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "technology", "rawAsset", "status", "attemptedAt", "source", "credentials", "affectedAsset", "findingId", "createdAt", "sourceMetadata"]
+    __properties: ClassVar[List[str]] = ["id", "technology", "rawAsset", "status", "attemptedAt", "source", "credentials", "affectedAsset", "findingId", "stealerId", "createdAt", "sourceMetadata"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -133,6 +134,11 @@ class ClientCredentialsLog(BaseModel):
         if self.finding_id is None and "finding_id" in self.model_fields_set:
             _dict['findingId'] = None
 
+        # set to None if stealer_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.stealer_id is None and "stealer_id" in self.model_fields_set:
+            _dict['stealerId'] = None
+
         # set to None if source_metadata (nullable) is None
         # and model_fields_set contains the field
         if self.source_metadata is None and "source_metadata" in self.model_fields_set:
@@ -159,6 +165,7 @@ class ClientCredentialsLog(BaseModel):
             "credentials": ClientCredentialsLogCredentials.from_dict(obj["credentials"]) if obj.get("credentials") is not None else None,
             "affectedAsset": ClientCredentialsLogAffectedAsset.from_dict(obj["affectedAsset"]) if obj.get("affectedAsset") is not None else None,
             "findingId": obj.get("findingId"),
+            "stealerId": obj.get("stealerId"),
             "createdAt": obj.get("createdAt"),
             "sourceMetadata": obj.get("sourceMetadata")
         })

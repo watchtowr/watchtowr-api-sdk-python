@@ -27,6 +27,20 @@ class TestCompromisedEndpointsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_get_compromised_endpoint_details(self) -> None:
+        """Test case for get_compromised_endpoint_details
+
+        Get Compromised Endpoint Details
+        """
+        pass
+
+    def test_get_compromised_endpoints_summary(self) -> None:
+        """Test case for get_compromised_endpoints_summary
+
+        Get Compromised Endpoints Summary
+        """
+        pass
+
     def test_get_list_compromised_endpoint_harvested_credentials(self) -> None:
         """Test case for get_list_compromised_endpoint_harvested_credentials
 
@@ -38,6 +52,13 @@ class TestCompromisedEndpointsApi(unittest.TestCase):
         """Test case for get_list_compromised_endpoints
 
         List Compromised Endpoints
+        """
+        pass
+
+    def test_update_compromised_endpoint_status(self) -> None:
+        """Test case for update_compromised_endpoint_status
+
+        Update Compromised Endpoint Status
         """
         pass
 

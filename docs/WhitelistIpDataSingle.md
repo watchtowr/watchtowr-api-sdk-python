@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**WhitelistIpData**](WhitelistIpData.md) | Whitelisted IP details | 
+**data** | [**WhitelistIpData**](WhitelistIpData.md) | Allowlisted IP details | 
 
 ## Example
 

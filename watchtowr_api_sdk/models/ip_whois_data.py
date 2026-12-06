@@ -33,7 +33,7 @@ class IpWhoisData(BaseModel):
     id: StrictInt = Field(description="The unique identifier for the WHOIS record.")
     data: IpWhoisDataObject
     raw: StrictStr = Field(description="The full WHOIS text of the record.")
-    normalized: Optional[NormalizedWhoisIp] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your tenant. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
+    normalized: Optional[NormalizedWhoisIp] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your organization. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "data", "raw", "normalized"]
 

@@ -39,17 +39,18 @@ class ServiceInformationCertificate(BaseModel):
     issuer_country: Optional[StrictStr] = Field(description="Issuer Country", alias="issuerCountry")
     fingerprint: StrictStr = Field(description="Fingerprint")
     serial_number: StrictStr = Field(description="Certificate serial number", alias="serialNumber")
-    public_key_info_alg: StrictStr = Field(description="PublicKeyInfoAlg", alias="publicKeyInfoAlg")
-    public_key_info_size: StrictInt = Field(description="PublicKeyInfoSize", alias="publicKeyInfoSize")
+    public_key_info_alg: StrictStr = Field(description="Algorithm of the certificate public key.", alias="publicKeyInfoAlg")
+    public_key_info_size: StrictInt = Field(description="Size of the certificate public key, in bits.", alias="publicKeyInfoSize")
+    signature_algorithm: Optional[StrictStr] = Field(description="Algorithm the issuer signed the certificate with", alias="signatureAlgorithm")
     status: StrictStr
     issued_by_status: Optional[StrictStr] = Field(description="Trust provenance of the certificate issuer as classified upstream", alias="issuedByStatus")
     created_at: Optional[datetime] = Field(default=None, description="Discovery date", alias="createdAt")
     updated_at: Optional[datetime] = Field(default=None, description="Last update timestamp", alias="updatedAt")
     not_before: datetime = Field(description="Certificate validity start", alias="notBefore")
-    not_after: datetime = Field(description="Certificate expiry", alias="notAfter")
+    not_after: datetime = Field(description="Certificate expiration date", alias="notAfter")
     last_seen_at: datetime = Field(description="Last time the certificate was observed on the linked port", alias="lastSeenAt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "subjectCommonName", "subjectOrganisation", "subjectAltNames", "subjectCountry", "issuerCommonName", "issuerOrganisation", "issuerCountry", "fingerprint", "serialNumber", "publicKeyInfoAlg", "publicKeyInfoSize", "status", "issuedByStatus", "createdAt", "updatedAt", "notBefore", "notAfter", "lastSeenAt"]
+    __properties: ClassVar[List[str]] = ["id", "subjectCommonName", "subjectOrganisation", "subjectAltNames", "subjectCountry", "issuerCommonName", "issuerOrganisation", "issuerCountry", "fingerprint", "serialNumber", "publicKeyInfoAlg", "publicKeyInfoSize", "signatureAlgorithm", "status", "issuedByStatus", "createdAt", "updatedAt", "notBefore", "notAfter", "lastSeenAt"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -149,6 +150,11 @@ class ServiceInformationCertificate(BaseModel):
         if self.issuer_country is None and "issuer_country" in self.model_fields_set:
             _dict['issuerCountry'] = None
 
+        # set to None if signature_algorithm (nullable) is None
+        # and model_fields_set contains the field
+        if self.signature_algorithm is None and "signature_algorithm" in self.model_fields_set:
+            _dict['signatureAlgorithm'] = None
+
         # set to None if issued_by_status (nullable) is None
         # and model_fields_set contains the field
         if self.issued_by_status is None and "issued_by_status" in self.model_fields_set:
@@ -183,6 +189,7 @@ class ServiceInformationCertificate(BaseModel):
             "serialNumber": obj.get("serialNumber"),
             "publicKeyInfoAlg": obj.get("publicKeyInfoAlg"),
             "publicKeyInfoSize": obj.get("publicKeyInfoSize"),
+            "signatureAlgorithm": obj.get("signatureAlgorithm"),
             "status": obj.get("status"),
             "issuedByStatus": obj.get("issuedByStatus"),
             "createdAt": obj.get("createdAt"),

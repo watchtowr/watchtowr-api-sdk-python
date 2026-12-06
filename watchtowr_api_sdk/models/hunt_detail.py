@@ -41,7 +41,7 @@ class HuntDetail(BaseModel):
     title: StrictStr = Field(description="Title")
     description: Optional[StrictStr]
     hypothesis: Optional[StrictStr] = Field(description="Hypothesis")
-    references: Optional[List[Optional[StrictStr]]] = Field(description="references")
+    references: Optional[List[Optional[StrictStr]]] = Field(description="Reference URLs for the hunt.")
     completed_at: Optional[datetime] = Field(description="Completed at")
     completed_by: Optional[StrictStr] = Field(default=None, description="Completed by")
     requested_by: Optional[StrictStr] = Field(description="Requested by")

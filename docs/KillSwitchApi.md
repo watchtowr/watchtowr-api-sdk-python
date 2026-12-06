@@ -80,7 +80,7 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator or User role required |  -  |
+**403** | Forbidden — Admin or User role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -89,7 +89,7 @@ This endpoint does not need any parameter.
 
 Update Kill Switch
 
-Enable or disable the kill switch. Administrator or User role required.
+Enable or disable the kill switch. Admin or User role required.
 
 ### Example
 
@@ -160,9 +160,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Kill switch updated successfully |  -  |
-**400** | Bad Request - Kill switch control not allowed |  -  |
+**400** | Bad Request — Kill switch control not allowed |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator or User role required |  -  |
+**403** | Forbidden — Admin or User role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

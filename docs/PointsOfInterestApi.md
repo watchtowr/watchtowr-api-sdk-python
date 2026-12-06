@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 Convert Point of Interest to Finding
 
-Convert a Point of Interest to a finding. The POI must exist and not already have a finding associated with it.
+Convert a Point of Interest to a finding. The PoI must exist and not already have a finding associated with it.
 
 ### Example
 
@@ -82,10 +82,10 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successfully converted POI to finding |  -  |
-**400** | Bad Request - POI already has a finding |  -  |
+**200** | Successfully converted PoI to finding |  -  |
+**400** | Bad Request — PoI already has a finding |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Business unit access denied |  -  |
+**403** | Forbidden — Business unit access denied |  -  |
 **404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -136,7 +136,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     discovered_date_order = 'DESC' # str | Order points of interest by their discovery date. (optional)
     search = 'Apache%20Airflow%20Admin%20Login' # str | Search Points of Interest by name or URL. (optional)
     types = ['admin-panel,open-directory,installer-page,api,status-page,login-page'] # List[str] | Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., `admin-panel,open-directory`). (optional)
-    has_finding = true # bool | Filter points of interest by finding association. `true` returns only POIs that have findings, `false` returns only POIs without findings, and omitting the parameter returns all POIs. (optional)
+    has_finding = true # bool | Filter points of interest by finding association. `true` returns only PoIs that have findings, `false` returns only PoIs without findings, and omitting the parameter returns all PoIs. (optional)
     start_date = '2022-02-23T22:00Z' # datetime | Filter points of interest by start date. (optional)
     end_date = '2022-02-23T22:00Z' # datetime | Filter points of interest by end date. (optional)
     asset_statuses = 'verified,Unregistered,Parked,Incorrect Identification,pending,VerifiedOutOfScope,VerifiedReducedAttack,Tracked,CDN,Hanging Cloud IP,VerifiedHoneypot,Third Party' # str | Filter points of interest by a comma-separated list of asset statuses. (optional)
@@ -168,7 +168,7 @@ Name | Type | Description  | Notes
  **discovered_date_order** | **str**| Order points of interest by their discovery date. | [optional] 
  **search** | **str**| Search Points of Interest by name or URL. | [optional] 
  **types** | [**List[str]**](str.md)| Filter by a comma-separated list of types. Values are case-sensitive — pass the canonical lowercase form (e.g., &#x60;admin-panel,open-directory&#x60;). | [optional] 
- **has_finding** | **bool**| Filter points of interest by finding association. &#x60;true&#x60; returns only POIs that have findings, &#x60;false&#x60; returns only POIs without findings, and omitting the parameter returns all POIs. | [optional] 
+ **has_finding** | **bool**| Filter points of interest by finding association. &#x60;true&#x60; returns only PoIs that have findings, &#x60;false&#x60; returns only PoIs without findings, and omitting the parameter returns all PoIs. | [optional] 
  **start_date** | **datetime**| Filter points of interest by start date. | [optional] 
  **end_date** | **datetime**| Filter points of interest by end date. | [optional] 
  **asset_statuses** | **str**| Filter points of interest by a comma-separated list of asset statuses. | [optional] 

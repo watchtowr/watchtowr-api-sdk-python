@@ -32,7 +32,7 @@ class ClientUserDetail(BaseModel):
     """ # noqa: E501
     id: StrictInt = Field(description="User ID")
     name: StrictStr = Field(description="User name")
-    email: StrictStr = Field(description="User email")
+    email: StrictStr = Field(description="User email address")
     title: StrictStr = Field(description="User title")
     mobile_phone_number: Optional[StrictStr] = Field(description="Mobile phone number (masked)")
     office_phone_number: Optional[StrictStr] = Field(description="Office phone number (masked)")

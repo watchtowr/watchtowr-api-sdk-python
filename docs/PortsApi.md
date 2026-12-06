@@ -129,7 +129,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100. (optional)
     include_closed_port = True # bool | Include listings with closed ports. (optional)
-    include_no_service = True # bool | Include listings without a service (optional)
+    include_no_service = True # bool | Include listings without a service. (optional)
     created_from = '2022-02-22T22:00Z' # datetime | Filter ports created after a given date and time. (optional)
     created_to = '2022-02-23T22:00Z' # datetime | Filter ports created before a given date and time. (optional)
     asset_name = '80' # str | Search ports by port number. (optional)
@@ -156,7 +156,7 @@ Name | Type | Description  | Notes
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100. | [optional] 
  **include_closed_port** | **bool**| Include listings with closed ports. | [optional] 
- **include_no_service** | **bool**| Include listings without a service | [optional] 
+ **include_no_service** | **bool**| Include listings without a service. | [optional] 
  **created_from** | **datetime**| Filter ports created after a given date and time. | [optional] 
  **created_to** | **datetime**| Filter ports created before a given date and time. | [optional] 
  **asset_name** | **str**| Search ports by port number. | [optional] 

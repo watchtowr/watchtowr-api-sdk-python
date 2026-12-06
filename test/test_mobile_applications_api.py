@@ -30,7 +30,7 @@ class TestMobileApplicationsApi(unittest.TestCase):
     def test_assign_mobile_app_to_business_units(self) -> None:
         """Test case for assign_mobile_app_to_business_units
 
-        Assign Mobile App to Business Units
+        Assign Mobile Application to Business Units
         """
         pass
 
@@ -107,7 +107,7 @@ class TestMobileApplicationsApi(unittest.TestCase):
     def test_unassign_mobile_app_from_business_units(self) -> None:
         """Test case for unassign_mobile_app_from_business_units
 
-        Unassign Mobile App from Business Units
+        Unassign Mobile Application from Business Units
         """
         pass
 

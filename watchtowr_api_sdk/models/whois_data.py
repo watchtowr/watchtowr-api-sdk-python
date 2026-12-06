@@ -32,8 +32,8 @@ class WhoisData(BaseModel):
     """ # noqa: E501
     id: StrictInt = Field(description="ID")
     data: WhoisDataObject
-    raw: StrictStr = Field(description="Raw")
-    normalized: Optional[NormalizedWhoisDomain] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your tenant. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
+    raw: StrictStr = Field(description="The raw WHOIS record.")
+    normalized: Optional[NormalizedWhoisDomain] = Field(default=None, description="Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your organization. Null when the record is not structured yet. WHOIS has no standard format: `raw` stays the reference.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "data", "raw", "normalized"]
 

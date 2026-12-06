@@ -53,6 +53,7 @@ class CredentialAttemptLogsApi:
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
         sources: Annotated[Optional[List[StrictStr]], Field(description="Filter by sources")] = None,
+        stealer_id: Annotated[Optional[StrictStr], Field(description="The stealer ID of a compromised endpoint, to list the attempts made with its credentials.")] = None,
         business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter by business unit IDs (for users with business unit restrictions)")] = None,
         _request_timeout: Union[
             None,
@@ -93,6 +94,8 @@ class CredentialAttemptLogsApi:
         :type sort_order: str
         :param sources: Filter by sources
         :type sources: List[str]
+        :param stealer_id: The stealer ID of a compromised endpoint, to list the attempts made with its credentials.
+        :type stealer_id: str
         :param business_unit_ids: Filter by business unit IDs (for users with business unit restrictions)
         :type business_unit_ids: List[float]
         :param _request_timeout: timeout setting for this request. If one
@@ -129,6 +132,7 @@ class CredentialAttemptLogsApi:
             sort_by=sort_by,
             sort_order=sort_order,
             sources=sources,
+            stealer_id=stealer_id,
             business_unit_ids=business_unit_ids,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -165,6 +169,7 @@ class CredentialAttemptLogsApi:
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
         sources: Annotated[Optional[List[StrictStr]], Field(description="Filter by sources")] = None,
+        stealer_id: Annotated[Optional[StrictStr], Field(description="The stealer ID of a compromised endpoint, to list the attempts made with its credentials.")] = None,
         business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter by business unit IDs (for users with business unit restrictions)")] = None,
         _request_timeout: Union[
             None,
@@ -205,6 +210,8 @@ class CredentialAttemptLogsApi:
         :type sort_order: str
         :param sources: Filter by sources
         :type sources: List[str]
+        :param stealer_id: The stealer ID of a compromised endpoint, to list the attempts made with its credentials.
+        :type stealer_id: str
         :param business_unit_ids: Filter by business unit IDs (for users with business unit restrictions)
         :type business_unit_ids: List[float]
         :param _request_timeout: timeout setting for this request. If one
@@ -241,6 +248,7 @@ class CredentialAttemptLogsApi:
             sort_by=sort_by,
             sort_order=sort_order,
             sources=sources,
+            stealer_id=stealer_id,
             business_unit_ids=business_unit_ids,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -277,6 +285,7 @@ class CredentialAttemptLogsApi:
         sort_by: Annotated[Optional[StrictStr], Field(description="Sort by field")] = None,
         sort_order: Annotated[Optional[StrictStr], Field(description="Sort order")] = None,
         sources: Annotated[Optional[List[StrictStr]], Field(description="Filter by sources")] = None,
+        stealer_id: Annotated[Optional[StrictStr], Field(description="The stealer ID of a compromised endpoint, to list the attempts made with its credentials.")] = None,
         business_unit_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter by business unit IDs (for users with business unit restrictions)")] = None,
         _request_timeout: Union[
             None,
@@ -317,6 +326,8 @@ class CredentialAttemptLogsApi:
         :type sort_order: str
         :param sources: Filter by sources
         :type sources: List[str]
+        :param stealer_id: The stealer ID of a compromised endpoint, to list the attempts made with its credentials.
+        :type stealer_id: str
         :param business_unit_ids: Filter by business unit IDs (for users with business unit restrictions)
         :type business_unit_ids: List[float]
         :param _request_timeout: timeout setting for this request. If one
@@ -353,6 +364,7 @@ class CredentialAttemptLogsApi:
             sort_by=sort_by,
             sort_order=sort_order,
             sources=sources,
+            stealer_id=stealer_id,
             business_unit_ids=business_unit_ids,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -384,6 +396,7 @@ class CredentialAttemptLogsApi:
         sort_by,
         sort_order,
         sources,
+        stealer_id,
         business_unit_ids,
         _request_auth,
         _content_type,
@@ -454,6 +467,10 @@ class CredentialAttemptLogsApi:
         if sources is not None:
             
             _query_params.append(('sources', sources))
+            
+        if stealer_id is not None:
+            
+            _query_params.append(('stealerId', stealer_id))
             
         if business_unit_ids is not None:
             

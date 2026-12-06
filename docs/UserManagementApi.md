@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 Delete User
 
-Delete a user from the platform. This action is irreversible. Administrator role required.
+Delete a user from the platform. This action is irreversible. Admin role required.
 
 ### Example
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | User deleted successfully |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | User not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -97,7 +97,7 @@ Name | Type | Description  | Notes
 
 Get User Details
 
-Get detailed information about a specific user. Administrator role required.
+Get detailed information about a specific user. Admin role required.
 
 ### Example
 
@@ -168,7 +168,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | User not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -178,7 +178,7 @@ Name | Type | Description  | Notes
 
 Invite Users
 
-Invite new users to the platform. Sends invitation emails to the specified email addresses. Administrator role required.
+Invite new users to the platform. Sends invitation emails to the specified email addresses. Admin role required.
 
 ### Example
 
@@ -251,9 +251,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Users invited successfully |  -  |
-**400** | Bad Request - Invalid input or email already in use |  -  |
+**400** | Bad Request — Invalid input or email already in use |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -262,7 +262,7 @@ Name | Type | Description  | Notes
 
 List Users
 
-Get a paginated list of users with filtering. Administrator role required.
+Get a paginated list of users with filtering. Admin role required.
 
 ### Example
 
@@ -298,7 +298,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
     name = 'John Doe' # str | Search by user name (optional)
     title = 'Security Manager' # str | Search by user title (optional)
-    status = ['[\"Active\"]'] # List[str] | Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys (optional)
+    status = ['[\"Active\"]'] # List[str] | Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys. (optional)
     role_ids = [[1,2]] # List[float] | Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`). (optional)
     created_from = '2023-01-01T00:00:00Z' # str | Filter by creation date start (optional)
     created_to = '2023-12-31T23:59:59Z' # str | Filter by creation date end (optional)
@@ -323,7 +323,7 @@ Name | Type | Description  | Notes
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
  **name** | **str**| Search by user name | [optional] 
  **title** | **str**| Search by user title | [optional] 
- **status** | [**List[str]**](str.md)| Filter by user status. Accepts a comma-separated list (&#x60;status&#x3D;Active,Locked&#x60;) or repeated keys | [optional] 
+ **status** | [**List[str]**](str.md)| Filter by user status. Accepts a comma-separated list (&#x60;status&#x3D;Active,Locked&#x60;) or repeated keys. | [optional] 
  **role_ids** | [**List[float]**](float.md)| Filter by role IDs. Accepts a comma-separated list (&#x60;roleIds&#x3D;1,2&#x60;) or repeated keys (&#x60;roleIds&#x3D;1&amp;roleIds&#x3D;2&#x60;). | [optional] 
  **created_from** | **str**| Filter by creation date start | [optional] 
  **created_to** | **str**| Filter by creation date end | [optional] 
@@ -347,7 +347,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -356,7 +356,7 @@ Name | Type | Description  | Notes
 
 Update User
 
-Update user details including locked status, role, and business unit assignments. Administrator role required.
+Update user details including locked status, role, and business unit assignments. Admin role required.
 
 ### Example
 
@@ -431,9 +431,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | User updated successfully |  -  |
-**400** | Bad Request - Invalid input |  -  |
+**400** | Bad Request — Invalid input |  -  |
 **401** | Unauthorized |  -  |
-**403** | Forbidden - Administrator role required |  -  |
+**403** | Forbidden — Admin role required |  -  |
 **404** | User not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

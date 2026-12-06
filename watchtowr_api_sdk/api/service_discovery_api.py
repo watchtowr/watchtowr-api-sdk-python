@@ -47,7 +47,7 @@ class ServiceDiscoveryApi:
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         include_closed_port: Annotated[Optional[StrictBool], Field(description="Include listings with closed ports.")] = None,
-        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service")] = None,
+        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter services created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter services created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter services updated after a given date and time.")] = None,
@@ -87,7 +87,7 @@ class ServiceDiscoveryApi:
         :type page_size: float
         :param include_closed_port: Include listings with closed ports.
         :type include_closed_port: bool
-        :param include_no_service: Include listings without a service
+        :param include_no_service: Include listings without a service.
         :type include_no_service: bool
         :param created_from: Filter services created after a given date and time.
         :type created_from: datetime
@@ -191,7 +191,7 @@ class ServiceDiscoveryApi:
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         include_closed_port: Annotated[Optional[StrictBool], Field(description="Include listings with closed ports.")] = None,
-        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service")] = None,
+        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter services created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter services created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter services updated after a given date and time.")] = None,
@@ -231,7 +231,7 @@ class ServiceDiscoveryApi:
         :type page_size: float
         :param include_closed_port: Include listings with closed ports.
         :type include_closed_port: bool
-        :param include_no_service: Include listings without a service
+        :param include_no_service: Include listings without a service.
         :type include_no_service: bool
         :param created_from: Filter services created after a given date and time.
         :type created_from: datetime
@@ -335,7 +335,7 @@ class ServiceDiscoveryApi:
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         include_closed_port: Annotated[Optional[StrictBool], Field(description="Include listings with closed ports.")] = None,
-        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service")] = None,
+        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter services created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter services created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter services updated after a given date and time.")] = None,
@@ -375,7 +375,7 @@ class ServiceDiscoveryApi:
         :type page_size: float
         :param include_closed_port: Include listings with closed ports.
         :type include_closed_port: bool
-        :param include_no_service: Include listings without a service
+        :param include_no_service: Include listings without a service.
         :type include_no_service: bool
         :param created_from: Filter services created after a given date and time.
         :type created_from: datetime

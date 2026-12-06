@@ -64,7 +64,7 @@ class UserManagementApi:
     ) -> DeleteUserResponseData:
         """Delete User
 
-        Delete a user from the platform. This action is irreversible. Administrator role required.
+        Delete a user from the platform. This action is irreversible. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -134,7 +134,7 @@ class UserManagementApi:
     ) -> ApiResponse[DeleteUserResponseData]:
         """Delete User
 
-        Delete a user from the platform. This action is irreversible. Administrator role required.
+        Delete a user from the platform. This action is irreversible. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -204,7 +204,7 @@ class UserManagementApi:
     ) -> RESTResponseType:
         """Delete User
 
-        Delete a user from the platform. This action is irreversible. Administrator role required.
+        Delete a user from the platform. This action is irreversible. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -334,7 +334,7 @@ class UserManagementApi:
     ) -> UserDetailData:
         """Get User Details
 
-        Get detailed information about a specific user. Administrator role required.
+        Get detailed information about a specific user. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -404,7 +404,7 @@ class UserManagementApi:
     ) -> ApiResponse[UserDetailData]:
         """Get User Details
 
-        Get detailed information about a specific user. Administrator role required.
+        Get detailed information about a specific user. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -474,7 +474,7 @@ class UserManagementApi:
     ) -> RESTResponseType:
         """Get User Details
 
-        Get detailed information about a specific user. Administrator role required.
+        Get detailed information about a specific user. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -605,7 +605,7 @@ class UserManagementApi:
     ) -> InviteUserResponseData:
         """Invite Users
 
-        Invite new users to the platform. Sends invitation emails to the specified email addresses. Administrator role required.
+        Invite new users to the platform. Sends invitation emails to the specified email addresses. Admin role required.
 
         :param user_agent: (required)
         :type user_agent: str
@@ -679,7 +679,7 @@ class UserManagementApi:
     ) -> ApiResponse[InviteUserResponseData]:
         """Invite Users
 
-        Invite new users to the platform. Sends invitation emails to the specified email addresses. Administrator role required.
+        Invite new users to the platform. Sends invitation emails to the specified email addresses. Admin role required.
 
         :param user_agent: (required)
         :type user_agent: str
@@ -753,7 +753,7 @@ class UserManagementApi:
     ) -> RESTResponseType:
         """Invite Users
 
-        Invite new users to the platform. Sends invitation emails to the specified email addresses. Administrator role required.
+        Invite new users to the platform. Sends invitation emails to the specified email addresses. Admin role required.
 
         :param user_agent: (required)
         :type user_agent: str
@@ -890,7 +890,7 @@ class UserManagementApi:
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Search by user name")] = None,
         title: Annotated[Optional[StrictStr], Field(description="Search by user title")] = None,
-        status: Annotated[Optional[List[StrictStr]], Field(description="Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys")] = None,
+        status: Annotated[Optional[List[StrictStr]], Field(description="Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys.")] = None,
         role_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`).")] = None,
         created_from: Annotated[Optional[StrictStr], Field(description="Filter by creation date start")] = None,
         created_to: Annotated[Optional[StrictStr], Field(description="Filter by creation date end")] = None,
@@ -909,7 +909,7 @@ class UserManagementApi:
     ) -> PaginatedUsers:
         """List Users
 
-        Get a paginated list of users with filtering. Administrator role required.
+        Get a paginated list of users with filtering. Admin role required.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -919,7 +919,7 @@ class UserManagementApi:
         :type name: str
         :param title: Search by user title
         :type title: str
-        :param status: Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys
+        :param status: Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys.
         :type status: List[str]
         :param role_ids: Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`).
         :type role_ids: List[float]
@@ -987,7 +987,7 @@ class UserManagementApi:
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Search by user name")] = None,
         title: Annotated[Optional[StrictStr], Field(description="Search by user title")] = None,
-        status: Annotated[Optional[List[StrictStr]], Field(description="Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys")] = None,
+        status: Annotated[Optional[List[StrictStr]], Field(description="Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys.")] = None,
         role_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`).")] = None,
         created_from: Annotated[Optional[StrictStr], Field(description="Filter by creation date start")] = None,
         created_to: Annotated[Optional[StrictStr], Field(description="Filter by creation date end")] = None,
@@ -1006,7 +1006,7 @@ class UserManagementApi:
     ) -> ApiResponse[PaginatedUsers]:
         """List Users
 
-        Get a paginated list of users with filtering. Administrator role required.
+        Get a paginated list of users with filtering. Admin role required.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -1016,7 +1016,7 @@ class UserManagementApi:
         :type name: str
         :param title: Search by user title
         :type title: str
-        :param status: Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys
+        :param status: Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys.
         :type status: List[str]
         :param role_ids: Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`).
         :type role_ids: List[float]
@@ -1084,7 +1084,7 @@ class UserManagementApi:
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Search by user name")] = None,
         title: Annotated[Optional[StrictStr], Field(description="Search by user title")] = None,
-        status: Annotated[Optional[List[StrictStr]], Field(description="Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys")] = None,
+        status: Annotated[Optional[List[StrictStr]], Field(description="Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys.")] = None,
         role_ids: Annotated[Optional[List[StrictFloat]], Field(description="Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`).")] = None,
         created_from: Annotated[Optional[StrictStr], Field(description="Filter by creation date start")] = None,
         created_to: Annotated[Optional[StrictStr], Field(description="Filter by creation date end")] = None,
@@ -1103,7 +1103,7 @@ class UserManagementApi:
     ) -> RESTResponseType:
         """List Users
 
-        Get a paginated list of users with filtering. Administrator role required.
+        Get a paginated list of users with filtering. Admin role required.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -1113,7 +1113,7 @@ class UserManagementApi:
         :type name: str
         :param title: Search by user title
         :type title: str
-        :param status: Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys
+        :param status: Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys.
         :type status: List[str]
         :param role_ids: Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`).
         :type role_ids: List[float]
@@ -1294,7 +1294,7 @@ class UserManagementApi:
     ) -> UpdateUserResponse:
         """Update User
 
-        Update user details including locked status, role, and business unit assignments. Administrator role required.
+        Update user details including locked status, role, and business unit assignments. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -1373,7 +1373,7 @@ class UserManagementApi:
     ) -> ApiResponse[UpdateUserResponse]:
         """Update User
 
-        Update user details including locked status, role, and business unit assignments. Administrator role required.
+        Update user details including locked status, role, and business unit assignments. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -1452,7 +1452,7 @@ class UserManagementApi:
     ) -> RESTResponseType:
         """Update User
 
-        Update user details including locked status, role, and business unit assignments. Administrator role required.
+        Update user details including locked status, role, and business unit assignments. Admin role required.
 
         :param id: (required)
         :type id: int

@@ -29,7 +29,7 @@ class WhitelistIpListData(BaseModel):
     """
     WhitelistIpListData
     """ # noqa: E501
-    data: List[WhitelistIpData] = Field(description="List of whitelisted IPs")
+    data: List[WhitelistIpData] = Field(description="List of allowlisted IPs")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data"]
 

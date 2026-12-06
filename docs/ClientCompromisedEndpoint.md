@@ -14,9 +14,17 @@ Name | Type | Description | Notes
 **date_compromised** | **str** | Date and time when the endpoint was compromised | 
 **operating_system** | **str** | Operating system of the compromised endpoint | 
 **malware_path** | **str** | File path where the malware was located | 
-**country** | **str** | Country where the compromised endpoint is located | 
-**discovery_type** | **str** | Method used to discover the compromised endpoint | 
-**discovery_value** | **str** | Value used for discovery (e.g., credential, domain) | 
+**country** | **str** | The ISO 3166-1 alpha-2 code of the country where the compromised endpoint is located, worked out from its IP address. N/A when unknown. | 
+**discovery_type** | **str** | The type of the monitored value that matched the compromised endpoint. | 
+**discovery_value** | **str** | The monitored email address or URL that matched the compromised endpoint. | 
+**discovery_url** | **str** | The URL that the discovered credentials were used on. | 
+**discovery_login_username** | **str** | The username that the discovered credentials logged in with. | 
+**status_reason** | **str** | The reason given for the current status. | 
+**resolved_by** | [**Causer**](Causer.md) | The user who marked the compromised endpoint as resolved. | 
+**resolved_at** | **str** | The date and time when the compromised endpoint was marked as resolved. | 
+**unrelated_by** | [**Causer**](Causer.md) | The user who marked the compromised endpoint as unrelated to the organization. | 
+**unrelated_at** | **str** | The date and time when the compromised endpoint was marked as unrelated to the organization. | 
+**harvested_credentials_count** | **int** | The number of credentials harvested from the compromised endpoint. | 
 **created_at** | **str** | Date when the endpoint was first discovered | 
 **updated_at** | **str** | Date when the endpoint record was last updated | 
 

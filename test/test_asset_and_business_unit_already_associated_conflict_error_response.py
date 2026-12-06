@@ -36,13 +36,13 @@ class TestAssetAndBusinessUnitAlreadyAssociatedConflictErrorResponse(unittest.Te
         model = AssetAndBusinessUnitAlreadyAssociatedConflictErrorResponse()
         if include_optional:
             return AssetAndBusinessUnitAlreadyAssociatedConflictErrorResponse(
-                message = 'Asset is already assigned with business unit ID(s) [1, 2]',
+                message = 'Asset is already assigned to business unit ID(s) [1, 2].',
                 status_code = 409,
                 error = 'Conflict'
             )
         else:
             return AssetAndBusinessUnitAlreadyAssociatedConflictErrorResponse(
-                message = 'Asset is already assigned with business unit ID(s) [1, 2]',
+                message = 'Asset is already assigned to business unit ID(s) [1, 2].',
                 status_code = 409,
                 error = 'Conflict',
         )

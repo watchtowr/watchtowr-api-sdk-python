@@ -373,7 +373,7 @@ class CloudStorageApi:
     ) -> ClientCloudStorageData:
         """Assign Cloud Storage to Business Units
 
-        Assign a specific Cloud Storage asset to a list of Business Units
+        Assign a specific cloud storage asset to a list of business units.
 
         :param id: The Cloud Storage asset's ID. (required)
         :type id: int
@@ -448,7 +448,7 @@ class CloudStorageApi:
     ) -> ApiResponse[ClientCloudStorageData]:
         """Assign Cloud Storage to Business Units
 
-        Assign a specific Cloud Storage asset to a list of Business Units
+        Assign a specific cloud storage asset to a list of business units.
 
         :param id: The Cloud Storage asset's ID. (required)
         :type id: int
@@ -523,7 +523,7 @@ class CloudStorageApi:
     ) -> RESTResponseType:
         """Assign Cloud Storage to Business Units
 
-        Assign a specific Cloud Storage asset to a list of Business Units
+        Assign a specific cloud storage asset to a list of business units.
 
         :param id: The Cloud Storage asset's ID. (required)
         :type id: int
@@ -3489,7 +3489,7 @@ class CloudStorageApi:
     ) -> ClientCloudStorageData:
         """Unassign Cloud Storage from Business Units
 
-        Unassign a specific Cloud Storage asset from a list of Business Units
+        Unassign a specific cloud storage asset from a list of business units.
 
         :param id: The Cloud Storage asset's ID. (required)
         :type id: int
@@ -3564,7 +3564,7 @@ class CloudStorageApi:
     ) -> ApiResponse[ClientCloudStorageData]:
         """Unassign Cloud Storage from Business Units
 
-        Unassign a specific Cloud Storage asset from a list of Business Units
+        Unassign a specific cloud storage asset from a list of business units.
 
         :param id: The Cloud Storage asset's ID. (required)
         :type id: int
@@ -3639,7 +3639,7 @@ class CloudStorageApi:
     ) -> RESTResponseType:
         """Unassign Cloud Storage from Business Units
 
-        Unassign a specific Cloud Storage asset from a list of Business Units
+        Unassign a specific cloud storage asset from a list of business units.
 
         :param id: The Cloud Storage asset's ID. (required)
         :type id: int

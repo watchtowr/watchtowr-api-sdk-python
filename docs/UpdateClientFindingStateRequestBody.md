@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**state** | **str** | Finding state. Different from status, this is about tracking how the finding is being handled. | 
+**state** | **str** | Unlike status, the state tracks how the finding is being handled. | 
 
 ## Example
 

@@ -34,24 +34,24 @@ class WhoisDataObject(BaseModel):
     """
     WhoisDataObject
     """ # noqa: E501
-    org: Optional[StrictStr] = Field(default=None, description="org")
-    city: Optional[StrictStr] = Field(default=None, description="city")
-    name: Optional[StrictStr] = Field(default=None, description="name")
-    state: Optional[StrictStr] = Field(default=None, description="state")
+    org: Optional[StrictStr] = Field(default=None, description="Organization of the registrant.")
+    city: Optional[StrictStr] = Field(default=None, description="City of the registrant.")
+    name: Optional[StrictStr] = Field(default=None, description="Name of the registrant.")
+    state: Optional[StrictStr] = Field(default=None, description="State or province of the registrant.")
     dnssec: Optional[WhoisDataObjectDnssec] = None
     emails: Optional[WhoisDataObjectEmails] = None
     status: Optional[WhoisDataObjectStatus] = None
-    address: Optional[StrictStr] = Field(default=None, description="address")
-    country: Optional[StrictStr] = Field(default=None, description="country")
-    zipcode: Optional[StrictStr] = Field(default=None, description="zipcode")
-    registrar: Optional[StrictStr] = Field(default=None, description="registrar")
-    domain_name: Optional[StrictStr] = Field(default=None, description="domain_name")
+    address: Optional[StrictStr] = Field(default=None, description="Street address of the registrant.")
+    country: Optional[StrictStr] = Field(default=None, description="Country of the registrant.")
+    zipcode: Optional[StrictStr] = Field(default=None, description="Postal code of the registrant.")
+    registrar: Optional[StrictStr] = Field(default=None, description="Registrar of the domain.")
+    domain_name: Optional[StrictStr] = Field(default=None, description="Domain name.")
     name_servers: Optional[WhoisDataObjectNameServers] = None
-    referral_url: Optional[StrictStr] = Field(default=None, description="referral_url")
-    whois_server: Optional[StrictStr] = Field(default=None, description="whois_server")
+    referral_url: Optional[StrictStr] = Field(default=None, description="Referral URL of the registrar.")
+    whois_server: Optional[StrictStr] = Field(default=None, description="WHOIS server of the registrar.")
     creation_date: Optional[WhoisDataObjectCreationDate] = None
     expiration_date: Optional[WhoisDataObjectExpirationDate] = None
-    message: Optional[StrictStr] = Field(default=None, description="Explains why no whois record is present. When set, it is the only field returned.")
+    message: Optional[StrictStr] = Field(default=None, description="Explains why no WHOIS record is present. When set, it is the only field returned.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["org", "city", "name", "state", "dnssec", "emails", "status", "address", "country", "zipcode", "registrar", "domain_name", "name_servers", "referral_url", "whois_server", "creation_date", "expiration_date", "message"]
 

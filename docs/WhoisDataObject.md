@@ -5,24 +5,24 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**org** | **str** | org | [optional] 
-**city** | **str** | city | [optional] 
-**name** | **str** | name | [optional] 
-**state** | **str** | state | [optional] 
+**org** | **str** | Organization of the registrant. | [optional] 
+**city** | **str** | City of the registrant. | [optional] 
+**name** | **str** | Name of the registrant. | [optional] 
+**state** | **str** | State or province of the registrant. | [optional] 
 **dnssec** | [**WhoisDataObjectDnssec**](WhoisDataObjectDnssec.md) |  | [optional] 
 **emails** | [**WhoisDataObjectEmails**](WhoisDataObjectEmails.md) |  | [optional] 
 **status** | [**WhoisDataObjectStatus**](WhoisDataObjectStatus.md) |  | [optional] 
-**address** | **str** | address | [optional] 
-**country** | **str** | country | [optional] 
-**zipcode** | **str** | zipcode | [optional] 
-**registrar** | **str** | registrar | [optional] 
-**domain_name** | **str** | domain_name | [optional] 
+**address** | **str** | Street address of the registrant. | [optional] 
+**country** | **str** | Country of the registrant. | [optional] 
+**zipcode** | **str** | Postal code of the registrant. | [optional] 
+**registrar** | **str** | Registrar of the domain. | [optional] 
+**domain_name** | **str** | Domain name. | [optional] 
 **name_servers** | [**WhoisDataObjectNameServers**](WhoisDataObjectNameServers.md) |  | [optional] 
-**referral_url** | **str** | referral_url | [optional] 
-**whois_server** | **str** | whois_server | [optional] 
+**referral_url** | **str** | Referral URL of the registrar. | [optional] 
+**whois_server** | **str** | WHOIS server of the registrar. | [optional] 
 **creation_date** | [**WhoisDataObjectCreationDate**](WhoisDataObjectCreationDate.md) |  | [optional] 
 **expiration_date** | [**WhoisDataObjectExpirationDate**](WhoisDataObjectExpirationDate.md) |  | [optional] 
-**message** | **str** | Explains why no whois record is present. When set, it is the only field returned. | [optional] 
+**message** | **str** | Explains why no WHOIS record is present. When set, it is the only field returned. | [optional] 
 
 ## Example
 

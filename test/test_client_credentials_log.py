@@ -50,6 +50,7 @@ class TestClientCredentialsLog(unittest.TestCase):
                     name = 'example.com', 
                     type = 'domain', ),
                 finding_id = 456,
+                stealer_id = 'abc123def456',
                 created_at = '2023-01-01T12:00:00.000Z',
                 source_metadata = {"ip":"192.168.1.1","port":22,"response_code":401,"scan_id":"abc123"}
             )
@@ -69,6 +70,7 @@ class TestClientCredentialsLog(unittest.TestCase):
                     name = 'example.com', 
                     type = 'domain', ),
                 finding_id = 456,
+                stealer_id = 'abc123def456',
                 created_at = '2023-01-01T12:00:00.000Z',
                 source_metadata = {"ip":"192.168.1.1","port":22,"response_code":401,"scan_id":"abc123"},
         )

@@ -80,7 +80,7 @@ class IPAddressesApi:
     ) -> ClientIpData:
         """Assign IP to Business Units
 
-        Assign a specific IP asset to a list of Business Units
+        Assign a specific IP asset to a list of business units.
 
         :param id: The IP asset's ID. (required)
         :type id: int
@@ -155,7 +155,7 @@ class IPAddressesApi:
     ) -> ApiResponse[ClientIpData]:
         """Assign IP to Business Units
 
-        Assign a specific IP asset to a list of Business Units
+        Assign a specific IP asset to a list of business units.
 
         :param id: The IP asset's ID. (required)
         :type id: int
@@ -230,7 +230,7 @@ class IPAddressesApi:
     ) -> RESTResponseType:
         """Assign IP to Business Units
 
-        Assign a specific IP asset to a list of Business Units
+        Assign a specific IP asset to a list of business units.
 
         :param id: The IP asset's ID. (required)
         :type id: int
@@ -1259,7 +1259,7 @@ class IPAddressesApi:
     ) -> RemoveClientCustomPropertyResponseDto:
         """Delete Custom Property
 
-        Delete a Custom Property for a specific IP Address asset
+        Delete a Custom Property for a specific IP Address asset.
 
         :param id: The asset ID of an IP address with a custom property to delete. (required)
         :type id: int
@@ -1333,7 +1333,7 @@ class IPAddressesApi:
     ) -> ApiResponse[RemoveClientCustomPropertyResponseDto]:
         """Delete Custom Property
 
-        Delete a Custom Property for a specific IP Address asset
+        Delete a Custom Property for a specific IP Address asset.
 
         :param id: The asset ID of an IP address with a custom property to delete. (required)
         :type id: int
@@ -1407,7 +1407,7 @@ class IPAddressesApi:
     ) -> RESTResponseType:
         """Delete Custom Property
 
-        Delete a Custom Property for a specific IP Address asset
+        Delete a Custom Property for a specific IP Address asset.
 
         :param id: The asset ID of an IP address with a custom property to delete. (required)
         :type id: int
@@ -3268,7 +3268,7 @@ class IPAddressesApi:
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100.")] = None,
         include_closed_port: Annotated[Optional[StrictBool], Field(description="Include listings with closed ports.")] = None,
-        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service")] = None,
+        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter ports created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter ports created before a given date and time.")] = None,
         _request_timeout: Union[
@@ -3296,7 +3296,7 @@ class IPAddressesApi:
         :type page_size: float
         :param include_closed_port: Include listings with closed ports.
         :type include_closed_port: bool
-        :param include_no_service: Include listings without a service
+        :param include_no_service: Include listings without a service.
         :type include_no_service: bool
         :param created_from: Filter ports created after a given date and time.
         :type created_from: datetime
@@ -3361,7 +3361,7 @@ class IPAddressesApi:
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100.")] = None,
         include_closed_port: Annotated[Optional[StrictBool], Field(description="Include listings with closed ports.")] = None,
-        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service")] = None,
+        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter ports created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter ports created before a given date and time.")] = None,
         _request_timeout: Union[
@@ -3389,7 +3389,7 @@ class IPAddressesApi:
         :type page_size: float
         :param include_closed_port: Include listings with closed ports.
         :type include_closed_port: bool
-        :param include_no_service: Include listings without a service
+        :param include_no_service: Include listings without a service.
         :type include_no_service: bool
         :param created_from: Filter ports created after a given date and time.
         :type created_from: datetime
@@ -3454,7 +3454,7 @@ class IPAddressesApi:
         page: Annotated[Optional[StrictFloat], Field(description="The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.")] = None,
         page_size: Annotated[Optional[Annotated[float, Field(strict=True, ge=1)]], Field(description="The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100.")] = None,
         include_closed_port: Annotated[Optional[StrictBool], Field(description="Include listings with closed ports.")] = None,
-        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service")] = None,
+        include_no_service: Annotated[Optional[StrictBool], Field(description="Include listings without a service.")] = None,
         created_from: Annotated[Optional[datetime], Field(description="Filter ports created after a given date and time.")] = None,
         created_to: Annotated[Optional[datetime], Field(description="Filter ports created before a given date and time.")] = None,
         _request_timeout: Union[
@@ -3482,7 +3482,7 @@ class IPAddressesApi:
         :type page_size: float
         :param include_closed_port: Include listings with closed ports.
         :type include_closed_port: bool
-        :param include_no_service: Include listings without a service
+        :param include_no_service: Include listings without a service.
         :type include_no_service: bool
         :param created_from: Filter ports created after a given date and time.
         :type created_from: datetime
@@ -4782,7 +4782,7 @@ class IPAddressesApi:
     ) -> ClientIpData:
         """Unassign IP from Business Units
 
-        Unassign a specific IP asset from a list of Business Units
+        Unassign a specific IP asset from a list of business units.
 
         :param id: The IP asset's ID. (required)
         :type id: int
@@ -4857,7 +4857,7 @@ class IPAddressesApi:
     ) -> ApiResponse[ClientIpData]:
         """Unassign IP from Business Units
 
-        Unassign a specific IP asset from a list of Business Units
+        Unassign a specific IP asset from a list of business units.
 
         :param id: The IP asset's ID. (required)
         :type id: int
@@ -4932,7 +4932,7 @@ class IPAddressesApi:
     ) -> RESTResponseType:
         """Unassign IP from Business Units
 
-        Unassign a specific IP asset from a list of Business Units
+        Unassign a specific IP asset from a list of business units.
 
         :param id: The IP asset's ID. (required)
         :type id: int
@@ -5977,7 +5977,7 @@ class IPAddressesApi:
     ) -> ClientCustomProperty:
         """Update Custom Property
 
-        Update a Custom Property for a specific IP Address asset
+        Update a Custom Property for a specific IP Address asset.
 
         :param id: The asset ID of an IP address with a custom property to update. (required)
         :type id: int
@@ -6056,7 +6056,7 @@ class IPAddressesApi:
     ) -> ApiResponse[ClientCustomProperty]:
         """Update Custom Property
 
-        Update a Custom Property for a specific IP Address asset
+        Update a Custom Property for a specific IP Address asset.
 
         :param id: The asset ID of an IP address with a custom property to update. (required)
         :type id: int
@@ -6135,7 +6135,7 @@ class IPAddressesApi:
     ) -> RESTResponseType:
         """Update Custom Property
 
-        Update a Custom Property for a specific IP Address asset
+        Update a Custom Property for a specific IP Address asset.
 
         :param id: The asset ID of an IP address with a custom property to update. (required)
         :type id: int

@@ -28,7 +28,7 @@ class UpdateOrganisationWhitelistIpDto(BaseModel):
     """
     UpdateOrganisationWhitelistIpDto
     """ # noqa: E501
-    ip: StrictStr = Field(description="IP address or CIDR range to whitelist")
+    ip: StrictStr = Field(description="IP address or CIDR range to allowlist")
     description: Optional[StrictStr] = Field(default=None, description="Description of the IP address")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["ip", "description"]

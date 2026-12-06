@@ -30,7 +30,7 @@ class ClientSeedDataUser(BaseModel):
     """ # noqa: E501
     id: StrictInt = Field(description="User ID")
     name: StrictStr = Field(description="User name")
-    email: StrictStr = Field(description="User email")
+    email: StrictStr = Field(description="User email address")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "email"]
 

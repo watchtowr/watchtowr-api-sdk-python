@@ -60,9 +60,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistIpDataSingle:
-        """Add API Whitelisted IP
+        """Add API Allowlisted IP
 
-        Add a new IP address to the API whitelist. Admin role required.
+        Add a new IP address to the API allowlist. Admin role required.
 
         :param create_organisation_whitelist_ip_dto: (required)
         :type create_organisation_whitelist_ip_dto: CreateOrganisationWhitelistIpDto
@@ -130,9 +130,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistIpDataSingle]:
-        """Add API Whitelisted IP
+        """Add API Allowlisted IP
 
-        Add a new IP address to the API whitelist. Admin role required.
+        Add a new IP address to the API allowlist. Admin role required.
 
         :param create_organisation_whitelist_ip_dto: (required)
         :type create_organisation_whitelist_ip_dto: CreateOrganisationWhitelistIpDto
@@ -200,9 +200,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Add API Whitelisted IP
+        """Add API Allowlisted IP
 
-        Add a new IP address to the API whitelist. Admin role required.
+        Add a new IP address to the API allowlist. Admin role required.
 
         :param create_organisation_whitelist_ip_dto: (required)
         :type create_organisation_whitelist_ip_dto: CreateOrganisationWhitelistIpDto
@@ -343,9 +343,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistIpDataSingle:
-        """Add Dashboard Whitelisted IP
+        """Add Dashboard Allowlisted IP
 
-        Add a new IP address to the dashboard whitelist. Admin role required.
+        Add a new IP address to the dashboard allowlist. Admin role required.
 
         :param create_organisation_whitelist_ip_dto: (required)
         :type create_organisation_whitelist_ip_dto: CreateOrganisationWhitelistIpDto
@@ -413,9 +413,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistIpDataSingle]:
-        """Add Dashboard Whitelisted IP
+        """Add Dashboard Allowlisted IP
 
-        Add a new IP address to the dashboard whitelist. Admin role required.
+        Add a new IP address to the dashboard allowlist. Admin role required.
 
         :param create_organisation_whitelist_ip_dto: (required)
         :type create_organisation_whitelist_ip_dto: CreateOrganisationWhitelistIpDto
@@ -483,9 +483,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Add Dashboard Whitelisted IP
+        """Add Dashboard Allowlisted IP
 
-        Add a new IP address to the dashboard whitelist. Admin role required.
+        Add a new IP address to the dashboard allowlist. Admin role required.
 
         :param create_organisation_whitelist_ip_dto: (required)
         :type create_organisation_whitelist_ip_dto: CreateOrganisationWhitelistIpDto
@@ -626,9 +626,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DeleteWhitelistIpData:
-        """Remove API Whitelisted IP
+        """Remove API Allowlisted IP
 
-        Remove an IP address from the API whitelist. Admin role required.
+        Remove an IP address from the API allowlist. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -696,9 +696,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DeleteWhitelistIpData]:
-        """Remove API Whitelisted IP
+        """Remove API Allowlisted IP
 
-        Remove an IP address from the API whitelist. Admin role required.
+        Remove an IP address from the API allowlist. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -766,9 +766,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Remove API Whitelisted IP
+        """Remove API Allowlisted IP
 
-        Remove an IP address from the API whitelist. Admin role required.
+        Remove an IP address from the API allowlist. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -896,9 +896,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DeleteWhitelistIpData:
-        """Remove Dashboard Whitelisted IP
+        """Remove Dashboard Allowlisted IP
 
-        Remove an IP address from the dashboard whitelist. Admin role required.
+        Remove an IP address from the dashboard allowlist. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -966,9 +966,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DeleteWhitelistIpData]:
-        """Remove Dashboard Whitelisted IP
+        """Remove Dashboard Allowlisted IP
 
-        Remove an IP address from the dashboard whitelist. Admin role required.
+        Remove an IP address from the dashboard allowlist. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -1036,9 +1036,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Remove Dashboard Whitelisted IP
+        """Remove Dashboard Allowlisted IP
 
-        Remove an IP address from the dashboard whitelist. Admin role required.
+        Remove an IP address from the dashboard allowlist. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -1165,9 +1165,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistIpListData:
-        """List API Whitelisted IPs
+        """List API Allowlisted IPs
 
-        Get all IP addresses whitelisted for API access. Admin role required.
+        Get all IP addresses allowlisted for API access. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1230,9 +1230,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistIpListData]:
-        """List API Whitelisted IPs
+        """List API Allowlisted IPs
 
-        Get all IP addresses whitelisted for API access. Admin role required.
+        Get all IP addresses allowlisted for API access. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1295,9 +1295,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List API Whitelisted IPs
+        """List API Allowlisted IPs
 
-        Get all IP addresses whitelisted for API access. Admin role required.
+        Get all IP addresses allowlisted for API access. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1417,9 +1417,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistStatusData:
-        """Get API Whitelisting Status
+        """Get API Allowlisting Status
 
-        Get the current status of API IP whitelisting. Admin role required.
+        Get the current status of API IP allowlisting. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1482,9 +1482,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistStatusData]:
-        """Get API Whitelisting Status
+        """Get API Allowlisting Status
 
-        Get the current status of API IP whitelisting. Admin role required.
+        Get the current status of API IP allowlisting. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1547,9 +1547,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get API Whitelisting Status
+        """Get API Allowlisting Status
 
-        Get the current status of API IP whitelisting. Admin role required.
+        Get the current status of API IP allowlisting. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1669,9 +1669,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistIpListData:
-        """List Dashboard Whitelisted IPs
+        """List Dashboard Allowlisted IPs
 
-        Get all IP addresses whitelisted for dashboard access. Admin role required.
+        Get all IP addresses allowlisted for dashboard access. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1734,9 +1734,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistIpListData]:
-        """List Dashboard Whitelisted IPs
+        """List Dashboard Allowlisted IPs
 
-        Get all IP addresses whitelisted for dashboard access. Admin role required.
+        Get all IP addresses allowlisted for dashboard access. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1799,9 +1799,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List Dashboard Whitelisted IPs
+        """List Dashboard Allowlisted IPs
 
-        Get all IP addresses whitelisted for dashboard access. Admin role required.
+        Get all IP addresses allowlisted for dashboard access. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1921,9 +1921,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistStatusData:
-        """Get Dashboard Whitelisting Status
+        """Get Dashboard Allowlisting Status
 
-        Get the current status of dashboard IP whitelisting. Admin role required.
+        Get the current status of dashboard IP allowlisting. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1986,9 +1986,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistStatusData]:
-        """Get Dashboard Whitelisting Status
+        """Get Dashboard Allowlisting Status
 
-        Get the current status of dashboard IP whitelisting. Admin role required.
+        Get the current status of dashboard IP allowlisting. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2051,9 +2051,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get Dashboard Whitelisting Status
+        """Get Dashboard Allowlisting Status
 
-        Get the current status of dashboard IP whitelisting. Admin role required.
+        Get the current status of dashboard IP allowlisting. Admin role required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2175,9 +2175,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistIpDataSingle:
-        """Update API Whitelisted IP
+        """Update API Allowlisted IP
 
-        Update an existing API whitelisted IP address. Admin role required.
+        Update an existing API allowlisted IP address. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -2250,9 +2250,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistIpDataSingle]:
-        """Update API Whitelisted IP
+        """Update API Allowlisted IP
 
-        Update an existing API whitelisted IP address. Admin role required.
+        Update an existing API allowlisted IP address. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -2325,9 +2325,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Update API Whitelisted IP
+        """Update API Allowlisted IP
 
-        Update an existing API whitelisted IP address. Admin role required.
+        Update an existing API allowlisted IP address. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -2475,9 +2475,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistStatusData:
-        """Update API Whitelisting Status
+        """Update API Allowlisting Status
 
-        Enable or disable API IP whitelisting. Admin role required.
+        Enable or disable API IP allowlisting. Admin role required.
 
         :param whitelist_status_dto: (required)
         :type whitelist_status_dto: WhitelistStatusDto
@@ -2544,9 +2544,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistStatusData]:
-        """Update API Whitelisting Status
+        """Update API Allowlisting Status
 
-        Enable or disable API IP whitelisting. Admin role required.
+        Enable or disable API IP allowlisting. Admin role required.
 
         :param whitelist_status_dto: (required)
         :type whitelist_status_dto: WhitelistStatusDto
@@ -2613,9 +2613,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Update API Whitelisting Status
+        """Update API Allowlisting Status
 
-        Enable or disable API IP whitelisting. Admin role required.
+        Enable or disable API IP allowlisting. Admin role required.
 
         :param whitelist_status_dto: (required)
         :type whitelist_status_dto: WhitelistStatusDto
@@ -2756,9 +2756,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistIpDataSingle:
-        """Update Dashboard Whitelisted IP
+        """Update Dashboard Allowlisted IP
 
-        Update an existing dashboard whitelisted IP address. Admin role required.
+        Update an existing dashboard allowlisted IP address. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -2831,9 +2831,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistIpDataSingle]:
-        """Update Dashboard Whitelisted IP
+        """Update Dashboard Allowlisted IP
 
-        Update an existing dashboard whitelisted IP address. Admin role required.
+        Update an existing dashboard allowlisted IP address. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -2906,9 +2906,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Update Dashboard Whitelisted IP
+        """Update Dashboard Allowlisted IP
 
-        Update an existing dashboard whitelisted IP address. Admin role required.
+        Update an existing dashboard allowlisted IP address. Admin role required.
 
         :param id: (required)
         :type id: int
@@ -3056,9 +3056,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WhitelistStatusData:
-        """Update Dashboard Whitelisting Status
+        """Update Dashboard Allowlisting Status
 
-        Enable or disable dashboard IP whitelisting. Admin role required.
+        Enable or disable dashboard IP allowlisting. Admin role required.
 
         :param whitelist_status_dto: (required)
         :type whitelist_status_dto: WhitelistStatusDto
@@ -3126,9 +3126,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WhitelistStatusData]:
-        """Update Dashboard Whitelisting Status
+        """Update Dashboard Allowlisting Status
 
-        Enable or disable dashboard IP whitelisting. Admin role required.
+        Enable or disable dashboard IP allowlisting. Admin role required.
 
         :param whitelist_status_dto: (required)
         :type whitelist_status_dto: WhitelistStatusDto
@@ -3196,9 +3196,9 @@ class PlatformWhitelistingApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Update Dashboard Whitelisting Status
+        """Update Dashboard Allowlisting Status
 
-        Enable or disable dashboard IP whitelisting. Admin role required.
+        Enable or disable dashboard IP allowlisting. Admin role required.
 
         :param whitelist_status_dto: (required)
         :type whitelist_status_dto: WhitelistStatusDto

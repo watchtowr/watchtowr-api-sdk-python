@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from watchtowr_api_sdk.models.causer import Causer
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,19 +38,37 @@ class ClientCompromisedEndpoint(BaseModel):
     date_compromised: Optional[StrictStr] = Field(description="Date and time when the endpoint was compromised", alias="dateCompromised")
     operating_system: Optional[StrictStr] = Field(description="Operating system of the compromised endpoint", alias="operatingSystem")
     malware_path: Optional[StrictStr] = Field(description="File path where the malware was located", alias="malwarePath")
-    country: Optional[StrictStr] = Field(description="Country where the compromised endpoint is located")
-    discovery_type: Optional[StrictStr] = Field(description="Method used to discover the compromised endpoint", alias="discoveryType")
-    discovery_value: Optional[StrictStr] = Field(description="Value used for discovery (e.g., credential, domain)", alias="discoveryValue")
+    country: Optional[StrictStr] = Field(description="The ISO 3166-1 alpha-2 code of the country where the compromised endpoint is located, worked out from its IP address. N/A when unknown.")
+    discovery_type: Optional[StrictStr] = Field(description="The type of the monitored value that matched the compromised endpoint.", alias="discoveryType")
+    discovery_value: Optional[StrictStr] = Field(description="The monitored email address or URL that matched the compromised endpoint.", alias="discoveryValue")
+    discovery_url: Optional[StrictStr] = Field(description="The URL that the discovered credentials were used on.", alias="discoveryUrl")
+    discovery_login_username: Optional[StrictStr] = Field(description="The username that the discovered credentials logged in with.", alias="discoveryLoginUsername")
+    status_reason: Optional[StrictStr] = Field(description="The reason given for the current status.", alias="statusReason")
+    resolved_by: Optional[Causer] = Field(description="The user who marked the compromised endpoint as resolved.", alias="resolvedBy")
+    resolved_at: Optional[StrictStr] = Field(description="The date and time when the compromised endpoint was marked as resolved.", alias="resolvedAt")
+    unrelated_by: Optional[Causer] = Field(description="The user who marked the compromised endpoint as unrelated to the organization.", alias="unrelatedBy")
+    unrelated_at: Optional[StrictStr] = Field(description="The date and time when the compromised endpoint was marked as unrelated to the organization.", alias="unrelatedAt")
+    harvested_credentials_count: StrictInt = Field(description="The number of credentials harvested from the compromised endpoint.", alias="harvestedCredentialsCount")
     created_at: StrictStr = Field(description="Date when the endpoint was first discovered", alias="createdAt")
     updated_at: StrictStr = Field(description="Date when the endpoint record was last updated", alias="updatedAt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "hostname", "ip", "stealerId", "stealerFamily", "status", "dateCompromised", "operatingSystem", "malwarePath", "country", "discoveryType", "discoveryValue", "createdAt", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["id", "hostname", "ip", "stealerId", "stealerFamily", "status", "dateCompromised", "operatingSystem", "malwarePath", "country", "discoveryType", "discoveryValue", "discoveryUrl", "discoveryLoginUsername", "statusReason", "resolvedBy", "resolvedAt", "unrelatedBy", "unrelatedAt", "harvestedCredentialsCount", "createdAt", "updatedAt"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['pending', 'investigating', 'unrelated', 'resolved']):
             raise ValueError("must be one of enum values ('pending', 'investigating', 'unrelated', 'resolved')")
+        return value
+
+    @field_validator('discovery_type')
+    def discovery_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['email', 'url']):
+            raise ValueError("must be one of enum values ('email', 'url')")
         return value
 
     model_config = ConfigDict(
@@ -93,6 +112,12 @@ class ClientCompromisedEndpoint(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of resolved_by
+        if self.resolved_by:
+            _dict['resolvedBy'] = self.resolved_by.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of unrelated_by
+        if self.unrelated_by:
+            _dict['unrelatedBy'] = self.unrelated_by.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -143,6 +168,41 @@ class ClientCompromisedEndpoint(BaseModel):
         if self.discovery_value is None and "discovery_value" in self.model_fields_set:
             _dict['discoveryValue'] = None
 
+        # set to None if discovery_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.discovery_url is None and "discovery_url" in self.model_fields_set:
+            _dict['discoveryUrl'] = None
+
+        # set to None if discovery_login_username (nullable) is None
+        # and model_fields_set contains the field
+        if self.discovery_login_username is None and "discovery_login_username" in self.model_fields_set:
+            _dict['discoveryLoginUsername'] = None
+
+        # set to None if status_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.status_reason is None and "status_reason" in self.model_fields_set:
+            _dict['statusReason'] = None
+
+        # set to None if resolved_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.resolved_by is None and "resolved_by" in self.model_fields_set:
+            _dict['resolvedBy'] = None
+
+        # set to None if resolved_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.resolved_at is None and "resolved_at" in self.model_fields_set:
+            _dict['resolvedAt'] = None
+
+        # set to None if unrelated_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.unrelated_by is None and "unrelated_by" in self.model_fields_set:
+            _dict['unrelatedBy'] = None
+
+        # set to None if unrelated_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.unrelated_at is None and "unrelated_at" in self.model_fields_set:
+            _dict['unrelatedAt'] = None
+
         return _dict
 
     @classmethod
@@ -167,6 +227,14 @@ class ClientCompromisedEndpoint(BaseModel):
             "country": obj.get("country"),
             "discoveryType": obj.get("discoveryType"),
             "discoveryValue": obj.get("discoveryValue"),
+            "discoveryUrl": obj.get("discoveryUrl"),
+            "discoveryLoginUsername": obj.get("discoveryLoginUsername"),
+            "statusReason": obj.get("statusReason"),
+            "resolvedBy": Causer.from_dict(obj["resolvedBy"]) if obj.get("resolvedBy") is not None else None,
+            "resolvedAt": obj.get("resolvedAt"),
+            "unrelatedBy": Causer.from_dict(obj["unrelatedBy"]) if obj.get("unrelatedBy") is not None else None,
+            "unrelatedAt": obj.get("unrelatedAt"),
+            "harvestedCredentialsCount": obj.get("harvestedCredentialsCount"),
             "createdAt": obj.get("createdAt"),
             "updatedAt": obj.get("updatedAt")
         })

@@ -89,7 +89,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Successfully created business unit |  -  |
-**400** | Bad Request - Invalid input or duplicate name |  -  |
+**400** | Bad Request — Invalid input or duplicate name |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
@@ -598,7 +598,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Success |  -  |
-**400** | Bad Request - Invalid input or duplicate name |  -  |
+**400** | Bad Request — Invalid input or duplicate name |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |

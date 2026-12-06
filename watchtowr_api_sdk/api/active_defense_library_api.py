@@ -61,7 +61,7 @@ class ActiveDefenseLibraryApi:
     ) -> ClientActiveDefenseRuleData:
         """Get Active Defense Rule Details
 
-        Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule to retrieve. (required)
         :type rule_id: int
@@ -136,7 +136,7 @@ class ActiveDefenseLibraryApi:
     ) -> ApiResponse[ClientActiveDefenseRuleData]:
         """Get Active Defense Rule Details
 
-        Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule to retrieve. (required)
         :type rule_id: int
@@ -211,7 +211,7 @@ class ActiveDefenseLibraryApi:
     ) -> RESTResponseType:
         """Get Active Defense Rule Details
 
-        Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param rule_id: The numeric rule ID of the Active Defense Library rule to retrieve. (required)
         :type rule_id: int
@@ -657,7 +657,7 @@ class ActiveDefenseLibraryApi:
     ) -> PaginatedActiveDefenseRules:
         """List Active Defense Rules
 
-        List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -733,7 +733,7 @@ class ActiveDefenseLibraryApi:
     ) -> ApiResponse[PaginatedActiveDefenseRules]:
         """List Active Defense Rules
 
-        List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -809,7 +809,7 @@ class ActiveDefenseLibraryApi:
     ) -> RESTResponseType:
         """List Active Defense Rules
 
-        List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float

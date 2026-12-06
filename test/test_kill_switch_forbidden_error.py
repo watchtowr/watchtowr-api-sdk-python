@@ -36,13 +36,13 @@ class TestKillSwitchForbiddenError(unittest.TestCase):
         model = KillSwitchForbiddenError()
         if include_optional:
             return KillSwitchForbiddenError(
-                message = 'Administrator or User role required to manage kill switch',
+                message = 'Admin or User role required to manage kill switch',
                 error = 'KILL_SWITCH_FORBIDDEN',
                 status_code = 403
             )
         else:
             return KillSwitchForbiddenError(
-                message = 'Administrator or User role required to manage kill switch',
+                message = 'Admin or User role required to manage kill switch',
                 error = 'KILL_SWITCH_FORBIDDEN',
                 status_code = 403,
         )

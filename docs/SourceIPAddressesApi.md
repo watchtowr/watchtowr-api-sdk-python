@@ -45,7 +45,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.SourceIPAddressesApi(api_client)
     region = 'region_example' # str | Filter by region (optional)
-    whitelist = true # bool | Filter by whitelist status (true for whitelisted items only). (optional)
+    whitelist = true # bool | Filter by allowlist status (true for allowlisted items only). (optional)
 
     try:
         # List Testing Infrastructure
@@ -64,7 +64,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **region** | **str**| Filter by region | [optional] 
- **whitelist** | **bool**| Filter by whitelist status (true for whitelisted items only). | [optional] 
+ **whitelist** | **bool**| Filter by allowlist status (true for allowlisted items only). | [optional] 
 
 ### Return type
 

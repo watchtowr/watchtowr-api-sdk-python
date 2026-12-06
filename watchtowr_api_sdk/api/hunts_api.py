@@ -55,7 +55,7 @@ class HuntsApi:
         created_to: Annotated[Optional[datetime], Field(description="Filter hunts created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter hunts updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter hunts updated before a given date and time.")] = None,
-        resource_filter: Annotated[Optional[StrictStr], Field(description="General")] = None,
+        resource_filter: Annotated[Optional[StrictStr], Field(description="Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.")] = None,
         resolved: Annotated[Optional[StrictBool], Field(description="Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.")] = None,
         is_unacknowledged: Annotated[Optional[StrictBool], Field(description="Deprecated. This parameter has no effect and is ignored.")] = None,
         _request_timeout: Union[
@@ -73,7 +73,7 @@ class HuntsApi:
     ) -> PaginatedHunts:
         """List Hunts
 
-        List all available hunt assets, ordered by creation date.
+        List all available hunts, ordered by creation date.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -93,7 +93,7 @@ class HuntsApi:
         :type updated_from: datetime
         :param updated_to: Filter hunts updated before a given date and time.
         :type updated_to: datetime
-        :param resource_filter: General
+        :param resource_filter: Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.
         :type resource_filter: str
         :param resolved: Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.
         :type resolved: bool
@@ -167,7 +167,7 @@ class HuntsApi:
         created_to: Annotated[Optional[datetime], Field(description="Filter hunts created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter hunts updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter hunts updated before a given date and time.")] = None,
-        resource_filter: Annotated[Optional[StrictStr], Field(description="General")] = None,
+        resource_filter: Annotated[Optional[StrictStr], Field(description="Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.")] = None,
         resolved: Annotated[Optional[StrictBool], Field(description="Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.")] = None,
         is_unacknowledged: Annotated[Optional[StrictBool], Field(description="Deprecated. This parameter has no effect and is ignored.")] = None,
         _request_timeout: Union[
@@ -185,7 +185,7 @@ class HuntsApi:
     ) -> ApiResponse[PaginatedHunts]:
         """List Hunts
 
-        List all available hunt assets, ordered by creation date.
+        List all available hunts, ordered by creation date.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -205,7 +205,7 @@ class HuntsApi:
         :type updated_from: datetime
         :param updated_to: Filter hunts updated before a given date and time.
         :type updated_to: datetime
-        :param resource_filter: General
+        :param resource_filter: Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.
         :type resource_filter: str
         :param resolved: Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.
         :type resolved: bool
@@ -279,7 +279,7 @@ class HuntsApi:
         created_to: Annotated[Optional[datetime], Field(description="Filter hunts created before a given date and time.")] = None,
         updated_from: Annotated[Optional[datetime], Field(description="Filter hunts updated after a given date and time.")] = None,
         updated_to: Annotated[Optional[datetime], Field(description="Filter hunts updated before a given date and time.")] = None,
-        resource_filter: Annotated[Optional[StrictStr], Field(description="General")] = None,
+        resource_filter: Annotated[Optional[StrictStr], Field(description="Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.")] = None,
         resolved: Annotated[Optional[StrictBool], Field(description="Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.")] = None,
         is_unacknowledged: Annotated[Optional[StrictBool], Field(description="Deprecated. This parameter has no effect and is ignored.")] = None,
         _request_timeout: Union[
@@ -297,7 +297,7 @@ class HuntsApi:
     ) -> RESTResponseType:
         """List Hunts
 
-        List all available hunt assets, ordered by creation date.
+        List all available hunts, ordered by creation date.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -317,7 +317,7 @@ class HuntsApi:
         :type updated_from: datetime
         :param updated_to: Filter hunts updated before a given date and time.
         :type updated_to: datetime
-        :param resource_filter: General
+        :param resource_filter: Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.
         :type resource_filter: str
         :param resolved: Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.
         :type resolved: bool

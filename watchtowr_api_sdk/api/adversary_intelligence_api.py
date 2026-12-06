@@ -59,7 +59,7 @@ class AdversaryIntelligenceApi:
     ) -> ClientAdversaryIntelData:
         """Get Adversary Details
 
-        Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param attacker_id: The numeric attacker ID of the adversary to retrieve. (required)
         :type attacker_id: int
@@ -129,7 +129,7 @@ class AdversaryIntelligenceApi:
     ) -> ApiResponse[ClientAdversaryIntelData]:
         """Get Adversary Details
 
-        Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param attacker_id: The numeric attacker ID of the adversary to retrieve. (required)
         :type attacker_id: int
@@ -199,7 +199,7 @@ class AdversaryIntelligenceApi:
     ) -> RESTResponseType:
         """Get Adversary Details
 
-        Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param attacker_id: The numeric attacker ID of the adversary to retrieve. (required)
         :type attacker_id: int
@@ -331,7 +331,7 @@ class AdversaryIntelligenceApi:
     ) -> PaginatedAdversaryIntel:
         """List Adversaries
 
-        List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -407,7 +407,7 @@ class AdversaryIntelligenceApi:
     ) -> ApiResponse[PaginatedAdversaryIntel]:
         """List Adversaries
 
-        List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float
@@ -483,7 +483,7 @@ class AdversaryIntelligenceApi:
     ) -> RESTResponseType:
         """List Adversaries
 
-        List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user’s business units and the organization’s finding impact threshold.
+        List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user's business units and the organization's finding impact threshold.
 
         :param page: The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results.
         :type page: float

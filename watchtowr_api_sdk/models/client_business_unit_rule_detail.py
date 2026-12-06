@@ -41,7 +41,7 @@ class ClientBusinessUnitRuleDetail(BaseModel):
     integration_id: Optional[StrictInt] = Field(default=None, description="Integration ID (deprecated — use integrations[0].integration_id instead)")
     integrations: Optional[List[ClientIntegrationItemDto]] = Field(default=None, description="List of integrations matched by this rule")
     include_all_integrations: StrictBool = Field(description="Whether to include all integrations")
-    created_at: datetime = Field(description="Created At")
+    created_at: datetime = Field(description="Created at")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "keyword_matcher", "keyword_rule_type", "country", "cascade_subdomain", "cascade_ip", "integration_type", "integration_id", "integrations", "include_all_integrations", "created_at"]
 

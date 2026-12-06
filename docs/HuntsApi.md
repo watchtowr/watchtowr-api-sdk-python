@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 List Hunts
 
-List all available hunt assets, ordered by creation date.
+List all available hunts, ordered by creation date.
 
 ### Example
 
@@ -56,7 +56,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     created_to = '2022-02-23T22:00Z' # datetime | Filter hunts created before a given date and time. (optional)
     updated_from = '2022-02-22T22:00Z' # datetime | Filter hunts updated after a given date and time. (optional)
     updated_to = '2022-02-23T22:00Z' # datetime | Filter hunts updated before a given date and time. (optional)
-    resource_filter = 'resource_filter_example' # str | General (optional)
+    resource_filter = 'resource_filter_example' # str | Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`. (optional)
     resolved = true # bool | Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts. (optional)
     is_unacknowledged = true # bool | Deprecated. This parameter has no effect and is ignored. (optional)
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
  **created_to** | **datetime**| Filter hunts created before a given date and time. | [optional] 
  **updated_from** | **datetime**| Filter hunts updated after a given date and time. | [optional] 
  **updated_to** | **datetime**| Filter hunts updated before a given date and time. | [optional] 
- **resource_filter** | **str**| General | [optional] 
+ **resource_filter** | **str**| Filter hunts by their results: &#x60;hasAssetsOrFindings&#x60;, &#x60;hasFindings&#x60;, &#x60;investigate&#x60;, or &#x60;notAffected&#x60;. | [optional] 
  **resolved** | **bool**| Filter hunts by resolution status. &#x60;true&#x60; returns resolved hunts, &#x60;false&#x60; returns unresolved hunts. | [optional] 
  **is_unacknowledged** | **bool**| Deprecated. This parameter has no effect and is ignored. | [optional] 
 

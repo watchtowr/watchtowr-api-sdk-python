@@ -14,8 +14,9 @@ Name | Type | Description | Notes
 **credentials** | [**ClientCredentialsLogCredentials**](ClientCredentialsLogCredentials.md) | Credentials used in the attempt | 
 **affected_asset** | [**ClientCredentialsLogAffectedAsset**](ClientCredentialsLogAffectedAsset.md) | Affected asset information | 
 **finding_id** | **int** | Finding ID if associated | 
+**stealer_id** | **str** | The stealer ID of the compromised endpoint whose credentials were used. Null when the attempt does not come from a compromised endpoint, or when the caller cannot view compromised endpoints. | 
 **created_at** | **str** | Creation date | 
-**source_metadata** | **object** | Source metadata containing additional contextual information about the credential attempt | 
+**source_metadata** | **object** | Source metadata containing additional contextual information about the credential attempt. The stealer ID is left out when the caller cannot view compromised endpoints. | 
 
 ## Example
 

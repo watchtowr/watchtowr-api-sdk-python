@@ -30,84 +30,84 @@ class TestPlatformWhitelistingApi(unittest.TestCase):
     def test_create_platform_api_whitelist_ip(self) -> None:
         """Test case for create_platform_api_whitelist_ip
 
-        Add API Whitelisted IP
+        Add API Allowlisted IP
         """
         pass
 
     def test_create_platform_dashboard_whitelist_ip(self) -> None:
         """Test case for create_platform_dashboard_whitelist_ip
 
-        Add Dashboard Whitelisted IP
+        Add Dashboard Allowlisted IP
         """
         pass
 
     def test_delete_platform_api_whitelist_ip(self) -> None:
         """Test case for delete_platform_api_whitelist_ip
 
-        Remove API Whitelisted IP
+        Remove API Allowlisted IP
         """
         pass
 
     def test_delete_platform_dashboard_whitelist_ip(self) -> None:
         """Test case for delete_platform_dashboard_whitelist_ip
 
-        Remove Dashboard Whitelisted IP
+        Remove Dashboard Allowlisted IP
         """
         pass
 
     def test_get_platform_api_whitelist_ips(self) -> None:
         """Test case for get_platform_api_whitelist_ips
 
-        List API Whitelisted IPs
+        List API Allowlisted IPs
         """
         pass
 
     def test_get_platform_api_whitelist_status(self) -> None:
         """Test case for get_platform_api_whitelist_status
 
-        Get API Whitelisting Status
+        Get API Allowlisting Status
         """
         pass
 
     def test_get_platform_dashboard_whitelist_ips(self) -> None:
         """Test case for get_platform_dashboard_whitelist_ips
 
-        List Dashboard Whitelisted IPs
+        List Dashboard Allowlisted IPs
         """
         pass
 
     def test_get_platform_dashboard_whitelist_status(self) -> None:
         """Test case for get_platform_dashboard_whitelist_status
 
-        Get Dashboard Whitelisting Status
+        Get Dashboard Allowlisting Status
         """
         pass
 
     def test_update_platform_api_whitelist_ip(self) -> None:
         """Test case for update_platform_api_whitelist_ip
 
-        Update API Whitelisted IP
+        Update API Allowlisted IP
         """
         pass
 
     def test_update_platform_api_whitelist_status(self) -> None:
         """Test case for update_platform_api_whitelist_status
 
-        Update API Whitelisting Status
+        Update API Allowlisting Status
         """
         pass
 
     def test_update_platform_dashboard_whitelist_ip(self) -> None:
         """Test case for update_platform_dashboard_whitelist_ip
 
-        Update Dashboard Whitelisted IP
+        Update Dashboard Allowlisted IP
         """
         pass
 
     def test_update_platform_dashboard_whitelist_status(self) -> None:
         """Test case for update_platform_dashboard_whitelist_status
 
-        Update Dashboard Whitelisting Status
+        Update Dashboard Allowlisting Status
         """
         pass
 

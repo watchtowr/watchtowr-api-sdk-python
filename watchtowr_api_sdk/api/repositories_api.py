@@ -75,7 +75,7 @@ class RepositoriesApi:
     ) -> ClientRepositoryData:
         """Assign Repository to Business Units
 
-        Assign a specific Repository asset to a list of Business Units
+        Assign a specific repository asset to a list of business units.
 
         :param id: The Repository asset's ID. (required)
         :type id: int
@@ -150,7 +150,7 @@ class RepositoriesApi:
     ) -> ApiResponse[ClientRepositoryData]:
         """Assign Repository to Business Units
 
-        Assign a specific Repository asset to a list of Business Units
+        Assign a specific repository asset to a list of business units.
 
         :param id: The Repository asset's ID. (required)
         :type id: int
@@ -225,7 +225,7 @@ class RepositoriesApi:
     ) -> RESTResponseType:
         """Assign Repository to Business Units
 
-        Assign a specific Repository asset to a list of Business Units
+        Assign a specific repository asset to a list of business units.
 
         :param id: The Repository asset's ID. (required)
         :type id: int
@@ -955,7 +955,7 @@ class RepositoriesApi:
     @validate_call
     def delete_custom_property_repository(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of a Repository asset with a custom property to delete. ")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Repository asset with a custom property to delete.")],
         custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
@@ -974,7 +974,7 @@ class RepositoriesApi:
 
         Delete a Custom Property for a specific Repository asset.
 
-        :param id: The asset ID of a Repository asset with a custom property to delete.  (required)
+        :param id: The asset ID of a Repository asset with a custom property to delete. (required)
         :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
         :type custom_property_id: int
@@ -1029,7 +1029,7 @@ class RepositoriesApi:
     @validate_call
     def delete_custom_property_repository_with_http_info(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of a Repository asset with a custom property to delete. ")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Repository asset with a custom property to delete.")],
         custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
@@ -1048,7 +1048,7 @@ class RepositoriesApi:
 
         Delete a Custom Property for a specific Repository asset.
 
-        :param id: The asset ID of a Repository asset with a custom property to delete.  (required)
+        :param id: The asset ID of a Repository asset with a custom property to delete. (required)
         :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
         :type custom_property_id: int
@@ -1103,7 +1103,7 @@ class RepositoriesApi:
     @validate_call
     def delete_custom_property_repository_without_preload_content(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of a Repository asset with a custom property to delete. ")],
+        id: Annotated[StrictInt, Field(description="The asset ID of a Repository asset with a custom property to delete.")],
         custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
@@ -1122,7 +1122,7 @@ class RepositoriesApi:
 
         Delete a Custom Property for a specific Repository asset.
 
-        :param id: The asset ID of a Repository asset with a custom property to delete.  (required)
+        :param id: The asset ID of a Repository asset with a custom property to delete. (required)
         :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
         :type custom_property_id: int
@@ -3483,7 +3483,7 @@ class RepositoriesApi:
     ) -> ClientRepositoryData:
         """Unassign Repository from Business Units
 
-        Unassign a specific Repository asset from a list of Business Units
+        Unassign a specific repository asset from a list of business units.
 
         :param id: The Repository asset's ID. (required)
         :type id: int
@@ -3558,7 +3558,7 @@ class RepositoriesApi:
     ) -> ApiResponse[ClientRepositoryData]:
         """Unassign Repository from Business Units
 
-        Unassign a specific Repository asset from a list of Business Units
+        Unassign a specific repository asset from a list of business units.
 
         :param id: The Repository asset's ID. (required)
         :type id: int
@@ -3633,7 +3633,7 @@ class RepositoriesApi:
     ) -> RESTResponseType:
         """Unassign Repository from Business Units
 
-        Unassign a specific Repository asset from a list of Business Units
+        Unassign a specific repository asset from a list of business units.
 
         :param id: The Repository asset's ID. (required)
         :type id: int

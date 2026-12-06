@@ -31,7 +31,7 @@ Method | HTTP request | Description
 
 Assign IP to Business Units
 
-Assign a specific IP asset to a list of Business Units
+Assign a specific IP asset to a list of business units.
 
 ### Example
 
@@ -366,7 +366,7 @@ Name | Type | Description  | Notes
 
 Delete Custom Property
 
-Delete a Custom Property for a specific IP Address asset
+Delete a Custom Property for a specific IP Address asset.
 
 ### Example
 
@@ -985,7 +985,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     page = 1 # float | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
     page_size = 10 # float | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100. (optional)
     include_closed_port = True # bool | Include listings with closed ports. (optional)
-    include_no_service = True # bool | Include listings without a service (optional)
+    include_no_service = True # bool | Include listings without a service. (optional)
     created_from = '2022-02-22T22:00Z' # datetime | Filter ports created after a given date and time. (optional)
     created_to = '2022-02-23T22:00Z' # datetime | Filter ports created before a given date and time. (optional)
 
@@ -1009,7 +1009,7 @@ Name | Type | Description  | Notes
  **page** | **float**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **page_size** | **float**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100. | [optional] 
  **include_closed_port** | **bool**| Include listings with closed ports. | [optional] 
- **include_no_service** | **bool**| Include listings without a service | [optional] 
+ **include_no_service** | **bool**| Include listings without a service. | [optional] 
  **created_from** | **datetime**| Filter ports created after a given date and time. | [optional] 
  **created_to** | **datetime**| Filter ports created before a given date and time. | [optional] 
 
@@ -1308,7 +1308,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
-**409** | Conflict - The asset already has this criticality. |  -  |
+**409** | Conflict — The asset already has this criticality. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1317,7 +1317,7 @@ Name | Type | Description  | Notes
 
 Unassign IP from Business Units
 
-Unassign a specific IP asset from a list of Business Units
+Unassign a specific IP asset from a list of business units.
 
 ### Example
 
@@ -1653,7 +1653,7 @@ Name | Type | Description  | Notes
 
 Update Custom Property
 
-Update a Custom Property for a specific IP Address asset
+Update a Custom Property for a specific IP Address asset.
 
 ### Example
 

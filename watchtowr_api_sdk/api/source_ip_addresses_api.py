@@ -43,7 +43,7 @@ class SourceIPAddressesApi:
     def get_list_source_ip_addresses(
         self,
         region: Annotated[Optional[StrictStr], Field(description="Filter by region")] = None,
-        whitelist: Annotated[Optional[StrictBool], Field(description="Filter by whitelist status (true for whitelisted items only).")] = None,
+        whitelist: Annotated[Optional[StrictBool], Field(description="Filter by allowlist status (true for allowlisted items only).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,7 +63,7 @@ class SourceIPAddressesApi:
 
         :param region: Filter by region
         :type region: str
-        :param whitelist: Filter by whitelist status (true for whitelisted items only).
+        :param whitelist: Filter by allowlist status (true for allowlisted items only).
         :type whitelist: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -115,7 +115,7 @@ class SourceIPAddressesApi:
     def get_list_source_ip_addresses_with_http_info(
         self,
         region: Annotated[Optional[StrictStr], Field(description="Filter by region")] = None,
-        whitelist: Annotated[Optional[StrictBool], Field(description="Filter by whitelist status (true for whitelisted items only).")] = None,
+        whitelist: Annotated[Optional[StrictBool], Field(description="Filter by allowlist status (true for allowlisted items only).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -135,7 +135,7 @@ class SourceIPAddressesApi:
 
         :param region: Filter by region
         :type region: str
-        :param whitelist: Filter by whitelist status (true for whitelisted items only).
+        :param whitelist: Filter by allowlist status (true for allowlisted items only).
         :type whitelist: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -187,7 +187,7 @@ class SourceIPAddressesApi:
     def get_list_source_ip_addresses_without_preload_content(
         self,
         region: Annotated[Optional[StrictStr], Field(description="Filter by region")] = None,
-        whitelist: Annotated[Optional[StrictBool], Field(description="Filter by whitelist status (true for whitelisted items only).")] = None,
+        whitelist: Annotated[Optional[StrictBool], Field(description="Filter by allowlist status (true for allowlisted items only).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -207,7 +207,7 @@ class SourceIPAddressesApi:
 
         :param region: Filter by region
         :type region: str
-        :param whitelist: Filter by whitelist status (true for whitelisted items only).
+        :param whitelist: Filter by allowlist status (true for allowlisted items only).
         :type whitelist: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

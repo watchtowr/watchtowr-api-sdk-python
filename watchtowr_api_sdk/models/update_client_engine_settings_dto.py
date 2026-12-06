@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,12 +28,12 @@ class UpdateClientEngineSettingsDto(BaseModel):
     """
     UpdateClientEngineSettingsDto
     """ # noqa: E501
-    adversary_sight_enabled: StrictBool = Field(description="This setting manages the Adversary Sight engine coverage for the asset.", alias="adversarySightEnabled")
-    dns_bruteforcing_enabled: StrictBool = Field(description="This setting manages the DNS Bruteforcing engine coverage for the asset.", alias="dnsBruteforcingEnabled")
-    automated_red_teaming_enabled: StrictBool = Field(description="This setting manages the Automated Red Teaming engine coverage for the asset.", alias="automatedRedTeamingEnabled")
-    intrusive_http_checks_enabled: StrictBool = Field(description="This setting manages the Intrusive HTTP Check engine coverage for the asset.", alias="intrusiveHttpChecksEnabled")
-    credential_stuffing_enabled: StrictBool = Field(description="This setting manages the Credential Stuffing engine coverage for the asset.", alias="credentialStuffingEnabled")
-    rapid_reaction_enabled: StrictBool = Field(description=" This setting manages the Rapid Reaction engine coverage for the asset", alias="rapidReactionEnabled")
+    adversary_sight_enabled: Optional[StrictBool] = Field(default=None, description="This setting manages the Adversary Sight engine coverage for the asset.", alias="adversarySightEnabled")
+    dns_bruteforcing_enabled: Optional[StrictBool] = Field(default=None, description="This setting manages the DNS Bruteforcing engine coverage for the asset.", alias="dnsBruteforcingEnabled")
+    automated_red_teaming_enabled: Optional[StrictBool] = Field(default=None, description="This setting manages the Automated Red Teaming engine coverage for the asset.", alias="automatedRedTeamingEnabled")
+    intrusive_http_checks_enabled: Optional[StrictBool] = Field(default=None, description="This setting manages the Intrusive HTTP Check engine coverage for the asset.", alias="intrusiveHttpChecksEnabled")
+    credential_stuffing_enabled: Optional[StrictBool] = Field(default=None, description="This setting manages the Credential Stuffing engine coverage for the asset.", alias="credentialStuffingEnabled")
+    rapid_reaction_enabled: Optional[StrictBool] = Field(default=None, description="This setting manages the Rapid Reaction engine coverage for the asset.", alias="rapidReactionEnabled")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["adversarySightEnabled", "dnsBruteforcingEnabled", "automatedRedTeamingEnabled", "intrusiveHttpChecksEnabled", "credentialStuffingEnabled", "rapidReactionEnabled"]
 

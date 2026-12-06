@@ -4059,7 +4059,7 @@ class SubdomainsApi:
         self,
         id: Annotated[StrictInt, Field(description="The asset ID of the subdomain to unassign.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-separated business unit IDs to unassign from the asset.")],
-        cascade_subdomain: Annotated[StrictStr, Field(description="Cascade business units to domain's subdomains")],
+        cascade_subdomain: Annotated[StrictStr, Field(description="Cascade business units to the domain's subdomains.")],
         cascade_ip: Annotated[StrictStr, Field(description="Cascade business units to the domain's IP addresses")],
         _request_timeout: Union[
             None,
@@ -4082,7 +4082,7 @@ class SubdomainsApi:
         :type id: int
         :param business_unit_ids: List of comma-separated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
-        :param cascade_subdomain: Cascade business units to domain's subdomains (required)
+        :param cascade_subdomain: Cascade business units to the domain's subdomains. (required)
         :type cascade_subdomain: str
         :param cascade_ip: Cascade business units to the domain's IP addresses (required)
         :type cascade_ip: str
@@ -4142,7 +4142,7 @@ class SubdomainsApi:
         self,
         id: Annotated[StrictInt, Field(description="The asset ID of the subdomain to unassign.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-separated business unit IDs to unassign from the asset.")],
-        cascade_subdomain: Annotated[StrictStr, Field(description="Cascade business units to domain's subdomains")],
+        cascade_subdomain: Annotated[StrictStr, Field(description="Cascade business units to the domain's subdomains.")],
         cascade_ip: Annotated[StrictStr, Field(description="Cascade business units to the domain's IP addresses")],
         _request_timeout: Union[
             None,
@@ -4165,7 +4165,7 @@ class SubdomainsApi:
         :type id: int
         :param business_unit_ids: List of comma-separated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
-        :param cascade_subdomain: Cascade business units to domain's subdomains (required)
+        :param cascade_subdomain: Cascade business units to the domain's subdomains. (required)
         :type cascade_subdomain: str
         :param cascade_ip: Cascade business units to the domain's IP addresses (required)
         :type cascade_ip: str
@@ -4225,7 +4225,7 @@ class SubdomainsApi:
         self,
         id: Annotated[StrictInt, Field(description="The asset ID of the subdomain to unassign.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-separated business unit IDs to unassign from the asset.")],
-        cascade_subdomain: Annotated[StrictStr, Field(description="Cascade business units to domain's subdomains")],
+        cascade_subdomain: Annotated[StrictStr, Field(description="Cascade business units to the domain's subdomains.")],
         cascade_ip: Annotated[StrictStr, Field(description="Cascade business units to the domain's IP addresses")],
         _request_timeout: Union[
             None,
@@ -4248,7 +4248,7 @@ class SubdomainsApi:
         :type id: int
         :param business_unit_ids: List of comma-separated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
-        :param cascade_subdomain: Cascade business units to domain's subdomains (required)
+        :param cascade_subdomain: Cascade business units to the domain's subdomains. (required)
         :type cascade_subdomain: str
         :param cascade_ip: Cascade business units to the domain's IP addresses (required)
         :type cascade_ip: str

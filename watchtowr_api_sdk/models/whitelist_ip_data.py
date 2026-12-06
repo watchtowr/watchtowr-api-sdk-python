@@ -32,7 +32,7 @@ class WhitelistIpData(BaseModel):
     id: StrictInt = Field(description="IP address ID")
     ip: StrictStr = Field(description="IP address or CIDR range")
     description: Optional[StrictStr] = Field(default=None, description="Description of the IP address")
-    enabled_for: StrictStr = Field(description="Whitelisting scope this IP applies to")
+    enabled_for: StrictStr = Field(description="Allowlisting scope this IP applies to")
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
     additional_properties: Dict[str, Any] = {}

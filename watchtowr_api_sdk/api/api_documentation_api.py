@@ -373,7 +373,7 @@ class APIDocumentationApi:
     ) -> ClientApiDocumentation:
         """Assign API Documentation to Business Units
 
-        Assign a specific API Documentation asset to a list of Business Units
+        Assign a specific API documentation asset to a list of business units.
 
         :param id: The API Documentation asset's ID. (required)
         :type id: int
@@ -448,7 +448,7 @@ class APIDocumentationApi:
     ) -> ApiResponse[ClientApiDocumentation]:
         """Assign API Documentation to Business Units
 
-        Assign a specific API Documentation asset to a list of Business Units
+        Assign a specific API documentation asset to a list of business units.
 
         :param id: The API Documentation asset's ID. (required)
         :type id: int
@@ -523,7 +523,7 @@ class APIDocumentationApi:
     ) -> RESTResponseType:
         """Assign API Documentation to Business Units
 
-        Assign a specific API Documentation asset to a list of Business Units
+        Assign a specific API documentation asset to a list of business units.
 
         :param id: The API Documentation asset's ID. (required)
         :type id: int
@@ -1243,7 +1243,7 @@ class APIDocumentationApi:
     @validate_call
     def delete_custom_property_api_documentation(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of an API Documentation asset with a custom property to delete. ")],
+        id: Annotated[StrictInt, Field(description="The asset ID of an API Documentation asset with a custom property to delete.")],
         custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
@@ -1262,7 +1262,7 @@ class APIDocumentationApi:
 
         Delete a Custom Property of a specific API Documentation asset.
 
-        :param id: The asset ID of an API Documentation asset with a custom property to delete.  (required)
+        :param id: The asset ID of an API Documentation asset with a custom property to delete. (required)
         :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
         :type custom_property_id: int
@@ -1317,7 +1317,7 @@ class APIDocumentationApi:
     @validate_call
     def delete_custom_property_api_documentation_with_http_info(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of an API Documentation asset with a custom property to delete. ")],
+        id: Annotated[StrictInt, Field(description="The asset ID of an API Documentation asset with a custom property to delete.")],
         custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
@@ -1336,7 +1336,7 @@ class APIDocumentationApi:
 
         Delete a Custom Property of a specific API Documentation asset.
 
-        :param id: The asset ID of an API Documentation asset with a custom property to delete.  (required)
+        :param id: The asset ID of an API Documentation asset with a custom property to delete. (required)
         :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
         :type custom_property_id: int
@@ -1391,7 +1391,7 @@ class APIDocumentationApi:
     @validate_call
     def delete_custom_property_api_documentation_without_preload_content(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of an API Documentation asset with a custom property to delete. ")],
+        id: Annotated[StrictInt, Field(description="The asset ID of an API Documentation asset with a custom property to delete.")],
         custom_property_id: Annotated[StrictInt, Field(description="The ID of the custom property to delete.")],
         _request_timeout: Union[
             None,
@@ -1410,7 +1410,7 @@ class APIDocumentationApi:
 
         Delete a Custom Property of a specific API Documentation asset.
 
-        :param id: The asset ID of an API Documentation asset with a custom property to delete.  (required)
+        :param id: The asset ID of an API Documentation asset with a custom property to delete. (required)
         :type id: int
         :param custom_property_id: The ID of the custom property to delete. (required)
         :type custom_property_id: int
@@ -3492,7 +3492,7 @@ class APIDocumentationApi:
     ) -> ClientApiDocumentation:
         """Unassign API Documentation from Business Units
 
-        Unassign a specific API Documentation asset from a list of Business Units
+        Unassign a specific API documentation asset from a list of business units.
 
         :param id: The API Documentation asset's ID. (required)
         :type id: int
@@ -3567,7 +3567,7 @@ class APIDocumentationApi:
     ) -> ApiResponse[ClientApiDocumentation]:
         """Unassign API Documentation from Business Units
 
-        Unassign a specific API Documentation asset from a list of Business Units
+        Unassign a specific API documentation asset from a list of business units.
 
         :param id: The API Documentation asset's ID. (required)
         :type id: int
@@ -3642,7 +3642,7 @@ class APIDocumentationApi:
     ) -> RESTResponseType:
         """Unassign API Documentation from Business Units
 
-        Unassign a specific API Documentation asset from a list of Business Units
+        Unassign a specific API documentation asset from a list of business units.
 
         :param id: The API Documentation asset's ID. (required)
         :type id: int

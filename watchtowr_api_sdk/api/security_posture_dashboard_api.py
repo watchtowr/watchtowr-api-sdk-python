@@ -54,7 +54,7 @@ class SecurityPostureDashboardApi:
     ) -> SecurityPostureDashboardResponse:
         """Get Security Posture Dashboard
 
-        Retrieve consolidated security posture dashboard statistics
+        Retrieve consolidated security posture dashboard statistics.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -119,7 +119,7 @@ class SecurityPostureDashboardApi:
     ) -> ApiResponse[SecurityPostureDashboardResponse]:
         """Get Security Posture Dashboard
 
-        Retrieve consolidated security posture dashboard statistics
+        Retrieve consolidated security posture dashboard statistics.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -184,7 +184,7 @@ class SecurityPostureDashboardApi:
     ) -> RESTResponseType:
         """Get Security Posture Dashboard
 
-        Retrieve consolidated security posture dashboard statistics
+        Retrieve consolidated security posture dashboard statistics.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

@@ -32,6 +32,7 @@ __all__ = [
     "CompromisedEndpointsApi",
     "ContainersApi",
     "CredentialAttemptLogsApi",
+    "CryptographyApi",
     "DNSRecordAnalysisApi",
     "DomainsApi",
     "FindingRetestHistoryApi",
@@ -111,7 +112,12 @@ __all__ = [
     "ClientCloudStorage",
     "ClientCloudStorageData",
     "ClientCompromisedEndpoint",
+    "ClientCompromisedEndpointBreakdownItem",
+    "ClientCompromisedEndpointDetails",
+    "ClientCompromisedEndpointDetailsData",
     "ClientCompromisedEndpointHarvestedCredential",
+    "ClientCompromisedEndpointSummary",
+    "ClientCompromisedEndpointSummaryData",
     "ClientContainer",
     "ClientContainerData",
     "ClientCredentialsLog",
@@ -190,6 +196,17 @@ __all__ = [
     "CreateClientNoteDto",
     "CreateClientSeedDataRequestBody",
     "CreateOrganisationWhitelistIpDto",
+    "CryptographyAlgorithm",
+    "CryptographyPolicy",
+    "CryptographyPolicyProtocolVersion",
+    "CryptographyQuantumStatusCount",
+    "CryptographyService",
+    "CryptographyServiceCertificate",
+    "CryptographyServiceTlsProfile",
+    "CryptographySummary",
+    "CryptographySummaryResponse",
+    "CryptographyTodayStatusCount",
+    "CryptographyTrendDay",
     "DeleteClientBusinessUnitResponseDto",
     "DeleteClientBusinessUnitRuleResponseDto",
     "DeleteNoteSucces",
@@ -285,6 +302,8 @@ __all__ = [
     "PaginatedClientSaasPlatform",
     "PaginatedClientSeedData",
     "PaginatedClientSubdomain",
+    "PaginatedCryptographyAlgorithms",
+    "PaginatedCryptographyServices",
     "PaginatedHunts",
     "PaginatedPointOfInterest",
     "PaginatedServiceInformationResponse",
@@ -323,6 +342,7 @@ __all__ = [
     "UpdateApiDocumentationStatusDto",
     "UpdateClientBusinessUnitDto",
     "UpdateClientCloudAssetStatusDto",
+    "UpdateClientCompromisedEndpointStatusDto",
     "UpdateClientCustomPropertyDto",
     "UpdateClientEngineSettingsDto",
     "UpdateClientFindingStateRequestBody",
@@ -371,6 +391,7 @@ from watchtowr_api_sdk.api.cloud_storage_api import CloudStorageApi as CloudStor
 from watchtowr_api_sdk.api.compromised_endpoints_api import CompromisedEndpointsApi as CompromisedEndpointsApi
 from watchtowr_api_sdk.api.containers_api import ContainersApi as ContainersApi
 from watchtowr_api_sdk.api.credential_attempt_logs_api import CredentialAttemptLogsApi as CredentialAttemptLogsApi
+from watchtowr_api_sdk.api.cryptography_api import CryptographyApi as CryptographyApi
 from watchtowr_api_sdk.api.dns_record_analysis_api import DNSRecordAnalysisApi as DNSRecordAnalysisApi
 from watchtowr_api_sdk.api.domains_api import DomainsApi as DomainsApi
 from watchtowr_api_sdk.api.finding_retest_history_api import FindingRetestHistoryApi as FindingRetestHistoryApi
@@ -454,7 +475,12 @@ from watchtowr_api_sdk.models.client_cloud_asset_data import ClientCloudAssetDat
 from watchtowr_api_sdk.models.client_cloud_storage import ClientCloudStorage as ClientCloudStorage
 from watchtowr_api_sdk.models.client_cloud_storage_data import ClientCloudStorageData as ClientCloudStorageData
 from watchtowr_api_sdk.models.client_compromised_endpoint import ClientCompromisedEndpoint as ClientCompromisedEndpoint
+from watchtowr_api_sdk.models.client_compromised_endpoint_breakdown_item import ClientCompromisedEndpointBreakdownItem as ClientCompromisedEndpointBreakdownItem
+from watchtowr_api_sdk.models.client_compromised_endpoint_details import ClientCompromisedEndpointDetails as ClientCompromisedEndpointDetails
+from watchtowr_api_sdk.models.client_compromised_endpoint_details_data import ClientCompromisedEndpointDetailsData as ClientCompromisedEndpointDetailsData
 from watchtowr_api_sdk.models.client_compromised_endpoint_harvested_credential import ClientCompromisedEndpointHarvestedCredential as ClientCompromisedEndpointHarvestedCredential
+from watchtowr_api_sdk.models.client_compromised_endpoint_summary import ClientCompromisedEndpointSummary as ClientCompromisedEndpointSummary
+from watchtowr_api_sdk.models.client_compromised_endpoint_summary_data import ClientCompromisedEndpointSummaryData as ClientCompromisedEndpointSummaryData
 from watchtowr_api_sdk.models.client_container import ClientContainer as ClientContainer
 from watchtowr_api_sdk.models.client_container_data import ClientContainerData as ClientContainerData
 from watchtowr_api_sdk.models.client_credentials_log import ClientCredentialsLog as ClientCredentialsLog
@@ -533,6 +559,17 @@ from watchtowr_api_sdk.models.create_client_finding_manual_ticket_request_body i
 from watchtowr_api_sdk.models.create_client_note_dto import CreateClientNoteDto as CreateClientNoteDto
 from watchtowr_api_sdk.models.create_client_seed_data_request_body import CreateClientSeedDataRequestBody as CreateClientSeedDataRequestBody
 from watchtowr_api_sdk.models.create_organisation_whitelist_ip_dto import CreateOrganisationWhitelistIpDto as CreateOrganisationWhitelistIpDto
+from watchtowr_api_sdk.models.cryptography_algorithm import CryptographyAlgorithm as CryptographyAlgorithm
+from watchtowr_api_sdk.models.cryptography_policy import CryptographyPolicy as CryptographyPolicy
+from watchtowr_api_sdk.models.cryptography_policy_protocol_version import CryptographyPolicyProtocolVersion as CryptographyPolicyProtocolVersion
+from watchtowr_api_sdk.models.cryptography_quantum_status_count import CryptographyQuantumStatusCount as CryptographyQuantumStatusCount
+from watchtowr_api_sdk.models.cryptography_service import CryptographyService as CryptographyService
+from watchtowr_api_sdk.models.cryptography_service_certificate import CryptographyServiceCertificate as CryptographyServiceCertificate
+from watchtowr_api_sdk.models.cryptography_service_tls_profile import CryptographyServiceTlsProfile as CryptographyServiceTlsProfile
+from watchtowr_api_sdk.models.cryptography_summary import CryptographySummary as CryptographySummary
+from watchtowr_api_sdk.models.cryptography_summary_response import CryptographySummaryResponse as CryptographySummaryResponse
+from watchtowr_api_sdk.models.cryptography_today_status_count import CryptographyTodayStatusCount as CryptographyTodayStatusCount
+from watchtowr_api_sdk.models.cryptography_trend_day import CryptographyTrendDay as CryptographyTrendDay
 from watchtowr_api_sdk.models.delete_client_business_unit_response_dto import DeleteClientBusinessUnitResponseDto as DeleteClientBusinessUnitResponseDto
 from watchtowr_api_sdk.models.delete_client_business_unit_rule_response_dto import DeleteClientBusinessUnitRuleResponseDto as DeleteClientBusinessUnitRuleResponseDto
 from watchtowr_api_sdk.models.delete_note_succes import DeleteNoteSucces as DeleteNoteSucces
@@ -628,6 +665,8 @@ from watchtowr_api_sdk.models.paginated_client_repository import PaginatedClient
 from watchtowr_api_sdk.models.paginated_client_saas_platform import PaginatedClientSaasPlatform as PaginatedClientSaasPlatform
 from watchtowr_api_sdk.models.paginated_client_seed_data import PaginatedClientSeedData as PaginatedClientSeedData
 from watchtowr_api_sdk.models.paginated_client_subdomain import PaginatedClientSubdomain as PaginatedClientSubdomain
+from watchtowr_api_sdk.models.paginated_cryptography_algorithms import PaginatedCryptographyAlgorithms as PaginatedCryptographyAlgorithms
+from watchtowr_api_sdk.models.paginated_cryptography_services import PaginatedCryptographyServices as PaginatedCryptographyServices
 from watchtowr_api_sdk.models.paginated_hunts import PaginatedHunts as PaginatedHunts
 from watchtowr_api_sdk.models.paginated_point_of_interest import PaginatedPointOfInterest as PaginatedPointOfInterest
 from watchtowr_api_sdk.models.paginated_service_information_response import PaginatedServiceInformationResponse as PaginatedServiceInformationResponse
@@ -666,6 +705,7 @@ from watchtowr_api_sdk.models.unprocessable_content import UnprocessableContent 
 from watchtowr_api_sdk.models.update_api_documentation_status_dto import UpdateApiDocumentationStatusDto as UpdateApiDocumentationStatusDto
 from watchtowr_api_sdk.models.update_client_business_unit_dto import UpdateClientBusinessUnitDto as UpdateClientBusinessUnitDto
 from watchtowr_api_sdk.models.update_client_cloud_asset_status_dto import UpdateClientCloudAssetStatusDto as UpdateClientCloudAssetStatusDto
+from watchtowr_api_sdk.models.update_client_compromised_endpoint_status_dto import UpdateClientCompromisedEndpointStatusDto as UpdateClientCompromisedEndpointStatusDto
 from watchtowr_api_sdk.models.update_client_custom_property_dto import UpdateClientCustomPropertyDto as UpdateClientCustomPropertyDto
 from watchtowr_api_sdk.models.update_client_engine_settings_dto import UpdateClientEngineSettingsDto as UpdateClientEngineSettingsDto
 from watchtowr_api_sdk.models.update_client_finding_state_request_body import UpdateClientFindingStateRequestBody as UpdateClientFindingStateRequestBody

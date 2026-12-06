@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **type** | **str** | Business unit type | 
 **parent_id** | **int** | Parent business unit ID | [optional] 
 **user_ids** | **List[int]** | Array of user IDs assigned to this business unit | [optional] 
-**created_at** | **datetime** | Created At | 
-**updated_at** | **datetime** | Updated At | 
+**created_at** | **datetime** | Created at | 
+**updated_at** | **datetime** | Updated at | 
 **rules** | **object** | Paginated rules for this business unit | 
 
 ## Example

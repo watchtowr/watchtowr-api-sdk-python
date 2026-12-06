@@ -75,7 +75,7 @@ class SaaSPlatformsApi:
     ) -> ClientSaasPlatformData:
         """Assign SaaS Platform to Business Units
 
-        Assign a specific SaaS Platform asset to a list of Business Units
+        Assign a specific SaaS platform asset to a list of business units.
 
         :param id: The SaaS Platform asset's ID. (required)
         :type id: int
@@ -150,7 +150,7 @@ class SaaSPlatformsApi:
     ) -> ApiResponse[ClientSaasPlatformData]:
         """Assign SaaS Platform to Business Units
 
-        Assign a specific SaaS Platform asset to a list of Business Units
+        Assign a specific SaaS platform asset to a list of business units.
 
         :param id: The SaaS Platform asset's ID. (required)
         :type id: int
@@ -225,7 +225,7 @@ class SaaSPlatformsApi:
     ) -> RESTResponseType:
         """Assign SaaS Platform to Business Units
 
-        Assign a specific SaaS Platform asset to a list of Business Units
+        Assign a specific SaaS platform asset to a list of business units.
 
         :param id: The SaaS Platform asset's ID. (required)
         :type id: int
@@ -3483,7 +3483,7 @@ class SaaSPlatformsApi:
     ) -> ClientSaasPlatformData:
         """Unassign SaaS Platform from Business Units
 
-        Unassign a specific SaaS Platform asset from a list of Business Units
+        Unassign a specific SaaS platform asset from a list of business units.
 
         :param id: The SaaS Platform asset's ID. (required)
         :type id: int
@@ -3558,7 +3558,7 @@ class SaaSPlatformsApi:
     ) -> ApiResponse[ClientSaasPlatformData]:
         """Unassign SaaS Platform from Business Units
 
-        Unassign a specific SaaS Platform asset from a list of Business Units
+        Unassign a specific SaaS platform asset from a list of business units.
 
         :param id: The SaaS Platform asset's ID. (required)
         :type id: int
@@ -3633,7 +3633,7 @@ class SaaSPlatformsApi:
     ) -> RESTResponseType:
         """Unassign SaaS Platform from Business Units
 
-        Unassign a specific SaaS Platform asset from a list of Business Units
+        Unassign a specific SaaS platform asset from a list of business units.
 
         :param id: The SaaS Platform asset's ID. (required)
         :type id: int

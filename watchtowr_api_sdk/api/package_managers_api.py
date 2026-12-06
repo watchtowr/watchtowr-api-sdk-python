@@ -373,7 +373,7 @@ class PackageManagersApi:
     ) -> ClientPackageManagerData:
         """Assign Package Manager to Business Units
 
-        Assign a specific Package Manager asset to a list of Business Units
+        Assign a specific package manager asset to a list of business units.
 
         :param id: The Package Manager asset's ID. (required)
         :type id: int
@@ -448,7 +448,7 @@ class PackageManagersApi:
     ) -> ApiResponse[ClientPackageManagerData]:
         """Assign Package Manager to Business Units
 
-        Assign a specific Package Manager asset to a list of Business Units
+        Assign a specific package manager asset to a list of business units.
 
         :param id: The Package Manager asset's ID. (required)
         :type id: int
@@ -523,7 +523,7 @@ class PackageManagersApi:
     ) -> RESTResponseType:
         """Assign Package Manager to Business Units
 
-        Assign a specific Package Manager asset to a list of Business Units
+        Assign a specific package manager asset to a list of business units.
 
         :param id: The Package Manager asset's ID. (required)
         :type id: int
@@ -3492,7 +3492,7 @@ class PackageManagersApi:
     ) -> ClientPackageManagerData:
         """Unassign Package Manager from Business Units
 
-        Unassign a specific Package Manager asset from a list of Business Units
+        Unassign a specific package manager asset from a list of business units.
 
         :param id: The Package Manager asset's ID. (required)
         :type id: int
@@ -3567,7 +3567,7 @@ class PackageManagersApi:
     ) -> ApiResponse[ClientPackageManagerData]:
         """Unassign Package Manager from Business Units
 
-        Unassign a specific Package Manager asset from a list of Business Units
+        Unassign a specific package manager asset from a list of business units.
 
         :param id: The Package Manager asset's ID. (required)
         :type id: int
@@ -3642,7 +3642,7 @@ class PackageManagersApi:
     ) -> RESTResponseType:
         """Unassign Package Manager from Business Units
 
-        Unassign a specific Package Manager asset from a list of Business Units
+        Unassign a specific package manager asset from a list of business units.
 
         :param id: The Package Manager asset's ID. (required)
         :type id: int

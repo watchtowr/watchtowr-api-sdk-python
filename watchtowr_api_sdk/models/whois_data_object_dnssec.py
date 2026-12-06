@@ -29,9 +29,9 @@ class WhoisDataObjectDnssec(BaseModel):
     WhoisDataObjectDnssec
     """
     # data type: str
-    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="dnssec")
+    oneof_schema_1_validator: Optional[StrictStr] = Field(default=None, description="DNSSEC status of the domain.")
     # data type: List[str]
-    oneof_schema_2_validator: Optional[List[StrictStr]] = Field(default=None, description="dnssec")
+    oneof_schema_2_validator: Optional[List[StrictStr]] = Field(default=None, description="DNSSEC status of the domain.")
     actual_instance: Optional[Union[List[str], str]] = None
     one_of_schemas: Set[str] = { "List[str]", "str" }
 

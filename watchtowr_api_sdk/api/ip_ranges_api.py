@@ -75,7 +75,7 @@ class IPRangesApi:
     ) -> ClientIpRangeData:
         """Assign IP Range to Business Units
 
-        Assign a specific IP Range asset to a list of Business Units
+        Assign a specific IP range asset to a list of business units.
 
         :param id: The IP Range asset's ID. (required)
         :type id: int
@@ -150,7 +150,7 @@ class IPRangesApi:
     ) -> ApiResponse[ClientIpRangeData]:
         """Assign IP Range to Business Units
 
-        Assign a specific IP Range asset to a list of Business Units
+        Assign a specific IP range asset to a list of business units.
 
         :param id: The IP Range asset's ID. (required)
         :type id: int
@@ -225,7 +225,7 @@ class IPRangesApi:
     ) -> RESTResponseType:
         """Assign IP Range to Business Units
 
-        Assign a specific IP Range asset to a list of Business Units
+        Assign a specific IP range asset to a list of business units.
 
         :param id: The IP Range asset's ID. (required)
         :type id: int
@@ -3483,7 +3483,7 @@ class IPRangesApi:
     ) -> ClientIpRangeData:
         """Unassign IP Range from Business Units
 
-        Unassign a specific IP Range asset from a list of Business Units
+        Unassign a specific IP range asset from a list of business units.
 
         :param id: The IP Range asset's ID. (required)
         :type id: int
@@ -3558,7 +3558,7 @@ class IPRangesApi:
     ) -> ApiResponse[ClientIpRangeData]:
         """Unassign IP Range from Business Units
 
-        Unassign a specific IP Range asset from a list of Business Units
+        Unassign a specific IP range asset from a list of business units.
 
         :param id: The IP Range asset's ID. (required)
         :type id: int
@@ -3633,7 +3633,7 @@ class IPRangesApi:
     ) -> RESTResponseType:
         """Unassign IP Range from Business Units
 
-        Unassign a specific IP Range asset from a list of Business Units
+        Unassign a specific IP range asset from a list of business units.
 
         :param id: The IP Range asset's ID. (required)
         :type id: int

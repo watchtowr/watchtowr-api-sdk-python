@@ -309,7 +309,7 @@ class KillSwitchApi:
     ) -> UpdateKillSwitchData:
         """Update Kill Switch
 
-        Enable or disable the kill switch. Administrator or User role required.
+        Enable or disable the kill switch. Admin or User role required.
 
         :param update_kill_switch_request_dto: (required)
         :type update_kill_switch_request_dto: UpdateKillSwitchRequestDto
@@ -379,7 +379,7 @@ class KillSwitchApi:
     ) -> ApiResponse[UpdateKillSwitchData]:
         """Update Kill Switch
 
-        Enable or disable the kill switch. Administrator or User role required.
+        Enable or disable the kill switch. Admin or User role required.
 
         :param update_kill_switch_request_dto: (required)
         :type update_kill_switch_request_dto: UpdateKillSwitchRequestDto
@@ -449,7 +449,7 @@ class KillSwitchApi:
     ) -> RESTResponseType:
         """Update Kill Switch
 
-        Enable or disable the kill switch. Administrator or User role required.
+        Enable or disable the kill switch. Admin or User role required.
 
         :param update_kill_switch_request_dto: (required)
         :type update_kill_switch_request_dto: UpdateKillSwitchRequestDto

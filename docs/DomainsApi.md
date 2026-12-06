@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 Assign Domain to Business Units
 
-Assign a specific Domain asset to a list of Business Units
+Assign a specific domain asset to a list of business units.
 
 ### Example
 
@@ -1127,7 +1127,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
-**409** | Conflict - The asset already has this criticality. |  -  |
+**409** | Conflict — The asset already has this criticality. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1136,7 +1136,7 @@ Name | Type | Description  | Notes
 
 Unassign Domain from Business Units
 
-Unassign a specific Domain asset from a list of Business Units
+Unassign a specific domain asset from a list of business units.
 
 ### Example
 
@@ -1170,7 +1170,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     api_instance = watchtowr_api_sdk.DomainsApi(api_client)
     id = 56 # int | The Domain asset's ID.
     business_unit_ids = ['business_unit_ids_example'] # List[str] | List of comma-separated business unit IDs to unassign from the asset.
-    cascade_subdomain = 'cascade_subdomain_example' # str | Cascade business units to domain's subdomains
+    cascade_subdomain = 'cascade_subdomain_example' # str | Cascade business units to the domain's subdomains.
     cascade_ip = 'cascade_ip_example' # str | Cascade business units to the domain's IP addresses
 
     try:
@@ -1191,7 +1191,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| The Domain asset&#39;s ID. | 
  **business_unit_ids** | [**List[str]**](str.md)| List of comma-separated business unit IDs to unassign from the asset. | 
- **cascade_subdomain** | **str**| Cascade business units to domain&#39;s subdomains | 
+ **cascade_subdomain** | **str**| Cascade business units to the domain&#39;s subdomains. | 
  **cascade_ip** | **str**| Cascade business units to the domain&#39;s IP addresses | 
 
 ### Return type

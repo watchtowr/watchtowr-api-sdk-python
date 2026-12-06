@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | User ID | 
 **name** | **str** | User name | 
-**email** | **str** | User email | 
+**email** | **str** | User email address | 
 
 ## Example
 

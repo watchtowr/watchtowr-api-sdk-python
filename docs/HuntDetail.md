@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **title** | **str** | Title | 
 **description** | **str** |  | 
 **hypothesis** | **str** | Hypothesis | 
-**references** | **List[Optional[str]]** | references | 
+**references** | **List[Optional[str]]** | Reference URLs for the hunt. | 
 **completed_at** | **datetime** | Completed at | 
 **completed_by** | **str** | Completed by | [optional] 
 **requested_by** | **str** | Requested by | 

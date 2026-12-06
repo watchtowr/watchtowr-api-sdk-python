@@ -29,7 +29,7 @@ class UpdateClientUserBodyDto(BaseModel):
     UpdateClientUserBodyDto
     """ # noqa: E501
     role_type: StrictStr = Field(description="Role type to assign to the user", alias="roleType")
-    business_unit_ids: List[StrictFloat] = Field(description="Business Unit IDs to assign (required for BU_USER roles)", alias="businessUnitIds")
+    business_unit_ids: List[StrictFloat] = Field(description="Business unit IDs to assign. Required when `roleType` is `BU_USER` or `BU_USER_READ_ONLY`.", alias="businessUnitIds")
     locked: StrictBool = Field(description="Whether the user is locked (prevented from logging in). `true` on a user locked by failed logins turns it into an admin lock: their sessions end, and a password reset no longer unlocks them.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["roleType", "businessUnitIds", "locked"]

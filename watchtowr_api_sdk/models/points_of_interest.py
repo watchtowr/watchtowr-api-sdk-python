@@ -44,7 +44,7 @@ class PointsOfInterest(BaseModel):
     suppressed: StrictBool = Field(description="Whether the Point of Interest is suppressed")
     suppressed_at: Optional[datetime] = Field(default=None, description="Suppressed at timestamp", alias="suppressedAt")
     is_permanent_suppression: Optional[StrictBool] = Field(default=None, description="Whether the Point of Interest is permanently suppressed", alias="isPermanentSuppression")
-    finding_id: Optional[StrictInt] = Field(default=None, description="Finding ID if the POI has been converted to a finding", alias="findingId")
+    finding_id: Optional[StrictInt] = Field(default=None, description="Finding ID if the PoI has been converted to a finding.", alias="findingId")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "type", "url", "discoveryDate", "assetId", "assetName", "assetType", "businessUnits", "lastSeen", "isConcerning", "suppressed", "suppressedAt", "isPermanentSuppression", "findingId"]
 

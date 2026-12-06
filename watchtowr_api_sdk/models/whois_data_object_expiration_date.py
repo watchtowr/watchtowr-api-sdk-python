@@ -30,9 +30,9 @@ class WhoisDataObjectExpirationDate(BaseModel):
     WhoisDataObjectExpirationDate
     """
     # data type: List[datetime]
-    oneof_schema_1_validator: Optional[List[datetime]] = Field(default=None, description="expiration_date")
+    oneof_schema_1_validator: Optional[List[datetime]] = Field(default=None, description="Date and time the domain registration expires.")
     # data type: datetime
-    oneof_schema_2_validator: Optional[datetime] = Field(default=None, description="expiration_date")
+    oneof_schema_2_validator: Optional[datetime] = Field(default=None, description="Date and time the domain registration expires.")
     actual_instance: Optional[Union[List[datetime], datetime]] = None
     one_of_schemas: Set[str] = { "List[datetime]", "datetime" }
 

@@ -28,7 +28,7 @@ class WhitelistStatusData(BaseModel):
     """
     WhitelistStatusData
     """ # noqa: E501
-    enabled: StrictBool = Field(description="Current whitelisting status")
+    enabled: StrictBool = Field(description="Current allowlisting status")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["enabled"]
 

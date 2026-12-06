@@ -30,7 +30,7 @@ class InviteClientUserDto(BaseModel):
     """ # noqa: E501
     email: StrictStr = Field(description="Email address of the user to invite")
     role_type: StrictStr = Field(description="Role type for the user", alias="roleType")
-    business_unit_ids: Optional[List[StrictFloat]] = Field(default=None, description="Business Unit IDs to assign (required for BU_USER roles)", alias="businessUnitIds")
+    business_unit_ids: Optional[List[StrictFloat]] = Field(default=None, description="Business unit IDs to assign. Required when `roleType` is `BU_USER` or `BU_USER_READ_ONLY`.", alias="businessUnitIds")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["email", "roleType", "businessUnitIds"]
 

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**enabled** | **bool** | Current whitelisting status | 
+**enabled** | **bool** | Current allowlisting status | 
 
 ## Example
 

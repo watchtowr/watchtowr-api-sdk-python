@@ -26,7 +26,7 @@ Method | HTTP request | Description
 
 Assign Repository to Business Units
 
-Assign a specific Repository asset to a list of Business Units
+Assign a specific repository asset to a list of business units.
 
 ### Example
 
@@ -311,7 +311,7 @@ configuration = watchtowr_api_sdk.Configuration(
 with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = watchtowr_api_sdk.RepositoriesApi(api_client)
-    id = 56 # int | The asset ID of a Repository asset with a custom property to delete. 
+    id = 56 # int | The asset ID of a Repository asset with a custom property to delete.
     custom_property_id = 56 # int | The ID of the custom property to delete.
 
     try:
@@ -330,7 +330,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **int**| The asset ID of a Repository asset with a custom property to delete.  | 
+ **id** | **int**| The asset ID of a Repository asset with a custom property to delete. | 
  **custom_property_id** | **int**| The ID of the custom property to delete. | 
 
 ### Return type
@@ -957,7 +957,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
-**409** | Conflict - The asset already has this criticality. |  -  |
+**409** | Conflict — The asset already has this criticality. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -966,7 +966,7 @@ Name | Type | Description  | Notes
 
 Unassign Repository from Business Units
 
-Unassign a specific Repository asset from a list of Business Units
+Unassign a specific repository asset from a list of business units.
 
 ### Example
 

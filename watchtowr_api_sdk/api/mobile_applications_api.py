@@ -58,7 +58,7 @@ class MobileApplicationsApi:
     @validate_call
     def assign_mobile_app_to_business_units(
         self,
-        id: Annotated[StrictInt, Field(description="The Mobile App asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Mobile Application asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -73,11 +73,11 @@ class MobileApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ClientMobileAppData:
-        """Assign Mobile App to Business Units
+        """Assign Mobile Application to Business Units
 
-        Assign a specific Mobile App asset to a list of Business Units
+        Assign a specific mobile application asset to a list of business units.
 
-        :param id: The Mobile App asset's ID. (required)
+        :param id: The Mobile Application asset's ID. (required)
         :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
@@ -133,7 +133,7 @@ class MobileApplicationsApi:
     @validate_call
     def assign_mobile_app_to_business_units_with_http_info(
         self,
-        id: Annotated[StrictInt, Field(description="The Mobile App asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Mobile Application asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -148,11 +148,11 @@ class MobileApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ClientMobileAppData]:
-        """Assign Mobile App to Business Units
+        """Assign Mobile Application to Business Units
 
-        Assign a specific Mobile App asset to a list of Business Units
+        Assign a specific mobile application asset to a list of business units.
 
-        :param id: The Mobile App asset's ID. (required)
+        :param id: The Mobile Application asset's ID. (required)
         :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
@@ -208,7 +208,7 @@ class MobileApplicationsApi:
     @validate_call
     def assign_mobile_app_to_business_units_without_preload_content(
         self,
-        id: Annotated[StrictInt, Field(description="The Mobile App asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Mobile Application asset's ID.")],
         asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO,
         _request_timeout: Union[
             None,
@@ -223,11 +223,11 @@ class MobileApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Assign Mobile App to Business Units
+        """Assign Mobile Application to Business Units
 
-        Assign a specific Mobile App asset to a list of Business Units
+        Assign a specific mobile application asset to a list of business units.
 
-        :param id: The Mobile App asset's ID. (required)
+        :param id: The Mobile Application asset's ID. (required)
         :type id: int
         :param asset_business_unit_ids_dto: (required)
         :type asset_business_unit_ids_dto: AssetBusinessUnitIdsDTO
@@ -3162,7 +3162,7 @@ class MobileApplicationsApi:
     @validate_call
     def set_criticality_mobile_app(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of the Mobile App to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Mobile Application to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3179,9 +3179,9 @@ class MobileApplicationsApi:
     ) -> SetCriticalityDataResponseDto:
         """Set Criticality
 
-        Set or update the criticality level of a specific Mobile App asset.
+        Set or update the criticality level of a specific Mobile Application asset.
 
-        :param id: The asset ID of the Mobile App to set criticality for. (required)
+        :param id: The asset ID of the Mobile Application to set criticality for. (required)
         :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
@@ -3238,7 +3238,7 @@ class MobileApplicationsApi:
     @validate_call
     def set_criticality_mobile_app_with_http_info(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of the Mobile App to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Mobile Application to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3255,9 +3255,9 @@ class MobileApplicationsApi:
     ) -> ApiResponse[SetCriticalityDataResponseDto]:
         """Set Criticality
 
-        Set or update the criticality level of a specific Mobile App asset.
+        Set or update the criticality level of a specific Mobile Application asset.
 
-        :param id: The asset ID of the Mobile App to set criticality for. (required)
+        :param id: The asset ID of the Mobile Application to set criticality for. (required)
         :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
@@ -3314,7 +3314,7 @@ class MobileApplicationsApi:
     @validate_call
     def set_criticality_mobile_app_without_preload_content(
         self,
-        id: Annotated[StrictInt, Field(description="The asset ID of the Mobile App to set criticality for.")],
+        id: Annotated[StrictInt, Field(description="The asset ID of the Mobile Application to set criticality for.")],
         set_criticality_dto: SetCriticalityDto,
         _request_timeout: Union[
             None,
@@ -3331,9 +3331,9 @@ class MobileApplicationsApi:
     ) -> RESTResponseType:
         """Set Criticality
 
-        Set or update the criticality level of a specific Mobile App asset.
+        Set or update the criticality level of a specific Mobile Application asset.
 
-        :param id: The asset ID of the Mobile App to set criticality for. (required)
+        :param id: The asset ID of the Mobile Application to set criticality for. (required)
         :type id: int
         :param set_criticality_dto: (required)
         :type set_criticality_dto: SetCriticalityDto
@@ -3466,7 +3466,7 @@ class MobileApplicationsApi:
     @validate_call
     def unassign_mobile_app_from_business_units(
         self,
-        id: Annotated[StrictInt, Field(description="The Mobile App asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Mobile Application asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-separated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3481,11 +3481,11 @@ class MobileApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ClientMobileAppData:
-        """Unassign Mobile App from Business Units
+        """Unassign Mobile Application from Business Units
 
-        Unassign a specific Mobile App asset from a list of Business Units
+        Unassign a specific mobile application asset from a list of business units.
 
-        :param id: The Mobile App asset's ID. (required)
+        :param id: The Mobile Application asset's ID. (required)
         :type id: int
         :param business_unit_ids: List of comma-separated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
@@ -3541,7 +3541,7 @@ class MobileApplicationsApi:
     @validate_call
     def unassign_mobile_app_from_business_units_with_http_info(
         self,
-        id: Annotated[StrictInt, Field(description="The Mobile App asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Mobile Application asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-separated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3556,11 +3556,11 @@ class MobileApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ClientMobileAppData]:
-        """Unassign Mobile App from Business Units
+        """Unassign Mobile Application from Business Units
 
-        Unassign a specific Mobile App asset from a list of Business Units
+        Unassign a specific mobile application asset from a list of business units.
 
-        :param id: The Mobile App asset's ID. (required)
+        :param id: The Mobile Application asset's ID. (required)
         :type id: int
         :param business_unit_ids: List of comma-separated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
@@ -3616,7 +3616,7 @@ class MobileApplicationsApi:
     @validate_call
     def unassign_mobile_app_from_business_units_without_preload_content(
         self,
-        id: Annotated[StrictInt, Field(description="The Mobile App asset's ID.")],
+        id: Annotated[StrictInt, Field(description="The Mobile Application asset's ID.")],
         business_unit_ids: Annotated[List[StrictStr], Field(description="List of comma-separated business unit IDs to unassign from the asset.")],
         _request_timeout: Union[
             None,
@@ -3631,11 +3631,11 @@ class MobileApplicationsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Unassign Mobile App from Business Units
+        """Unassign Mobile Application from Business Units
 
-        Unassign a specific Mobile App asset from a list of Business Units
+        Unassign a specific mobile application asset from a list of business units.
 
-        :param id: The Mobile App asset's ID. (required)
+        :param id: The Mobile Application asset's ID. (required)
         :type id: int
         :param business_unit_ids: List of comma-separated business unit IDs to unassign from the asset. (required)
         :type business_unit_ids: List[str]
