@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**get_finding_notes**](FindingsApi.md#get_finding_notes) | **GET** /api/client/findings/show/{id}/notes | List Finding Notes
 [**get_list_findings**](FindingsApi.md#get_list_findings) | **GET** /api/client/findings/list | List Findings
 [**start_specific_finding_retest**](FindingsApi.md#start_specific_finding_retest) | **POST** /api/client/findings/retest/{finding_id} | Retest Finding
+[**start_specific_finding_waf_check**](FindingsApi.md#start_specific_finding_waf_check) | **POST** /api/client/findings/waf-check/{finding_id} | WAF Check Finding
 [**update_custom_property_finding**](FindingsApi.md#update_custom_property_finding) | **PUT** /api/client/findings/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 [**update_finding_note**](FindingsApi.md#update_finding_note) | **PUT** /api/client/findings/show/{id}/note/{noteId} | Update Finding Note
 [**update_finding_state**](FindingsApi.md#update_finding_state) | **POST** /api/client/findings/state/{id} | Update Finding State
@@ -1054,6 +1055,88 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **start_specific_finding_waf_check**
+> ClientFindingWafCheckResponse start_specific_finding_waf_check(finding_id)
+
+WAF Check Finding
+
+Initiate a WAF check for a specific finding.
+
+### Example
+
+* Bearer (API_TOKEN) Authentication (bearer):
+
+```python
+import watchtowr_api_sdk
+from watchtowr_api_sdk.models.client_finding_waf_check_response import ClientFindingWafCheckResponse
+from watchtowr_api_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://your-tenant-id.sg.client.watchtowr.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = watchtowr_api_sdk.Configuration(
+    host = "https://your-tenant-id.sg.client.watchtowr.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (API_TOKEN): bearer
+configuration = watchtowr_api_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with watchtowr_api_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = watchtowr_api_sdk.FindingsApi(api_client)
+    finding_id = 56 # int | The ID of the finding to WAF check.
+
+    try:
+        # WAF Check Finding
+        api_response = api_instance.start_specific_finding_waf_check(finding_id)
+        print("The response of FindingsApi->start_specific_finding_waf_check:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FindingsApi->start_specific_finding_waf_check: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **finding_id** | **int**| The ID of the finding to WAF check. | 
+
+### Return type
+
+[**ClientFindingWafCheckResponse**](ClientFindingWafCheckResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -351,7 +351,7 @@ class BusinessUnitApi:
     ) -> ClientBusinessUnitRuleData:
         """Create Business Unit Rule
 
-        Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
+        Create a new rule for a specific business unit. To create several keyword rules in one request, send `keyword_matchers`: the request creates one rule for each keyword, and the `rules` field of the response contains all of them. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
         :param id: The ID of the business unit to create a rule for. (required)
         :type id: int
@@ -426,7 +426,7 @@ class BusinessUnitApi:
     ) -> ApiResponse[ClientBusinessUnitRuleData]:
         """Create Business Unit Rule
 
-        Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
+        Create a new rule for a specific business unit. To create several keyword rules in one request, send `keyword_matchers`: the request creates one rule for each keyword, and the `rules` field of the response contains all of them. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
         :param id: The ID of the business unit to create a rule for. (required)
         :type id: int
@@ -501,7 +501,7 @@ class BusinessUnitApi:
     ) -> RESTResponseType:
         """Create Business Unit Rule
 
-        Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
+        Create a new rule for a specific business unit. To create several keyword rules in one request, send `keyword_matchers`: the request creates one rule for each keyword, and the `rules` field of the response contains all of them. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
         :param id: The ID of the business unit to create a rule for. (required)
         :type id: int

@@ -49,7 +49,7 @@ class Asset(BaseModel):
     sub_type: Optional[StrictStr] = Field(description="Sub type")
     super_type: Optional[StrictStr] = Field(description="Super type")
     metadata: Dict[str, Any] = Field(description="Metadata")
-    engine_settings: Optional[ClientEngineSettings] = Field(default=None, description="Engine coverage settings. Present on domain, container, and IP hunt assets; omitted for other asset types.", alias="engineSettings")
+    engine_settings: Optional[ClientEngineSettings] = Field(default=None, description="Engine coverage settings. Present on domain, subdomain, container, and IP hunt assets; omitted for other asset types.", alias="engineSettings")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "created_at", "source", "type", "status", "name", "country", "platform", "provider", "url", "businessUnits", "discovery_reason", "owner", "live", "sub_type", "super_type", "metadata", "engineSettings"]
 

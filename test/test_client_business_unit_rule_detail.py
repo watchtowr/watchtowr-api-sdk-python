@@ -40,6 +40,7 @@ class TestClientBusinessUnitRuleDetail(unittest.TestCase):
                 name = 'Singapore Assets Rule',
                 keyword_matcher = 'example.com',
                 keyword_rule_type = 'HOSTNAME',
+                certificate_fields = ["SUBJECT_ALT_NAME"],
                 country = 'SG',
                 cascade_subdomain = True,
                 cascade_ip = True,

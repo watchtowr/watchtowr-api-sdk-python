@@ -223,6 +223,7 @@ Class | Method | HTTP request | Description
 *FindingsApi* | [**get_finding_notes**](docs/FindingsApi.md#get_finding_notes) | **GET** /api/client/findings/show/{id}/notes | List Finding Notes
 *FindingsApi* | [**get_list_findings**](docs/FindingsApi.md#get_list_findings) | **GET** /api/client/findings/list | List Findings
 *FindingsApi* | [**start_specific_finding_retest**](docs/FindingsApi.md#start_specific_finding_retest) | **POST** /api/client/findings/retest/{finding_id} | Retest Finding
+*FindingsApi* | [**start_specific_finding_waf_check**](docs/FindingsApi.md#start_specific_finding_waf_check) | **POST** /api/client/findings/waf-check/{finding_id} | WAF Check Finding
 *FindingsApi* | [**update_custom_property_finding**](docs/FindingsApi.md#update_custom_property_finding) | **PUT** /api/client/findings/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 *FindingsApi* | [**update_finding_note**](docs/FindingsApi.md#update_finding_note) | **PUT** /api/client/findings/show/{id}/note/{noteId} | Update Finding Note
 *FindingsApi* | [**update_finding_state**](docs/FindingsApi.md#update_finding_state) | **POST** /api/client/findings/state/{id} | Update Finding State
@@ -459,6 +460,8 @@ Class | Method | HTTP request | Description
  - [ClientFindingRetestHistoryFinding](docs/ClientFindingRetestHistoryFinding.md)
  - [ClientFindingRetestHistoryTriggeredBy](docs/ClientFindingRetestHistoryTriggeredBy.md)
  - [ClientFindingRetestResponse](docs/ClientFindingRetestResponse.md)
+ - [ClientFindingWafCheck](docs/ClientFindingWafCheck.md)
+ - [ClientFindingWafCheckResponse](docs/ClientFindingWafCheckResponse.md)
  - [ClientIntegrationItemDto](docs/ClientIntegrationItemDto.md)
  - [ClientIp](docs/ClientIp.md)
  - [ClientIpData](docs/ClientIpData.md)

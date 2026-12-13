@@ -30,7 +30,7 @@ class ClientBusinessUnitRuleData(BaseModel):
     ClientBusinessUnitRuleData
     """ # noqa: E501
     data: ClientBusinessUnitRuleDetail
-    rules: List[ClientBusinessUnitRuleDetail] = Field(description="All rules created by this request (use this for multi-rule responses)")
+    rules: List[ClientBusinessUnitRuleDetail] = Field(description="All rules created by this request (use this for multi-rule responses). A keyword request that sends keyword_matchers creates one rule for each keyword.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data", "rules"]
 

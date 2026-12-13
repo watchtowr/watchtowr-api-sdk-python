@@ -111,6 +111,13 @@ class TestFindingsApi(unittest.TestCase):
         """
         pass
 
+    def test_start_specific_finding_waf_check(self) -> None:
+        """Test case for start_specific_finding_waf_check
+
+        WAF Check Finding
+        """
+        pass
+
     def test_update_custom_property_finding(self) -> None:
         """Test case for update_custom_property_finding
 

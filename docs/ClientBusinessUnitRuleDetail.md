@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **name** | **str** | Rule name | 
 **keyword_matcher** | **str** | Keyword for matching assets. Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %. | [optional] 
 **keyword_rule_type** | **str** | Keyword rule type. HOSTNAME: matches domain/subdomain names (default). CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names. | [optional] 
+**certificate_fields** | **List[str]** | Certificate fields that a TLS_SSL keyword rule matches against. Omitted for other rules. TLS_SSL rules created without fields match the SAN list and the common name. | [optional] 
 **country** | **str** | Geographical location 2-letter country code (ISO 3166-1 alpha-2). Examples: SG, US, GB, AU | [optional] 
 **cascade_subdomain** | **bool** | Whether to cascade to subdomains. New CNAME and TLS_SSL keyword rules always have false. Older rules of these types can show true. | 
 **cascade_ip** | **bool** | Whether to cascade to IPs | 

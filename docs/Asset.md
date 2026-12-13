@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **sub_type** | **str** | Sub type | 
 **super_type** | **str** | Super type | 
 **metadata** | **object** | Metadata | 
-**engine_settings** | [**ClientEngineSettings**](ClientEngineSettings.md) | Engine coverage settings. Present on domain, container, and IP hunt assets; omitted for other asset types. | [optional] 
+**engine_settings** | [**ClientEngineSettings**](ClientEngineSettings.md) | Engine coverage settings. Present on domain, subdomain, container, and IP hunt assets; omitted for other asset types. | [optional] 
 
 ## Example
 

@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from watchtowr_api_sdk.models.client_integration_item_dto import ClientIntegrationItemDto
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,15 +32,17 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
     """ # noqa: E501
     name: StrictStr = Field(description="Rule name")
     type: StrictStr = Field(description="Rule type")
-    keyword_matcher: Optional[StrictStr] = Field(default=None, description="Keyword for matching assets (required when type is keyword). Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %.")
-    keyword_rule_type: Optional[StrictStr] = Field(default=None, description="Keyword rule type (optional, defaults to HOSTNAME when keyword_matcher is provided). HOSTNAME: matches domain/subdomain names. CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names. CNAME and TLS_SSL rules do not cascade to subdomains (cascade_subdomain is ignored).")
+    keyword_matcher: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Keyword for matching assets (required when type is keyword, unless keyword_matchers is set). Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %. The value is matched as one pattern: a comma is not a separator. To create several rules in one request, use keyword_matchers.")
+    keyword_matchers: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=255)]], Field(max_length=500)]] = Field(default=None, description="Keywords for matching assets (type keyword). The request creates one rule for each keyword, with the same name, keyword_rule_type, certificate_fields and cascade settings. Same wildcard patterns as keyword_matcher. Values are trimmed, and empty and duplicate values are ignored. Can be sent with keyword_matcher: the request then creates rules for all the keywords of the two fields. Maximum 500 entries. Each keyword is at most 255 characters.")
+    keyword_rule_type: Optional[StrictStr] = Field(default=None, description="Keyword rule type (optional, defaults to HOSTNAME when keyword_matcher or keyword_matchers is provided). HOSTNAME: matches domain/subdomain names. CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names. CNAME and TLS_SSL rules do not cascade to subdomains (cascade_subdomain is ignored).")
+    certificate_fields: Optional[List[StrictStr]] = Field(default=None, description="Certificate fields that a TLS_SSL keyword rule matches against (optional, at least one when set). Applies only when keyword_rule_type is TLS_SSL and is ignored otherwise, including when type is not keyword. When omitted, the rule matches the SAN list and the common name.")
     country_code: Optional[StrictStr] = Field(default=None, description="Geographical location 2-letter country code (ISO 3166-1 alpha-2) for matching IPs (required when type is country). Examples: SG, US, GB, AU")
     integrations: Optional[List[ClientIntegrationItemDto]] = Field(default=None, description="List of integrations for matching cloud assets (required when type is integration)")
     cascade_subdomain: Optional[StrictBool] = Field(default=True, description="Whether to cascade rule to subdomains. Not supported for CNAME and TLS_SSL keyword rules: for these rule types the value is ignored and the rule is always created with cascade_subdomain set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.")
     cascade_ip: Optional[StrictBool] = Field(default=True, description="Whether to cascade rule to IPs")
     include_all_integrations: Optional[StrictBool] = Field(default=False, description="Whether to include all integrations")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "type", "keyword_matcher", "keyword_rule_type", "country_code", "integrations", "cascade_subdomain", "cascade_ip", "include_all_integrations"]
+    __properties: ClassVar[List[str]] = ["name", "type", "keyword_matcher", "keyword_matchers", "keyword_rule_type", "certificate_fields", "country_code", "integrations", "cascade_subdomain", "cascade_ip", "include_all_integrations"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -56,6 +59,17 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
 
         if value not in set(['HOSTNAME', 'CNAME', 'TLS_SSL']):
             raise ValueError("must be one of enum values ('HOSTNAME', 'CNAME', 'TLS_SSL')")
+        return value
+
+    @field_validator('certificate_fields')
+    def certificate_fields_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['SUBJECT_ALT_NAME', 'COMMON_NAME', 'ORGANIZATION']):
+                raise ValueError("each list item must be one of ('SUBJECT_ALT_NAME', 'COMMON_NAME', 'ORGANIZATION')")
         return value
 
     model_config = ConfigDict(
@@ -126,7 +140,9 @@ class CreateClientBusinessUnitRuleDto(BaseModel):
             "name": obj.get("name"),
             "type": obj.get("type"),
             "keyword_matcher": obj.get("keyword_matcher"),
+            "keyword_matchers": obj.get("keyword_matchers"),
             "keyword_rule_type": obj.get("keyword_rule_type"),
+            "certificate_fields": obj.get("certificate_fields"),
             "country_code": obj.get("country_code"),
             "integrations": [ClientIntegrationItemDto.from_dict(_item) for _item in obj["integrations"]] if obj.get("integrations") is not None else None,
             "cascade_subdomain": obj.get("cascade_subdomain") if obj.get("cascade_subdomain") is not None else True,

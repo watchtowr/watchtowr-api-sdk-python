@@ -39,7 +39,9 @@ class TestCreateClientBusinessUnitRuleDto(unittest.TestCase):
                 name = 'Singapore Assets Rule',
                 type = 'keyword',
                 keyword_matcher = 'example.com',
+                keyword_matchers = ["example.com","%.example.org"],
                 keyword_rule_type = 'HOSTNAME',
+                certificate_fields = ["SUBJECT_ALT_NAME"],
                 country_code = 'SG',
                 integrations = [
                     watchtowr_api_sdk.models.client_integration_item_dto.ClientIntegrationItemDto(

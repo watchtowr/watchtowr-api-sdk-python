@@ -144,6 +144,8 @@ __all__ = [
     "ClientFindingRetestHistoryFinding",
     "ClientFindingRetestHistoryTriggeredBy",
     "ClientFindingRetestResponse",
+    "ClientFindingWafCheck",
+    "ClientFindingWafCheckResponse",
     "ClientIntegrationItemDto",
     "ClientIp",
     "ClientIpData",
@@ -507,6 +509,8 @@ from watchtowr_api_sdk.models.client_finding_retest_history_asset import ClientF
 from watchtowr_api_sdk.models.client_finding_retest_history_finding import ClientFindingRetestHistoryFinding as ClientFindingRetestHistoryFinding
 from watchtowr_api_sdk.models.client_finding_retest_history_triggered_by import ClientFindingRetestHistoryTriggeredBy as ClientFindingRetestHistoryTriggeredBy
 from watchtowr_api_sdk.models.client_finding_retest_response import ClientFindingRetestResponse as ClientFindingRetestResponse
+from watchtowr_api_sdk.models.client_finding_waf_check import ClientFindingWafCheck as ClientFindingWafCheck
+from watchtowr_api_sdk.models.client_finding_waf_check_response import ClientFindingWafCheckResponse as ClientFindingWafCheckResponse
 from watchtowr_api_sdk.models.client_integration_item_dto import ClientIntegrationItemDto as ClientIntegrationItemDto
 from watchtowr_api_sdk.models.client_ip import ClientIp as ClientIp
 from watchtowr_api_sdk.models.client_ip_data import ClientIpData as ClientIpData

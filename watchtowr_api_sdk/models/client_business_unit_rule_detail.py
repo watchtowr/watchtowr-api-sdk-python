@@ -34,6 +34,7 @@ class ClientBusinessUnitRuleDetail(BaseModel):
     name: StrictStr = Field(description="Rule name")
     keyword_matcher: Optional[StrictStr] = Field(default=None, description="Keyword for matching assets. Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %.")
     keyword_rule_type: Optional[StrictStr] = Field(default=None, description="Keyword rule type. HOSTNAME: matches domain/subdomain names (default). CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names.")
+    certificate_fields: Optional[List[StrictStr]] = Field(default=None, description="Certificate fields that a TLS_SSL keyword rule matches against. Omitted for other rules. TLS_SSL rules created without fields match the SAN list and the common name.")
     country: Optional[StrictStr] = Field(default=None, description="Geographical location 2-letter country code (ISO 3166-1 alpha-2). Examples: SG, US, GB, AU")
     cascade_subdomain: StrictBool = Field(description="Whether to cascade to subdomains. New CNAME and TLS_SSL keyword rules always have false. Older rules of these types can show true.")
     cascade_ip: StrictBool = Field(description="Whether to cascade to IPs")
@@ -43,7 +44,7 @@ class ClientBusinessUnitRuleDetail(BaseModel):
     include_all_integrations: StrictBool = Field(description="Whether to include all integrations")
     created_at: datetime = Field(description="Created at")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "keyword_matcher", "keyword_rule_type", "country", "cascade_subdomain", "cascade_ip", "integration_type", "integration_id", "integrations", "include_all_integrations", "created_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "keyword_matcher", "keyword_rule_type", "certificate_fields", "country", "cascade_subdomain", "cascade_ip", "integration_type", "integration_id", "integrations", "include_all_integrations", "created_at"]
 
     @field_validator('keyword_rule_type')
     def keyword_rule_type_validate_enum(cls, value):
@@ -53,6 +54,17 @@ class ClientBusinessUnitRuleDetail(BaseModel):
 
         if value not in set(['HOSTNAME', 'CNAME', 'TLS_SSL']):
             raise ValueError("must be one of enum values ('HOSTNAME', 'CNAME', 'TLS_SSL')")
+        return value
+
+    @field_validator('certificate_fields')
+    def certificate_fields_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['SUBJECT_ALT_NAME', 'COMMON_NAME', 'ORGANIZATION']):
+                raise ValueError("each list item must be one of ('SUBJECT_ALT_NAME', 'COMMON_NAME', 'ORGANIZATION')")
         return value
 
     model_config = ConfigDict(
@@ -129,6 +141,7 @@ class ClientBusinessUnitRuleDetail(BaseModel):
             "name": obj.get("name"),
             "keyword_matcher": obj.get("keyword_matcher"),
             "keyword_rule_type": obj.get("keyword_rule_type"),
+            "certificate_fields": obj.get("certificate_fields"),
             "country": obj.get("country"),
             "cascade_subdomain": obj.get("cascade_subdomain"),
             "cascade_ip": obj.get("cascade_ip"),
