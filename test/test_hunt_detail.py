@@ -44,6 +44,8 @@ class TestHuntDetail(unittest.TestCase):
                 total_assets = 10,
                 hunt_request_type = 'Others',
                 rapid_exposure_mechanism = 'impactLessPoc',
+                confidence = 'high',
+                tlp = 'AMBER',
                 cves = ["CVE-2024-3400"],
                 title = 'Hunt for ITW Exploited Command Injection in Palo Alto Networks GlobalProtect Gateway (CVE-2024-3400)',
                 description = '"watchTowr performed a PROACTIVE hunt to determine if there are any instances of Palo Alto GlobalProtect Gateway exposed externally.
@@ -83,6 +85,8 @@ Palo Alto state that the GlobalProtect gateway and device telemetry must be enab
                 total_findings = 1,
                 total_assets = 10,
                 hunt_request_type = 'Others',
+                confidence = 'high',
+                tlp = 'AMBER',
                 cves = ["CVE-2024-3400"],
                 title = 'Hunt for ITW Exploited Command Injection in Palo Alto Networks GlobalProtect Gateway (CVE-2024-3400)',
                 description = '"watchTowr performed a PROACTIVE hunt to determine if there are any instances of Palo Alto GlobalProtect Gateway exposed externally.

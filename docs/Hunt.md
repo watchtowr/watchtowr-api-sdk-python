@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **total_assets** | **int** | Total assets related to this hunt | 
 **hunt_request_type** | **str** | Hunt request type | 
 **rapid_exposure_mechanism** | **str** | Rapid exposure mechanism | [optional] 
+**confidence** | **str** | How sure watchTowr is of the hunt result. watchTowr sets it from the rapid exposure mechanism of the hunt. Null when the hunt has no confidence, when the hunt is not covered, or when hunt confidence is not enabled for your organization. | 
+**tlp** | **str** | The Traffic Light Protocol (TLP) marking of the hunt. | 
 **title** | **str** | Title | 
 **status** | **str** | Status | 
 **cves** | **List[str]** | CVE identifiers linked to this hunt. Empty when no CVEs are linked. | 

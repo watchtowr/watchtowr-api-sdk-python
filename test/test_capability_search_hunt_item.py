@@ -44,6 +44,8 @@ class TestCapabilitySearchHuntItem(unittest.TestCase):
                 total_assets = 10,
                 hunt_request_type = 'Others',
                 rapid_exposure_mechanism = 'impactLessPoc',
+                confidence = 'high',
+                tlp = 'AMBER',
                 title = '...',
                 status = 'completed',
                 cve_ids = ["CVE-2024-3400","CVE-2024-5678"]
@@ -57,6 +59,8 @@ class TestCapabilitySearchHuntItem(unittest.TestCase):
                 total_findings = 1,
                 total_assets = 10,
                 hunt_request_type = 'Others',
+                confidence = 'high',
+                tlp = 'AMBER',
                 title = '...',
                 status = 'completed',
                 cve_ids = ["CVE-2024-3400","CVE-2024-5678"],

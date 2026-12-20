@@ -37,6 +37,8 @@ class HuntDetail(BaseModel):
     total_assets: StrictInt = Field(description="Total assets")
     hunt_request_type: Optional[StrictStr] = Field(description="Hunt request type")
     rapid_exposure_mechanism: Optional[StrictStr] = Field(default=None, description="Rapid exposure mechanism")
+    confidence: Optional[StrictStr] = Field(description="How sure watchTowr is of the hunt result. watchTowr sets it from the rapid exposure mechanism of the hunt. Null when the hunt has no confidence, when the hunt is not covered, or when hunt confidence is not enabled for your organization.")
+    tlp: StrictStr = Field(description="The Traffic Light Protocol (TLP) marking of the hunt.")
     cves: List[StrictStr] = Field(description="CVE identifiers linked to this hunt. Empty when no CVEs are linked.")
     title: StrictStr = Field(description="Title")
     description: Optional[StrictStr]
@@ -47,7 +49,7 @@ class HuntDetail(BaseModel):
     requested_by: Optional[StrictStr] = Field(description="Requested by")
     status: StrictStr = Field(description="Status")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "cves", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status"]
+    __properties: ClassVar[List[str]] = ["id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "confidence", "tlp", "cves", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -74,6 +76,23 @@ class HuntDetail(BaseModel):
 
         if value not in set(['impactLessPoc', 'versionMetadata', 'technologyMetadata', 'indicatorOfCompromise', 'N/A']):
             raise ValueError("must be one of enum values ('impactLessPoc', 'versionMetadata', 'technologyMetadata', 'indicatorOfCompromise', 'N/A')")
+        return value
+
+    @field_validator('confidence')
+    def confidence_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['high', 'medium']):
+            raise ValueError("must be one of enum values ('high', 'medium')")
+        return value
+
+    @field_validator('tlp')
+    def tlp_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['CLEAR', 'GREEN', 'AMBER', 'AMBER+STRICT', 'RED']):
+            raise ValueError("must be one of enum values ('CLEAR', 'GREEN', 'AMBER', 'AMBER+STRICT', 'RED')")
         return value
 
     @field_validator('status')
@@ -139,6 +158,11 @@ class HuntDetail(BaseModel):
         if self.rapid_exposure_mechanism is None and "rapid_exposure_mechanism" in self.model_fields_set:
             _dict['rapid_exposure_mechanism'] = None
 
+        # set to None if confidence (nullable) is None
+        # and model_fields_set contains the field
+        if self.confidence is None and "confidence" in self.model_fields_set:
+            _dict['confidence'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -189,6 +213,8 @@ class HuntDetail(BaseModel):
             "total_assets": obj.get("total_assets"),
             "hunt_request_type": obj.get("hunt_request_type"),
             "rapid_exposure_mechanism": obj.get("rapid_exposure_mechanism"),
+            "confidence": obj.get("confidence"),
+            "tlp": obj.get("tlp"),
             "cves": obj.get("cves"),
             "title": obj.get("title"),
             "description": obj.get("description"),

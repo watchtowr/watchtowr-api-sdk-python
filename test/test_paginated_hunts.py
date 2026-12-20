@@ -46,6 +46,8 @@ class TestPaginatedHunts(unittest.TestCase):
                         total_assets = 10, 
                         hunt_request_type = 'Others', 
                         rapid_exposure_mechanism = 'impactLessPoc', 
+                        confidence = 'high', 
+                        tlp = 'AMBER', 
                         title = '...', 
                         status = 'completed', 
                         cves = ["CVE-2024-3400"], )
@@ -65,6 +67,8 @@ class TestPaginatedHunts(unittest.TestCase):
                         total_assets = 10, 
                         hunt_request_type = 'Others', 
                         rapid_exposure_mechanism = 'impactLessPoc', 
+                        confidence = 'high', 
+                        tlp = 'AMBER', 
                         title = '...', 
                         status = 'completed', 
                         cves = ["CVE-2024-3400"], )
