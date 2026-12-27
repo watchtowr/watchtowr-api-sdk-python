@@ -2934,6 +2934,7 @@ class FindingsApi:
         severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
         asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
         asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of affected asset types.")] = None,
+        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.")] = None,
         assignee: Annotated[Optional[StrictStr], Field(description="Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.")] = None,
         tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of tags.")] = None,
         only_validated_exploitable: Annotated[Optional[StrictBool], Field(description="Filter to only show findings validated as exploitable.")] = None,
@@ -2989,6 +2990,8 @@ class FindingsApi:
         :type asset_title: str
         :param asset_types: Filter findings by a comma-separated list of affected asset types.
         :type asset_types: str
+        :param asset_statuses: Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.
+        :type asset_statuses: str
         :param assignee: Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
         :type assignee: str
         :param tags: Filter findings by a comma-separated list of tags.
@@ -3049,6 +3052,7 @@ class FindingsApi:
             severities=severities,
             asset_title=asset_title,
             asset_types=asset_types,
+            asset_statuses=asset_statuses,
             assignee=assignee,
             tags=tags,
             only_validated_exploitable=only_validated_exploitable,
@@ -3099,6 +3103,7 @@ class FindingsApi:
         severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
         asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
         asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of affected asset types.")] = None,
+        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.")] = None,
         assignee: Annotated[Optional[StrictStr], Field(description="Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.")] = None,
         tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of tags.")] = None,
         only_validated_exploitable: Annotated[Optional[StrictBool], Field(description="Filter to only show findings validated as exploitable.")] = None,
@@ -3154,6 +3159,8 @@ class FindingsApi:
         :type asset_title: str
         :param asset_types: Filter findings by a comma-separated list of affected asset types.
         :type asset_types: str
+        :param asset_statuses: Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.
+        :type asset_statuses: str
         :param assignee: Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
         :type assignee: str
         :param tags: Filter findings by a comma-separated list of tags.
@@ -3214,6 +3221,7 @@ class FindingsApi:
             severities=severities,
             asset_title=asset_title,
             asset_types=asset_types,
+            asset_statuses=asset_statuses,
             assignee=assignee,
             tags=tags,
             only_validated_exploitable=only_validated_exploitable,
@@ -3264,6 +3272,7 @@ class FindingsApi:
         severities: Annotated[Optional[StrictStr], Field(description="Filter findings by a list of comma-separated severities they're tagged with.")] = None,
         asset_title: Annotated[Optional[StrictStr], Field(description="Search findings by affected asset.")] = None,
         asset_types: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of affected asset types.")] = None,
+        asset_statuses: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.")] = None,
         assignee: Annotated[Optional[StrictStr], Field(description="Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.")] = None,
         tags: Annotated[Optional[StrictStr], Field(description="Filter findings by a comma-separated list of tags.")] = None,
         only_validated_exploitable: Annotated[Optional[StrictBool], Field(description="Filter to only show findings validated as exploitable.")] = None,
@@ -3319,6 +3328,8 @@ class FindingsApi:
         :type asset_title: str
         :param asset_types: Filter findings by a comma-separated list of affected asset types.
         :type asset_types: str
+        :param asset_statuses: Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.
+        :type asset_statuses: str
         :param assignee: Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
         :type assignee: str
         :param tags: Filter findings by a comma-separated list of tags.
@@ -3379,6 +3390,7 @@ class FindingsApi:
             severities=severities,
             asset_title=asset_title,
             asset_types=asset_types,
+            asset_statuses=asset_statuses,
             assignee=assignee,
             tags=tags,
             only_validated_exploitable=only_validated_exploitable,
@@ -3424,6 +3436,7 @@ class FindingsApi:
         severities,
         asset_title,
         asset_types,
+        asset_statuses,
         assignee,
         tags,
         only_validated_exploitable,
@@ -3545,6 +3558,10 @@ class FindingsApi:
         if asset_types is not None:
             
             _query_params.append(('assetTypes', asset_types))
+            
+        if asset_statuses is not None:
+            
+            _query_params.append(('assetStatuses', asset_statuses))
             
         if assignee is not None:
             

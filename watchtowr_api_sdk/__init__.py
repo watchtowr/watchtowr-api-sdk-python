@@ -24,6 +24,7 @@ __all__ = [
     "ActivityLogApi",
     "AddAssetApi",
     "AdversaryIntelligenceApi",
+    "AssetsApi",
     "BusinessUnitApi",
     "CapabilitySearchApi",
     "CertificatesApi",
@@ -124,6 +125,8 @@ __all__ = [
     "ClientCredentialsLogAffectedAsset",
     "ClientCredentialsLogCredentials",
     "ClientCustomProperty",
+    "ClientDiscoveryReasonEvidence",
+    "ClientDiscoveryReasonInfo",
     "ClientDnsRecord",
     "ClientDnsRecordAsset",
     "ClientDnsRecordListData",
@@ -385,6 +388,7 @@ from watchtowr_api_sdk.api.active_defense_library_api import ActiveDefenseLibrar
 from watchtowr_api_sdk.api.activity_log_api import ActivityLogApi as ActivityLogApi
 from watchtowr_api_sdk.api.add_asset_api import AddAssetApi as AddAssetApi
 from watchtowr_api_sdk.api.adversary_intelligence_api import AdversaryIntelligenceApi as AdversaryIntelligenceApi
+from watchtowr_api_sdk.api.assets_api import AssetsApi as AssetsApi
 from watchtowr_api_sdk.api.business_unit_api import BusinessUnitApi as BusinessUnitApi
 from watchtowr_api_sdk.api.capability_search_api import CapabilitySearchApi as CapabilitySearchApi
 from watchtowr_api_sdk.api.certificates_api import CertificatesApi as CertificatesApi
@@ -489,6 +493,8 @@ from watchtowr_api_sdk.models.client_credentials_log import ClientCredentialsLog
 from watchtowr_api_sdk.models.client_credentials_log_affected_asset import ClientCredentialsLogAffectedAsset as ClientCredentialsLogAffectedAsset
 from watchtowr_api_sdk.models.client_credentials_log_credentials import ClientCredentialsLogCredentials as ClientCredentialsLogCredentials
 from watchtowr_api_sdk.models.client_custom_property import ClientCustomProperty as ClientCustomProperty
+from watchtowr_api_sdk.models.client_discovery_reason_evidence import ClientDiscoveryReasonEvidence as ClientDiscoveryReasonEvidence
+from watchtowr_api_sdk.models.client_discovery_reason_info import ClientDiscoveryReasonInfo as ClientDiscoveryReasonInfo
 from watchtowr_api_sdk.models.client_dns_record import ClientDnsRecord as ClientDnsRecord
 from watchtowr_api_sdk.models.client_dns_record_asset import ClientDnsRecordAsset as ClientDnsRecordAsset
 from watchtowr_api_sdk.models.client_dns_record_list_data import ClientDnsRecordListData as ClientDnsRecordListData

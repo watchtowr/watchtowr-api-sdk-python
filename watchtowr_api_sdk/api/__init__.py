@@ -6,6 +6,7 @@ from watchtowr_api_sdk.api.active_defense_library_api import ActiveDefenseLibrar
 from watchtowr_api_sdk.api.activity_log_api import ActivityLogApi
 from watchtowr_api_sdk.api.add_asset_api import AddAssetApi
 from watchtowr_api_sdk.api.adversary_intelligence_api import AdversaryIntelligenceApi
+from watchtowr_api_sdk.api.assets_api import AssetsApi
 from watchtowr_api_sdk.api.business_unit_api import BusinessUnitApi
 from watchtowr_api_sdk.api.capability_search_api import CapabilitySearchApi
 from watchtowr_api_sdk.api.certificates_api import CertificatesApi

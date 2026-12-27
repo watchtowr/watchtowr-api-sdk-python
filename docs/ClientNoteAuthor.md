@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | 
-**name** | **str** |  | 
+**id** | **int** | The ID of the user who wrote the note. Null when a service account wrote it. | 
+**name** | **str** | The name of the author. Null when it is not known. | 
 
 ## Example
 

@@ -127,6 +127,7 @@ Class | Method | HTTP request | Description
 *AddAssetApi* | [**submit_asset**](docs/AddAssetApi.md#submit_asset) | **POST** /api/client/seeddata | Submit Seed Data
 *AdversaryIntelligenceApi* | [**get_adversary_intelligence_details**](docs/AdversaryIntelligenceApi.md#get_adversary_intelligence_details) | **GET** /api/client/adversary-intelligence/show/{attackerId} | Get Adversary Details
 *AdversaryIntelligenceApi* | [**get_list_adversary_intelligence**](docs/AdversaryIntelligenceApi.md#get_list_adversary_intelligence) | **GET** /api/client/adversary-intelligence/list | List Adversaries
+*AssetsApi* | [**get_asset_discovery_reason**](docs/AssetsApi.md#get_asset_discovery_reason) | **GET** /api/client/assets/{assetType}/show/{id}/discovery-reason | Get Asset Discovery Reason
 *BusinessUnitApi* | [**create_business_unit**](docs/BusinessUnitApi.md#create_business_unit) | **POST** /api/client/business-unit | Create Business Unit
 *BusinessUnitApi* | [**create_business_unit_rule**](docs/BusinessUnitApi.md#create_business_unit_rule) | **POST** /api/client/business-unit/show/{id}/rule | Create Business Unit Rule
 *BusinessUnitApi* | [**delete_business_unit**](docs/BusinessUnitApi.md#delete_business_unit) | **DELETE** /api/client/business-unit/show/{id} | Delete Business Unit
@@ -440,6 +441,8 @@ Class | Method | HTTP request | Description
  - [ClientCredentialsLogAffectedAsset](docs/ClientCredentialsLogAffectedAsset.md)
  - [ClientCredentialsLogCredentials](docs/ClientCredentialsLogCredentials.md)
  - [ClientCustomProperty](docs/ClientCustomProperty.md)
+ - [ClientDiscoveryReasonEvidence](docs/ClientDiscoveryReasonEvidence.md)
+ - [ClientDiscoveryReasonInfo](docs/ClientDiscoveryReasonInfo.md)
  - [ClientDnsRecord](docs/ClientDnsRecord.md)
  - [ClientDnsRecordAsset](docs/ClientDnsRecordAsset.md)
  - [ClientDnsRecordListData](docs/ClientDnsRecordListData.md)

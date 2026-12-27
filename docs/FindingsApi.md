@@ -846,7 +846,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_list_findings**
-> PaginatedClientFindings get_list_findings(page=page, page_size=page_size, created_from=created_from, created_to=created_to, updated_from=updated_from, updated_to=updated_to, statuses=statuses, business_unit_ids=business_unit_ids, finding_impact_threshold=finding_impact_threshold, finding_title=finding_title, severities=severities, asset_title=asset_title, asset_types=asset_types, assignee=assignee, tags=tags, only_validated_exploitable=only_validated_exploitable, only_ai_discovered=only_ai_discovered, only_unacknowledged=only_unacknowledged, exploitation_risk_level=exploitation_risk_level, cve=cve, custom_property_key=custom_property_key, custom_property_value=custom_property_value, exclude_custom_property_key=exclude_custom_property_key, sort_by=sort_by, sort_order=sort_order)
+> PaginatedClientFindings get_list_findings(page=page, page_size=page_size, created_from=created_from, created_to=created_to, updated_from=updated_from, updated_to=updated_to, statuses=statuses, business_unit_ids=business_unit_ids, finding_impact_threshold=finding_impact_threshold, finding_title=finding_title, severities=severities, asset_title=asset_title, asset_types=asset_types, asset_statuses=asset_statuses, assignee=assignee, tags=tags, only_validated_exploitable=only_validated_exploitable, only_ai_discovered=only_ai_discovered, only_unacknowledged=only_unacknowledged, exploitation_risk_level=exploitation_risk_level, cve=cve, custom_property_key=custom_property_key, custom_property_value=custom_property_value, exclude_custom_property_key=exclude_custom_property_key, sort_by=sort_by, sort_order=sort_order)
 
 List Findings
 
@@ -895,6 +895,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
     severities = 'critical,high,medium,low,info' # str | Filter findings by a list of comma-separated severities they're tagged with. (optional)
     asset_title = 'www.watchTowr.com' # str | Search findings by affected asset. (optional)
     asset_types = 'domain,subdomain,ip' # str | Filter findings by a comma-separated list of affected asset types. (optional)
+    asset_statuses = 'verified,Unregistered,Parked,Incorrect Identification,pending,VerifiedOutOfScope,VerifiedReducedAttack,Tracked,CDN,Hanging Cloud IP,VerifiedHoneypot,Third Party' # str | Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored. (optional)
     assignee = 'John Smith' # str | Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee. (optional)
     tags = 'CISA-KEV,Defacement,Credentials' # str | Filter findings by a comma-separated list of tags. (optional)
     only_validated_exploitable = true # bool | Filter to only show findings validated as exploitable. (optional)
@@ -910,7 +911,7 @@ with watchtowr_api_sdk.ApiClient(configuration) as api_client:
 
     try:
         # List Findings
-        api_response = api_instance.get_list_findings(page=page, page_size=page_size, created_from=created_from, created_to=created_to, updated_from=updated_from, updated_to=updated_to, statuses=statuses, business_unit_ids=business_unit_ids, finding_impact_threshold=finding_impact_threshold, finding_title=finding_title, severities=severities, asset_title=asset_title, asset_types=asset_types, assignee=assignee, tags=tags, only_validated_exploitable=only_validated_exploitable, only_ai_discovered=only_ai_discovered, only_unacknowledged=only_unacknowledged, exploitation_risk_level=exploitation_risk_level, cve=cve, custom_property_key=custom_property_key, custom_property_value=custom_property_value, exclude_custom_property_key=exclude_custom_property_key, sort_by=sort_by, sort_order=sort_order)
+        api_response = api_instance.get_list_findings(page=page, page_size=page_size, created_from=created_from, created_to=created_to, updated_from=updated_from, updated_to=updated_to, statuses=statuses, business_unit_ids=business_unit_ids, finding_impact_threshold=finding_impact_threshold, finding_title=finding_title, severities=severities, asset_title=asset_title, asset_types=asset_types, asset_statuses=asset_statuses, assignee=assignee, tags=tags, only_validated_exploitable=only_validated_exploitable, only_ai_discovered=only_ai_discovered, only_unacknowledged=only_unacknowledged, exploitation_risk_level=exploitation_risk_level, cve=cve, custom_property_key=custom_property_key, custom_property_value=custom_property_value, exclude_custom_property_key=exclude_custom_property_key, sort_by=sort_by, sort_order=sort_order)
         print("The response of FindingsApi->get_list_findings:\n")
         pprint(api_response)
     except Exception as e:
@@ -937,6 +938,7 @@ Name | Type | Description  | Notes
  **severities** | **str**| Filter findings by a list of comma-separated severities they&#39;re tagged with. | [optional] 
  **asset_title** | **str**| Search findings by affected asset. | [optional] 
  **asset_types** | **str**| Filter findings by a comma-separated list of affected asset types. | [optional] 
+ **asset_statuses** | **str**| Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are &#39;verified&#39;, &#39;Unregistered&#39;, &#39;Parked&#39;, &#39;Incorrect Identification&#39;, &#39;pending&#39;, &#39;VerifiedOutOfScope&#39;, &#39;VerifiedReducedAttack&#39;, &#39;Tracked&#39;, &#39;CDN&#39;, &#39;Hanging Cloud IP&#39;, &#39;VerifiedHoneypot&#39;, &#39;Third Party&#39;. Values are case-sensitive and spaces around commas are ignored. | [optional] 
  **assignee** | **str**| Filter findings by assignee. To filter findings that don&#39;t have an assignee, please use assignee&#x3D;No Assignee. | [optional] 
  **tags** | **str**| Filter findings by a comma-separated list of tags. | [optional] 
  **only_validated_exploitable** | **bool**| Filter to only show findings validated as exploitable. | [optional] 
